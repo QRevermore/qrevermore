@@ -17,6 +17,11 @@ All notable changes to this project are documented here. The format follows
 - Comparison of free QR code generators (`/free-qr-code-generators`): facts from each product's own
   site, with the source and the date, and when another tool is the better choice.
 
+### Changed
+
+- The Wi-Fi safety guide answers in its title and its first line, in nine languages. Guides about a
+  type or a tool link to its page right under the answer.
+
 ## [1.6.1] - 2026-12-22
 
 ### Changed

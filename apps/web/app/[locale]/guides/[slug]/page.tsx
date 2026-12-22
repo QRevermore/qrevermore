@@ -82,6 +82,8 @@ export default async function GuidePage({ params }: PageProps<'/[locale]/guides/
       <header className="flex flex-col gap-3">
         <h1 className="text-3xl font-bold tracking-tight text-balance">{guide.h1}</h1>
         <p className="text-lg text-pretty text-zinc-700 dark:text-zinc-300">{guide.intro}</p>
+        {/* The generator page the guide is about, before the details. */}
+        {guide.cta.type !== 'url' && <PageLink locale={locale} href={`/${guide.cta.type}`} />}
       </header>
       {guide.sections.map((section, i) => (
         <Section key={section.title} id={`section-${i + 1}`} title={section.title}>

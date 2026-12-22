@@ -128,7 +128,11 @@ test('guides answer first, link to each other and to the generator', async ({ pa
     .getByRole('link', { name: 'Is it safe to share Wi-Fi with a QR code?' })
     .click();
   await expect(page).toHaveURL(/\/guides\/wifi-security$/);
-  await expect(page).toHaveTitle('Is a Wi-Fi QR code safe? How to share it well | QRevermore');
+  await expect(page).toHaveTitle('Are Wi-Fi QR codes safe? Yes, on guest Wi-Fi | QRevermore');
+  // The answer, then the way to the generator, before the details.
+  const top = page.getByRole('article').locator('header');
+  await expect(top.locator('p')).toHaveText(/^Yes, if you share a guest network\./);
+  await expect(top.getByRole('link', { name: 'Wi-Fi QR code' })).toHaveAttribute('href', '/wifi');
   await page.getByRole('main').getByRole('link', { name: 'Make a Wi-Fi QR code' }).click();
   await expect(page).toHaveURL(/\/wifi$/);
 
