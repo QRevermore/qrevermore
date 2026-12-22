@@ -60,7 +60,8 @@
     "batch": "Generación masiva",
     "toolsTitle": "Herramientas",
     "typesTitle": "Tipos de código QR",
-    "generator": "Generador de códigos QR"
+    "generator": "Generador de códigos QR",
+    "extension": "Extensión para Chrome"
   },
   "home": {
     "hero": {

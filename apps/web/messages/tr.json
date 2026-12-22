@@ -60,7 +60,8 @@
     "batch": "Toplu oluşturucu",
     "toolsTitle": "Araçlar",
     "typesTitle": "QR kod türleri",
-    "generator": "QR kod oluşturucu"
+    "generator": "QR kod oluşturucu",
+    "extension": "Chrome uzantısı"
   },
   "home": {
     "hero": {

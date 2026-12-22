@@ -60,7 +60,8 @@
     "batch": "Bulkgenerator",
     "toolsTitle": "Hulpmiddelen",
     "typesTitle": "Soorten QR-codes",
-    "generator": "QR-codegenerator"
+    "generator": "QR-codegenerator",
+    "extension": "Chrome-extensie"
   },
   "home": {
     "hero": {
