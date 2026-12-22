@@ -60,7 +60,8 @@
     "batch": "Massenerstellung",
     "toolsTitle": "Tools",
     "typesTitle": "QR-Code-Arten",
-    "generator": "QR-Code-Generator"
+    "generator": "QR-Code-Generator",
+    "extension": "Chrome-Erweiterung"
   },
   "home": {
     "hero": {

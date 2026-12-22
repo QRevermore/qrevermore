@@ -60,6 +60,11 @@ export async function Footer() {
             {link('/', t('footer.generator'))}
             {link('/batch', t('footer.batch'))}
             {link('/qr-code-reader', t('footer.reader'))}
+            <li>
+              <a href={BRAND.chromeExtension} className={linkClass}>
+                {t('footer.extension')}
+              </a>
+            </li>
           </Column>
           <Column
             id="footer-types"

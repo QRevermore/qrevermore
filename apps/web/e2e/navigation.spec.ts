@@ -109,6 +109,16 @@ test('the gallery shows its designs in every language', async ({ page, request }
   }
 });
 
+test('the footer links to the Chrome extension', async ({ page }) => {
+  await page.goto('/fr');
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'Extension Chrome' }),
+  ).toHaveAttribute(
+    'href',
+    /^https:\/\/chromewebstore\.google\.com\/detail\/.+\/amnldjpemdodmlljlmblgfmajpklehgc$/,
+  );
+});
+
 test('the home page compares a static code with a trial code', async ({ page }) => {
   await page.goto('/');
   const table = page.getByRole('table');

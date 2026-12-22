@@ -60,7 +60,8 @@
     "batch": "Bulk generator",
     "toolsTitle": "Tools",
     "typesTitle": "QR code types",
-    "generator": "QR code generator"
+    "generator": "QR code generator",
+    "extension": "Chrome extension"
   },
   "home": {
     "hero": {
