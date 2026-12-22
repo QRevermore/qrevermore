@@ -406,8 +406,17 @@
         "title": "Moldura",
         "enable": "Adicionar uma moldura com uma chamada para ação",
         "shape": "Forma",
-        "card": "Retângulo",
-        "round": "Redondo",
+        "shapes": {
+          "card": "Retângulo",
+          "round": "Redondo",
+          "trust": "Confiança",
+          "polaroid": "Polaroid",
+          "stars": "Estrelas",
+          "bubble": "Balão"
+        },
+        "trustNote": "Link direto, sem redirecionamento",
+        "trustAbout": "Mostra o endereço real do seu link, para saber aonde o código leva antes de ler.",
+        "trustOnly": "Esta moldura é só para links diretos. Seu endereço passa por outro serviço, ou não é um link, então aparece uma moldura simples.",
         "suggestions": "Chamada para ação",
         "custom": "Seu próprio texto",
         "text": "Texto da moldura",
@@ -424,7 +433,9 @@
           "pay": "Escaneie para pagar",
           "shop": "Escaneie para comprar",
           "listing": "Escaneie para ver o anúncio",
-          "book": "Escaneie para reservar"
+          "book": "Escaneie para reservar",
+          "photos": "Compartilhe suas fotos",
+          "write": "Escreva para nós"
         }
       },
       "templates": {

@@ -406,8 +406,17 @@
         "title": "Kader",
         "enable": "Een kader met een oproep tot actie toevoegen",
         "shape": "Vorm",
-        "card": "Rechthoek",
-        "round": "Rond",
+        "shapes": {
+          "card": "Rechthoek",
+          "round": "Rond",
+          "trust": "Vertrouwen",
+          "polaroid": "Polaroid",
+          "stars": "Sterren",
+          "bubble": "Tekstballon"
+        },
+        "trustNote": "Directe link, geen omleiding",
+        "trustAbout": "Toont het echte adres van je link, zodat mensen vóór het scannen weten waar de code heen gaat.",
+        "trustOnly": "Dit kader is alleen voor directe links. Je adres loopt via een andere dienst, of is geen link, dus je ziet een gewoon kader.",
         "suggestions": "Oproep tot actie",
         "custom": "Je eigen tekst",
         "text": "Tekst van het kader",
@@ -424,7 +433,9 @@
           "pay": "Scan om te betalen",
           "shop": "Scan om te shoppen",
           "listing": "Scan voor de woning",
-          "book": "Scan om te reserveren"
+          "book": "Scan om te reserveren",
+          "photos": "Deel je foto’s",
+          "write": "Schrijf ons"
         }
       },
       "templates": {

@@ -406,8 +406,17 @@
         "title": "Rahmen",
         "enable": "Rahmen mit Handlungsaufforderung hinzufügen",
         "shape": "Form",
-        "card": "Rechteck",
-        "round": "Rund",
+        "shapes": {
+          "card": "Rechteck",
+          "round": "Rund",
+          "trust": "Vertrauen",
+          "polaroid": "Polaroid",
+          "stars": "Sterne",
+          "bubble": "Blase"
+        },
+        "trustNote": "Direkter Link ohne Weiterleitung",
+        "trustAbout": "Zeigt die echte Adresse Ihres Links: So weiß man vor dem Scannen, wohin der Code führt.",
+        "trustOnly": "Dieser Rahmen ist nur für direkte Links. Ihre Adresse läuft über einen anderen Dienst oder ist kein Link, daher erscheint ein einfacher Rahmen.",
         "suggestions": "Handlungsaufforderung",
         "custom": "Eigener Text",
         "text": "Rahmentext",
@@ -424,7 +433,9 @@
           "pay": "Scannen und bezahlen",
           "shop": "Zum Shop scannen",
           "listing": "Zum Exposé scannen",
-          "book": "Zum Buchen scannen"
+          "book": "Zum Buchen scannen",
+          "photos": "Teilen Sie Ihre Fotos",
+          "write": "Schreiben Sie uns"
         }
       },
       "templates": {

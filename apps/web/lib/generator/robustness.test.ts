@@ -1,4 +1,5 @@
-import { encodeMatrix } from '@qrevermore/qr';
+import { drawQr, encodeMatrix, registerFrames, USE_FRAME_SHAPES } from '@qrevermore/qr';
+import { USE_FRAMES } from '@qrevermore/qr/frames';
 import { Resvg } from '@resvg/resvg-js';
 import jsQR from 'jsqr';
 import { describe, expect, it } from 'vitest';
@@ -11,6 +12,7 @@ import {
   type RobustnessEnv,
   score,
   testRobustness,
+  testScene,
 } from './robustness.ts';
 
 const env: RobustnessEnv = {
@@ -54,6 +56,16 @@ describe('testRobustness', () => {
     );
     expect(score(report)).toBe(4);
     expect(Math.max(...widths)).toBeGreaterThan(800);
+  });
+
+  it.each(USE_FRAME_SHAPES)('passes with the whole %s frame around the code', async (shape) => {
+    registerFrames(USE_FRAMES);
+    const matrix = encodeMatrix(PAYLOAD);
+    const frame = { shape, text: 'Share your photos', domain: 'qrevermore.com' };
+    const scene = drawQr(matrix, { frame });
+    // As many pixels per module as without a frame.
+    const width = Math.round((480 * scene.width) / (matrix.size + 8));
+    expect(score(await testScene(scene, matrix.size, PAYLOAD, env, width))).toBe(4);
   });
 
   it('fails the trials a pale code with no margin fails', async () => {

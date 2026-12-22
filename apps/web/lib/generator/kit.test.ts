@@ -42,6 +42,23 @@ describe('print kits', () => {
     expect(kitCodeWidth(plain.code, square)).toBe(30);
   });
 
+  it('keeps a background around the frames that are not filled, on square stickers', () => {
+    const square = { ...settings, kit: 'stickers' as const, stickerShape: 'square' as const };
+    const edge = (shape: 'stars' | 'bubble') => {
+      const design = {
+        ...INITIAL_STATE.design,
+        background: '#fdf2f8',
+        frame: { text: 'Hi', color: '#7c2d12', shape },
+      };
+      const svg = sceneToSvg(
+        kitScene({ ...INITIAL_STATE, design }, matrix, '', square, words).page,
+      );
+      return /<g transform[^>]*><path fill="(#\w+)"/.exec(svg)?.[1];
+    };
+    expect(edge('stars')).toBe('#7c2d12');
+    expect(edge('bubble')).toBe('#fdf2f8');
+  });
+
   it('offers the Wi-Fi card and business card only for their types', () => {
     expect(kitsFor('wifi')).toEqual(['wifi-card', 'table-tent', 'sheet', 'stickers']);
     expect(kitsFor('vcard')).toEqual(['business-card', 'table-tent', 'sheet', 'stickers']);

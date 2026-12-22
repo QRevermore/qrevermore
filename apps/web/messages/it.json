@@ -406,8 +406,17 @@
         "title": "Cornice",
         "enable": "Aggiungi una cornice con un invito all’azione",
         "shape": "Forma",
-        "card": "Rettangolo",
-        "round": "Rotonda",
+        "shapes": {
+          "card": "Rettangolo",
+          "round": "Rotonda",
+          "trust": "Fiducia",
+          "polaroid": "Polaroid",
+          "stars": "Stelle",
+          "bubble": "Fumetto"
+        },
+        "trustNote": "Link diretto, senza reindirizzamento",
+        "trustAbout": "Mostra il vero indirizzo del link: si sa dove porta il codice prima di scansionarlo.",
+        "trustOnly": "Questa cornice è solo per i link diretti. Il tuo indirizzo passa da un altro servizio, o non è un link, quindi appare una cornice semplice.",
         "suggestions": "Invito all’azione",
         "custom": "Il tuo testo",
         "text": "Testo della cornice",
@@ -424,7 +433,9 @@
           "pay": "Scansiona per pagare",
           "shop": "Scansiona per acquistare",
           "listing": "Scansiona per l’annuncio",
-          "book": "Scansiona per prenotare"
+          "book": "Scansiona per prenotare",
+          "photos": "Condividi le tue foto",
+          "write": "Scrivici"
         }
       },
       "templates": {

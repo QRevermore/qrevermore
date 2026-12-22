@@ -138,7 +138,9 @@ export function kitScene(
     case 'stickers': {
       const ring = design.frame?.color ?? design.foreground;
       const background = design.transparent ? '#ffffff' : design.background;
-      const framed = design.frame !== null && design.frame.shape !== 'round';
+      // Filled frames go to the edge; the others need a light background to be seen.
+      const shape = design.frame?.shape;
+      const framed = design.frame !== null && (!shape || shape === 'stars');
       return {
         code,
         page: stickerSheet(code, {

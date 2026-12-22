@@ -406,8 +406,17 @@
         "title": "Marco",
         "enable": "Añadir un marco con una llamada a la acción",
         "shape": "Forma",
-        "card": "Rectángulo",
-        "round": "Redondo",
+        "shapes": {
+          "card": "Rectángulo",
+          "round": "Redondo",
+          "trust": "Confianza",
+          "polaroid": "Polaroid",
+          "stars": "Estrellas",
+          "bubble": "Bocadillo"
+        },
+        "trustNote": "Enlace directo, sin redirección",
+        "trustAbout": "Muestra la dirección real de tu enlace, para saber adónde lleva el código antes de escanearlo.",
+        "trustOnly": "Este marco es solo para enlaces directos. Tu dirección pasa por otro servicio, o no es un enlace, así que se muestra un marco sencillo.",
         "suggestions": "Llamada a la acción",
         "custom": "Tu propio texto",
         "text": "Texto del marco",
@@ -424,7 +433,9 @@
           "pay": "Escanea para pagar",
           "shop": "Escanea para comprar",
           "listing": "Escanea para ver el anuncio",
-          "book": "Escanea para reservar"
+          "book": "Escanea para reservar",
+          "photos": "Comparte tus fotos",
+          "write": "Escríbenos"
         }
       },
       "templates": {

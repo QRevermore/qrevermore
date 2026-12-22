@@ -22,6 +22,7 @@ import {
   svgOptionsOf,
   updateDesign,
 } from '@/lib/generator/design.ts';
+import { needsFrames, shownDesign, useFrames } from '@/lib/generator/frames.ts';
 import { ERROR_FIELD, generate, type GenerateResult } from '@/lib/generator/result.ts';
 import type { GeneratorStart } from '@/lib/generator/start.ts';
 import {
@@ -141,6 +142,10 @@ const onWideChange = (onChange: () => void) => {
 const EXAMPLE = { type: 'url', url: 'https://qrevermore.com' } as const;
 type ReadyResult = Extract<GenerateResult, { status: 'ready' }>;
 
+/** What a frame may need to know about the code. */
+const codeOf = (result: GenerateResult) =>
+  result.status === 'ready' ? { type: result.content.type, payload: result.payload } : null;
+
 /** The preview follows the typing after this pause, so it doesn't flicker on every key. */
 const PREVIEW_DELAY_MS = 150;
 
@@ -168,19 +173,25 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
 
   const build = usePayloadBuilder(state.type);
   const debounced = useDebounced(state, PREVIEW_DELAY_MS);
-  const design = useMemo(
+  const chosen = useMemo(
     () => designFor(debounced.type, debounced.design),
     [debounced.type, debounced.design],
   );
   const result: GenerateResult = useMemo(
-    () => generate(build, contentOf(debounced), isBlank(debounced), errorCorrectionOf(design)),
-    [build, debounced, design],
+    () => generate(build, contentOf(debounced), isBlank(debounced), errorCorrectionOf(chosen)),
+    [build, debounced, chosen],
   );
   // Shown until something is typed, so the design options can be tried at once.
   const example = useMemo(
-    () => generate(build, EXAMPLE, false, errorCorrectionOf(design)) as ReadyResult,
-    [build, design],
+    () => generate(build, EXAMPLE, false, errorCorrectionOf(chosen)) as ReadyResult,
+    [build, chosen],
   );
+  const frames = useFrames(needsFrames(state.design));
+  const design = useMemo(
+    () => shownDesign(chosen, codeOf(result.status === 'blank' ? example : result), frames),
+    [chosen, result, example, frames],
+  );
+  const shown = useMemo(() => ({ ...debounced, design }), [debounced, design]);
   const svgOptions = useMemo(
     () =>
       result.status === 'blank'
@@ -204,7 +215,11 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
   const latest = () => {
     const now = designFor(state.type, state.design);
     const fresh = generate(build, contentOf(state), isBlank(state), errorCorrectionOf(now));
-    return { result: fresh, label: describe(fresh), design: now };
+    return {
+      result: fresh,
+      label: describe(fresh),
+      design: shownDesign(now, codeOf(fresh), frames),
+    };
   };
 
   // The result runs a moment behind the form: an error that is already fixed must not show, as it
@@ -316,7 +331,7 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
 
   // The kit a page is about comes right after the code; the others wait below the sharing.
   const suggestedKit = start.kit && state.type !== 'swiss-qr-bill' && (
-    <PrintKit result={result} state={debounced} suggested={start.kit} />
+    <PrintKit result={result} state={shown} suggested={start.kit} />
   );
 
   const print =
@@ -324,7 +339,7 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
       <PaymentPart result={result} />
     ) : (
       <div className="flex flex-wrap justify-center">
-        {!suggestedKit && <PrintKit result={result} state={debounced} />}
+        {!suggestedKit && <PrintKit result={result} state={shown} />}
         <ArtMode result={result} size={design.pngSize} />
       </div>
     );
@@ -443,6 +458,7 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
                     onChange={(patch) => dispatch({ kind: 'design', patch })}
                     onPreset={(id) => dispatch({ kind: 'preset', id })}
                     autoCaption={captionOf(result)}
+                    code={codeOf(result)}
                   />
                 )}
               </div>

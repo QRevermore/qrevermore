@@ -19,7 +19,8 @@ import {
 } from './print.ts';
 import { helveticaWidth } from './helvetica.ts';
 import { businessCard, KIT_PAGES, mmToPt, tableTent, wifiCard } from './kits.ts';
-import { drawQr } from './svg.ts';
+import { USE_FRAMES } from './frames.ts';
+import { drawQr, registerFrames, USE_FRAME_SHAPES } from './svg.ts';
 
 /** What the browser gives, in Node: resvg for the logo pixels, a block of ink for text. */
 const env: PrintEnv = {
@@ -367,4 +368,25 @@ describe('Swiss QR-bill', () => {
     expect(pdf).toContain('/F1 10 Tf 1 0 0 -1 32.77 13.5 Tm (abc)');
     expect(fonts).toEqual([['Łódź', 400, true]]);
   });
+});
+
+it.each(USE_FRAME_SHAPES)('writes the %s frame in PDF and EPS', async (shape) => {
+  registerFrames(USE_FRAMES);
+  const frame = { shape, text: 'Direct', domain: 'qrevermore.com', color: '#7c2d12' };
+  const words = shape === 'trust' ? ['(qrevermore.com)', '(Direct)'] : ['(Direct)'];
+  const eps = Buffer.from(await renderEps(matrix, { frame }, env)).toString('latin1');
+  const pdf = Buffer.from(await renderPdf(matrix, { frame }, env));
+  const streams: string[] = [];
+  for (let at = pdf.indexOf('stream\n'); at >= 0; at = pdf.indexOf('stream\n', at + 1)) {
+    if (pdf.subarray(at - 3, at).toString() === 'end') continue;
+    try {
+      streams.push(inflateSync(pdf.subarray(at + 7)).toString('latin1'));
+    } catch {
+      // Not compressed.
+    }
+  }
+  for (const word of words) {
+    expect(eps).toContain(word);
+    expect(streams.join('')).toContain(word);
+  }
 });
