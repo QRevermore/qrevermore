@@ -1,7 +1,8 @@
 name: Publish the MCP server
 
-# A release tag publishes packages/mcp on npm. npm trusts this workflow (OIDC): there is no token.
-# Set-up and first release: docs/deploy.md, "npm package".
+# A release tag publishes packages/mcp on npm, then its description (server.json) in the official MCP
+# registry. Both trust this workflow (OIDC): there is no token.
+# Set-up and first release: docs/deploy.md, "npm package" and "MCP registry".
 on:
   push:
     tags: ['v*']
@@ -48,3 +49,44 @@ jobs:
           else
             npm publish "$RUNNER_TEMP/qrevermore-mcp-${GITHUB_REF_NAME#v}.tgz"
           fi
+
+  registry:
+    name: registry
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.41
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Download the registry's publisher and check its signature
+        run: |
+          archive=mcp-publisher_linux_amd64.tar.gz
+          repo=https://github.com/modelcontextprotocol/registry
+          for file in "$archive" "$archive.sigstore.json"; do
+            curl -fsSL -o "$RUNNER_TEMP/$file" "$repo/releases/download/$MCP_PUBLISHER_VERSION/$file"
+          done
+          cosign verify-blob \
+            --bundle "$RUNNER_TEMP/$archive.sigstore.json" \
+            --certificate-identity "$repo/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$RUNNER_TEMP/$archive"
+          tar xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" mcp-publisher
+
+      # The registry reads the package on npm to check that it is ours (mcpName).
+      - name: Wait for this version on npm
+        run: |
+          for _ in $(seq 40); do
+            npm view --prefer-online "@qrevermore/mcp@${GITHUB_REF_NAME#v}" version 2>/dev/null | grep -q . && exit 0
+            sleep 15
+          done
+          exit 1
+
+      - name: Publish, unless this version is already there
+        working-directory: packages/mcp
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish --skip-existing

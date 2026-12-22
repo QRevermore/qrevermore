@@ -208,3 +208,26 @@ a `v*` tag is pushed, without a token. The first version is published by hand:
 3. Just before the next release, on the package's settings page, add a trusted publisher: GitHub
    Actions, `QRevermore`, `qrevermore`, `publish-mcp.yml`, and allow direct `npm publish`. npm drops
    this setting if nothing is published within two days. From then on, the tag is enough.
+
+## MCP registry
+
+The [official MCP registry](https://registry.modelcontextprotocol.io) lists the server as
+`io.github.QRevermore/qrevermore`, so assistants and directories can find it. The same workflow
+publishes `packages/mcp/server.json` there once the version is on npm. There is nothing to set up and
+no token: the registry trusts the workflows of the `QRevermore` organization for `io.github.QRevermore/*`.
+
+- **At each release**, bump `version` in `packages/mcp/server.json` (twice) with the one of
+  `package.json`: a test fails when they differ.
+- `mcpName` in `packages/mcp/package.json` proves that the npm package is ours. It must stay the same
+  as `name` in `server.json`.
+- A published version can't be changed. To fix the description, publish a new version.
+- **After the release**, check that the server is listed:
+
+  ```bash
+  curl 'https://registry.modelcontextprotocol.io/v0/servers?search=qrevermore'
+  ```
+
+- If only the `registry` job failed, run it again from the Actions tab: it skips what is already there.
+- The publisher's version is set in the workflow (`MCP_PUBLISHER_VERSION`). The registry is still in
+  preview: when it refuses an old publisher or an old `$schema`, read its
+  [publishing guide](https://modelcontextprotocol.io/registry/github-actions) and update both.
