@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { FAQ_PATH, faqUi } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
+import { TOOL_SLUGS, toolPage } from '@/content/tools/index.ts';
 import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
@@ -58,6 +59,7 @@ export async function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1fr_2.2fr_2fr_1.1fr]">
           <Column id="footer-tools" title={t('footer.toolsTitle')}>
             {link('/', t('footer.generator'))}
+            {TOOL_SLUGS.map((slug) => link(`/${slug}`, toolPage(locale, slug).name))}
             {link('/batch', t('footer.batch'))}
             {link('/qr-code-reader', t('footer.reader'))}
             <li>

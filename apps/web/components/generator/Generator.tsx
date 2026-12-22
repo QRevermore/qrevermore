@@ -22,6 +22,7 @@ import {
   svgOptionsOf,
 } from '@/lib/generator/design.ts';
 import { ERROR_FIELD, generate, type GenerateResult } from '@/lib/generator/result.ts';
+import type { GeneratorStart } from '@/lib/generator/start.ts';
 import {
   contentOf,
   type FormValues,
@@ -146,9 +147,9 @@ const PREVIEW_DELAY_MS = 150;
  * The QR generator: pick a type, fill the form, the code updates live, download it. Everything
  * happens on the device; analytics only ever see the type and the format.
  */
-export function Generator({ initialType = 'url' }: { initialType?: QrContentType }) {
+export function Generator({ start = {} }: { start?: GeneratorStart }) {
   const t = useTranslations();
-  const [state, dispatch] = useReducer(generatorReducer, initialType, (type) => ({
+  const [state, dispatch] = useReducer(generatorReducer, start, ({ type = 'url' }) => ({
     ...INITIAL_STATE,
     type,
   }));
@@ -184,13 +185,13 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
   );
   const scan = useScanCheck(result, design);
   // The design options are open on large screens and closed on small ones, until the visitor
-  // decides. The CSS alone gives the first state, so nothing moves when the page gets interactive.
+  // decides, and on both when the page is about one of them. The CSS alone gives the first state, so nothing moves when the page gets interactive.
   const wide = useSyncExternalStore(
     onWideChange,
     () => matchMedia(WIDE).matches,
     () => false,
   );
-  const [customizeChoice, setCustomizeChoice] = useState<boolean | null>(null);
+  const [customizeChoice, setCustomizeChoice] = useState<boolean | null>(start.tab ? true : null);
   const customizeOpen = customizeChoice ?? wide;
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
@@ -426,6 +427,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
                   <CustomizePanel
                     design={state.design}
                     type={state.type}
+                    initialTab={start.tab}
                     onChange={(patch) => dispatch({ kind: 'design', patch })}
                     onPreset={(id) => dispatch({ kind: 'preset', id })}
                     autoCaption={captionOf(result)}

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- QR code with logo page (`/qr-code-with-logo`) in nine languages: the generator with the logo options
+  open.
+
 ## [1.6.1] - 2026-12-22
 
 ### Changed

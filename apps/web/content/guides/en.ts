@@ -287,7 +287,7 @@ export const en: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'Add a logo to a QR code',
       },
     },

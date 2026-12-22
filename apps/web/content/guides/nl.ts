@@ -287,7 +287,7 @@ export const nl: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'Voeg een logo toe aan een QR-code',
       },
     },
