@@ -25,26 +25,29 @@ const NAMES = {
   '/qr-code-reader': 'footer.reader',
 } as const;
 
-/** A link named after the page it opens, so the name can't drift from the page. */
-export async function PageLink({ locale, href }: { locale: Locale; href: PagePath }) {
+/** The name of a page, taken from the page itself so it can't drift. */
+export async function pageName(locale: Locale, href: PagePath): Promise<string> {
   const t = await getTranslations();
   const slug = href.slice(1);
-  const name =
-    href in NAMES
-      ? t(NAMES[href as keyof typeof NAMES])
-      : href === COMPARE_PATH
-        ? comparePage(locale).h1
-        : href.startsWith('/guides/')
-          ? guides(locale).guides[href.slice('/guides/'.length) as GuideSlug].h1
-          : isTool(slug)
-            ? toolPage(locale, slug).h1
-            : typePages(locale).pages[slug as QrContentType].h1;
+  return href in NAMES
+    ? t(NAMES[href as keyof typeof NAMES])
+    : href === COMPARE_PATH
+      ? comparePage(locale).h1
+      : href.startsWith('/guides/')
+        ? guides(locale).guides[href.slice('/guides/'.length) as GuideSlug].h1
+        : isTool(slug)
+          ? toolPage(locale, slug).h1
+          : typePages(locale).pages[slug as QrContentType].h1;
+}
+
+/** A link named after the page it opens. */
+export async function PageLink({ locale, href }: { locale: Locale; href: PagePath }) {
   return (
     <Link
       href={href}
       className="inline-flex min-h-11 items-center font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-accent-on-dark"
     >
-      {name}
+      {await pageName(locale, href)}
     </Link>
   );
 }

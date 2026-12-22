@@ -76,10 +76,19 @@
       "offline": "Çevrimdışı çalışır",
       "source": "Açık kaynak"
     },
-    "gallery": {
-      "title": "Bir tasarımla başlayın",
-      "intro": "Birini seçin: renkleri, şekilleri ve çağrı metniyle oluşturucuda açılır. Ardından kendi içeriğinizi ekleyin.",
-      "use": "“{name}” tasarımını kullan"
+    "needs": {
+      "title": "Ne yapmak istiyorsunuz?",
+      "intro": "Birini seçin: kod türü, çerçeve ve baskı düzeni hazır. Size yalnızca içeriğinizi eklemek kalıyor.",
+      "items": {
+        "menu": "Restoran menüsü",
+        "review": "Google yorumu",
+        "whatsapp": "WhatsApp mesajı",
+        "wedding": "Düğün fotoğrafları",
+        "event": "Etkinlik",
+        "wifi": "Misafir Wi-Fi’si",
+        "form": "Form veya anket",
+        "social": "Sosyal medya"
+      }
     },
     "how": {
       "title": "Nasıl çalışır?",
@@ -435,7 +444,8 @@
           "listing": "İlan için tarayın",
           "book": "Randevu için tarayın",
           "photos": "Fotoğraflarınızı paylaşın",
-          "write": "Bize yazın"
+          "write": "Bize yazın",
+          "answer": "Yanıtlamak için tarayın"
         }
       },
       "templates": {

@@ -76,10 +76,19 @@
       "offline": "Funziona offline",
       "source": "Open source"
     },
-    "gallery": {
-      "title": "Parti da un design",
-      "intro": "Scegline uno: si apre nel generatore con i suoi colori, le sue forme e il suo invito all’azione. Poi aggiungi i tuoi contenuti.",
-      "use": "Usa il design “{name}”"
+    "needs": {
+      "title": "Che cosa vuoi creare?",
+      "intro": "Scegli: il tipo di codice, la cornice e il formato di stampa sono pronti. Manca solo il tuo contenuto.",
+      "items": {
+        "menu": "Menu del ristorante",
+        "review": "Recensione Google",
+        "whatsapp": "Messaggio WhatsApp",
+        "wedding": "Foto di matrimonio",
+        "event": "Evento",
+        "wifi": "Wi-Fi per gli ospiti",
+        "form": "Modulo o sondaggio",
+        "social": "Social media"
+      }
     },
     "how": {
       "title": "Come funziona?",
@@ -435,7 +444,8 @@
           "listing": "Scansiona per l’annuncio",
           "book": "Scansiona per prenotare",
           "photos": "Condividi le tue foto",
-          "write": "Scrivici"
+          "write": "Scrivici",
+          "answer": "Scansiona per rispondere"
         }
       },
       "templates": {

@@ -1,8 +1,11 @@
-import { type Template, TEMPLATES } from '@qrevermore/qr';
+import { type Preset, type Template, TEMPLATES } from '@qrevermore/qr';
 
 import type { DesignPatch } from './design.ts';
 
-/** The URL fragment that loads a trade template: `#template=restaurant` (the home gallery). */
+/**
+ * The URL fragment that loads a trade template: `#template=restaurant`. The home page now links to
+ * needs (needs.ts), but links shared before that still work.
+ */
 export const TEMPLATE_PREFIX = '#template=';
 
 /** The template a fragment names, if any. */
@@ -11,8 +14,8 @@ export const templateFromHash = (hash: string): Template | undefined =>
     ? TEMPLATES.find(({ id }) => id === hash.slice(TEMPLATE_PREFIX.length))
     : undefined;
 
-/** The design patch a template applies: its look and a frame with its call to action. */
-export function templatePatch(template: Template, cta: string): DesignPatch {
+/** The design patch a template or a preset applies: its look and a frame with its call to action. */
+export function templatePatch(template: Preset, cta: string): DesignPatch {
   return {
     foreground: template.foreground,
     background: template.background,
