@@ -164,7 +164,7 @@ test('the questions page answers, links further, and opens at a question', async
   await page.getByRole('main').getByRole('link', { name: 'Questions about QR codes' }).click();
   await expect(page).toHaveURL(/\/faq$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Questions about QR codes');
-  await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(30);
+  await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(31);
 
   // Every link of the page opens, anchors included.
   const hrefs = await page
@@ -188,6 +188,28 @@ test('the questions page answers, links further, and opens at a question', async
 
   const html = await (await request.get('/de/faq')).text();
   expect(html).toContain('"@type":"FAQPage"');
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(30);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(31);
   expect(await (await request.get('/llms.txt')).text()).toContain('/faq#expire');
+});
+
+test('the comparison sources and dates every fact about another product', async ({ page }) => {
+  await page.goto('/faq#which-generator');
+  await page
+    .locator('#which-generator')
+    .getByRole('link', { name: 'Free QR code generators compared' })
+    .click();
+  await expect(page).toHaveURL(/\/free-qr-code-generators$/);
+  await expect(page).toHaveTitle('Free QR code generators compared | QRevermore');
+  const products = page.getByRole('region', { name: 'What the other generators offer' });
+  const facts = products.getByRole('listitem');
+  expect(await facts.count()).toBeGreaterThan(10);
+  for (const fact of await facts.all()) {
+    await expect(fact.getByRole('link')).toHaveAttribute('href', /^https:\/\//);
+    await expect(fact).toContainText('checked on Dec 22, 2026');
+  }
+  await expect(
+    page.getByRole('heading', { name: 'When is another tool the better choice?' }),
+  ).toBeVisible();
+  // No pictures of other products.
+  await expect(page.getByRole('article').getByRole('img')).toHaveCount(0);
 });

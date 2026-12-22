@@ -16,6 +16,8 @@ const pages = [
   '/qr-code-reader',
   '/ar/qr-code-reader',
   '/faq',
+  '/free-qr-code-generators',
+  '/ar/free-qr-code-generators',
   '/ar/faq',
   '/guides',
   '/guides/wifi-security',

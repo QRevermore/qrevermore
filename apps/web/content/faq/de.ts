@@ -24,6 +24,10 @@ export const de: FaqContent = {
           'Darf ich einen kostenlosen QR-Code geschäftlich nutzen?',
           'Ja. Der Standard ist frei nutzbar, und die hier erstellten Codes dürfen auf Produkte, Speisekarten und Anzeigen, ohne Gebühr und ohne Namensnennung. „QR Code“ ist eine eingetragene Marke des Erfinders Denso Wave.',
         ],
+        'which-generator': [
+          'Welchen kostenlosen QR-Code-Generator soll ich nehmen?',
+          'Für einen Link, ein WLAN oder einen Kontakt, der gleich bleibt, eignet sich jedes Werkzeug, das statische Codes ohne Konto erstellt. Wer den Link nach dem Druck ändern oder Statistiken sehen will, braucht dynamische Codes, meist in einem bezahlten Tarif.',
+        ],
         'app-to-scan': [
           'Brauche ich eine App, um einen QR-Code zu scannen?',
           'Auf einem neueren Handy nicht: Kamera öffnen, auf den Code richten und auf den Hinweis tippen. Auf älteren Geräten hilft Google Lens oder ein QR-Scanner.',
