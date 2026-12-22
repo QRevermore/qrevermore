@@ -10,6 +10,7 @@ const pages = [
   '/es/event',
   '/qr-code-with-logo',
   '/ar/qr-code-with-logo',
+  '/restaurant-menu-qr-code',
   '/contact',
   '/qr-code-reader',
   '/ar/qr-code-reader',

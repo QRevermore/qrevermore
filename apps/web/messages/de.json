@@ -678,7 +678,8 @@
           "letter": "US Letter"
         },
         "bleed": "Beschnitt: Die Farbe reicht 2 mm über die Schnittlinie"
-      }
+      },
+      "suggested": "Zum Drucken: {kit}"
     },
     "health": {
       "run": "Robustheit testen",

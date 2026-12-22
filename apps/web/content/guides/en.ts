@@ -249,7 +249,7 @@ export const en: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'Make a menu QR code',
       },
     },

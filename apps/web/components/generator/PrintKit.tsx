@@ -29,19 +29,22 @@ interface PrintKitProps {
   /** The code shown in the preview. */
   result: GenerateResult;
   state: GeneratorState;
+  /** The kit to open on: its button names it and stands out. */
+  suggested?: Kit;
 }
 
 /**
  * "Print kit" button and its dialog: the current code laid out on a Wi-Fi card, a table tent, a
  * business card, an A4 sheet or a sheet of stickers, previewed and downloaded as a vector PDF made on the device.
  */
-export default function PrintKit({ result, state }: PrintKitProps) {
+export default function PrintKit({ result, state, suggested }: PrintKitProps) {
   const t = useTranslations();
   // The kit button is on the page twice (desktop and phone layouts): ids must stay unique.
   const uid = useId();
   const kits = kitsFor(state.type);
+  const offered = suggested && kits.includes(suggested) ? suggested : null;
   const [settings, setSettings] = useState<KitSettings>(() => ({
-    kit: kits[0] as Kit,
+    kit: offered ?? (kits[0] as Kit),
     headline: state.design.frame?.text || t('generator.print.defaultHeadline'),
     subline: '',
     showPassword: true,
@@ -90,7 +93,12 @@ export default function PrintKit({ result, state }: PrintKitProps) {
 
   return (
     <PrintDialog
-      open={t('generator.print.open')}
+      open={
+        offered
+          ? t('generator.print.suggested', { kit: t(`generator.print.kits.${offered}`) })
+          : t('generator.print.open')
+      }
+      prominent={offered !== null}
       title={t('generator.print.title')}
       ready={ready}
       preview={scenes && sceneToSvg(scenes.page)}

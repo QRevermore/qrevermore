@@ -678,7 +678,8 @@
           "letter": "US Letter"
         },
         "bleed": "Abbondanza: il colore supera la linea di taglio di 2 mm"
-      }
+      },
+      "suggested": "Da stampare: {kit}"
     },
     "health": {
       "run": "Prova la robustezza",

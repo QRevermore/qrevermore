@@ -18,6 +18,7 @@ import {
   Share2,
   Star,
   Type,
+  UtensilsCrossed,
   Wifi,
 } from 'lucide-react';
 
@@ -47,4 +48,5 @@ export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
 /** Same, for the pages made for one use. */
 export const TOOL_ICONS: Record<ToolSlug, LucideIcon> = {
   'qr-code-with-logo': ImagePlus,
+  'restaurant-menu-qr-code': UtensilsCrossed,
 };

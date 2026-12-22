@@ -678,7 +678,8 @@
           "letter": "US Letter"
         },
         "bleed": "Bleed: the color runs 2 mm past the cut line"
-      }
+      },
+      "suggested": "Ready to print: {kit}"
     },
     "health": {
       "run": "Test robustness",

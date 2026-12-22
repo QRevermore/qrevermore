@@ -249,7 +249,7 @@ export const de: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'QR-Code für die Speisekarte',
       },
     },

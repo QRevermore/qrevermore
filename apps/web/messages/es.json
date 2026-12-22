@@ -678,7 +678,8 @@
           "letter": "Carta (US Letter)"
         },
         "bleed": "Sangrado: el color pasa 2 mm de la línea de corte"
-      }
+      },
+      "suggested": "Para imprimir: {kit}"
     },
     "health": {
       "run": "Probar la robustez",

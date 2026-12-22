@@ -41,4 +41,44 @@ export const nl: ToolPagesContent = {
       },
     ],
   },
+  'restaurant-menu-qr-code': {
+    title: 'Gratis QR-code voor je restaurantmenu',
+    description:
+      'Maak van de link naar je menukaart een tafelkaart die klaar is om te printen. Gratis, zonder account of abonnement, ook als je gerechten veranderen.',
+    h1: 'QR-code voor een restaurantmenu',
+    name: 'Menu-QR-code',
+    card: 'Van de link naar je menu tot tafelkaart.',
+    intro:
+      'Plak de link naar je menu en print de tafelkaart. De kleuren, het kader en de tekst “Scan voor het menu” staan al klaar, en de code bevat je eigen link, zonder abonnement erachter.',
+    how: {
+      title: 'Hoe krijg ik mijn menu op tafel?',
+      steps: [
+        'Zet het menu online en kopieer de link. Geen website? Een pdf in een gedeelde onlinemap werkt ook.',
+        'Plak de link hieronder. Pas de kleuren aan of voeg je logo toe als je wilt.',
+        'Open de tafelkaart, download de pdf, print die op 100 % en vouw hem in het midden.',
+      ],
+    },
+    tips: {
+      title: 'Link, wijzigingen en printformaat',
+      items: [
+        'Waar zet je het menu: op je website, je reserverings- of bestelpagina, of in een gedeelde pdf. Open de link eerst in een privévenster, zodat je zeker weet dat gasten niet hoeven in te loggen.',
+        'Andere gerechten of prijzen: houd hetzelfde adres en vervang wat erachter staat. De geprinte code blijft gelijk.',
+        'Op tafel: 3 cm is het minimum, 5 cm is prettig. De tafelkaart print de code groter, zodat gasten hem kunnen scannen zonder hem op te pakken.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Moet ik elke maand betalen om de code te laten werken?',
+        a: 'Nee. De code bevat je link en verder niets: er is geen abonnement en hij hangt niet af van QRevermore.',
+      },
+      {
+        q: 'Kan één code het menu in meerdere talen openen?',
+        a: 'Ja, als je pagina een taalkeuze biedt. Je kunt ook per taal een code maken en de taal in het kader zetten.',
+      },
+      {
+        q: 'Kan ik voor elke tafel een andere code printen?',
+        a: 'Ja, als je bestelsysteem per tafel een link geeft. Plak de lijst in de bulkgenerator en je krijgt alle codes in één keer.',
+      },
+    ],
+  },
 };

@@ -251,7 +251,7 @@ export const es: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'Crear un QR para el menú',
       },
     },

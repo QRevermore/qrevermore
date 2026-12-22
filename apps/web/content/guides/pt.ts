@@ -249,7 +249,7 @@ export const pt: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'Criar QR code do cardápio',
       },
     },

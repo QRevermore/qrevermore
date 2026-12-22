@@ -41,4 +41,44 @@ export const fr: ToolPagesContent = {
       },
     ],
   },
+  'restaurant-menu-qr-code': {
+    title: 'QR code pour menu de restaurant, gratuit',
+    description:
+      'Transformez le lien de votre carte en chevalet de table prêt à imprimer. Gratuit, sans compte ni abonnement ; le code reste valable si les plats changent.',
+    h1: 'QR code pour un menu de restaurant',
+    name: 'QR code de menu',
+    card: 'Du lien de la carte au chevalet de table.',
+    intro:
+      'Collez le lien de votre carte et imprimez le chevalet. Les couleurs, le cadre et le texte « Scannez pour le menu » sont déjà en place, et le code contient votre propre lien, sans abonnement derrière.',
+    how: {
+      title: 'Comment passer de ma carte à la table ?',
+      steps: [
+        'Mettez la carte en ligne et copiez son lien. Pas de site ? Un PDF dans un dossier partagé en ligne convient aussi.',
+        'Collez le lien ci-dessous. Changez les couleurs ou ajoutez votre logo si vous voulez.',
+        'Ouvrez le chevalet de table, téléchargez le PDF, imprimez-le à 100 % et pliez-le au milieu.',
+      ],
+    },
+    tips: {
+      title: 'Lien, mises à jour et taille d’impression',
+      items: [
+        'Où héberger la carte : votre site, votre page de réservation ou de commande, ou un PDF partagé. Ouvrez d’abord le lien en navigation privée, pour vérifier qu’aucune connexion n’est demandée aux clients.',
+        'Plats ou prix qui changent : gardez la même adresse et remplacez ce qu’elle affiche. Le code imprimé ne bouge pas.',
+        'Sur la table : 3 cm au minimum, 5 cm pour être à l’aise. Le chevalet imprime le code plus grand, et vos clients le scannent sans le prendre en main.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Faut-il payer chaque mois pour que le code continue de marcher ?',
+        a: 'Non. Le code contient votre lien et rien d’autre : pas d’abonnement, et il ne dépend pas de l’existence de QRevermore.',
+      },
+      {
+        q: 'Un seul code peut-il ouvrir la carte en plusieurs langues ?',
+        a: 'Oui, si votre page propose le choix de la langue. Sinon, faites un code par langue et écrivez la langue dans le cadre.',
+      },
+      {
+        q: 'Puis-je imprimer un code différent par table ?',
+        a: 'Oui, si votre outil de commande donne un lien par table. Collez la liste dans la génération en masse pour obtenir tous les codes d’un coup.',
+      },
+    ],
+  },
 };

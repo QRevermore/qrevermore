@@ -41,4 +41,44 @@ export const it: ToolPagesContent = {
       },
     ],
   },
+  'restaurant-menu-qr-code': {
+    title: 'Codice QR per il menu del ristorante, gratis',
+    description:
+      'Trasforma il link del tuo menu in un segnatavolo pronto da stampare. Gratis, senza account né canone, e il codice resta valido se i piatti cambiano.',
+    h1: 'Codice QR per il menu del ristorante',
+    name: 'Codice QR per menu',
+    card: 'Dal link del menu al segnatavolo.',
+    intro:
+      'Incolla il link del tuo menu e stampa il segnatavolo. I colori, la cornice e la scritta «Scansiona per il menu» sono già pronti, e il codice contiene il tuo link, senza alcun abbonamento.',
+    how: {
+      title: 'Come porto il mio menu sul tavolo?',
+      steps: [
+        'Metti il menu online e copia il link. Non hai un sito? Va bene anche un PDF in una cartella condivisa online.',
+        'Incolla il link qui sotto. Se vuoi, cambia i colori o aggiungi il tuo logo.',
+        'Apri il segnatavolo, scarica il PDF, stampalo al 100 % e piegalo a metà.',
+      ],
+    },
+    tips: {
+      title: 'Link, aggiornamenti e dimensioni di stampa',
+      items: [
+        'Dove metterlo: sul tuo sito, sulla pagina delle prenotazioni o degli ordini, o in un PDF condiviso. Prima apri il link in una finestra anonima, per essere sicuro che ai clienti non venga chiesto di accedere.',
+        'Se cambiano piatti o prezzi: tieni lo stesso indirizzo e sostituisci ciò che mostra. Il codice stampato non cambia.',
+        'Sul tavolo: 3 cm è il minimo, 5 cm è comodo. Il segnatavolo stampa il codice più grande, così si scansiona senza prenderlo in mano.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Devo pagare ogni mese perché il codice funzioni?',
+        a: 'No. Il codice contiene il tuo link e nient’altro: non c’è abbonamento e non dipende dal fatto che QRevermore resti online.',
+      },
+      {
+        q: 'Un solo codice può aprire il menu in più lingue?',
+        a: 'Sì, se la tua pagina permette di scegliere la lingua. Altrimenti crea un codice per lingua e scrivi la lingua nella cornice.',
+      },
+      {
+        q: 'Posso stampare un codice diverso per ogni tavolo?',
+        a: 'Sì, se il tuo sistema di ordinazione dà un link per tavolo. Incolla l’elenco nel generatore in serie per avere tutti i codici in una volta.',
+      },
+    ],
+  },
 };

@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 - QR code with logo page (`/qr-code-with-logo`) in nine languages: the generator with the logo options
   open.
+- Restaurant menu page (`/restaurant-menu-qr-code`): the restaurant design and frame are set, and the
+  table tent is offered right after the code.
 
 ## [1.6.1] - 2026-12-22
 
