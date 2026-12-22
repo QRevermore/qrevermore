@@ -17,7 +17,7 @@ import {
   renderSvg,
   scanContrast,
 } from '@qrevermore/qr';
-import { AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Wand2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
@@ -27,6 +27,8 @@ import {
   dotColorsOf,
   errorCorrectionOf,
 } from '@/lib/generator/design.ts';
+import { PALETTES, type PaletteId, paletteOf, palettePatch } from '@/lib/generator/palettes.ts';
+import { colorFix, colorIssue } from '@/lib/generator/scan.ts';
 import type { CustomizeTab } from '@/lib/generator/start.ts';
 
 import { Field, inputClass, TextField } from '../forms/Field.tsx';
@@ -76,6 +78,8 @@ interface CustomizePanelProps {
   autoCaption: string;
   /** The tab shown first; the templates by default. */
   initialTab?: CustomizeTab | undefined;
+  /** The preview still shows the example: nothing has been typed. */
+  example?: boolean;
 }
 
 /**
@@ -89,6 +93,7 @@ export default function CustomizePanel({
   onPreset,
   autoCaption,
   initialTab,
+  example = false,
 }: CustomizePanelProps) {
   const t = useTranslations();
   // The weakest of the dots' colors (both ends of a gradient) is the one that counts.
@@ -97,6 +102,8 @@ export default function CustomizePanel({
     .reduce((worst, c) => (c.ratio < worst.ratio || c.inverted ? c : worst));
   const ratio = contrast.ratio.toFixed(1);
   const gradient = design.gradient;
+  // With a code of one's own, the check next to the preview offers the fix.
+  const fix = example && colorIssue(design) ? colorFix(design) : null;
 
   return (
     <div className="flex flex-col gap-5" data-testid="customize-panel">
@@ -155,7 +162,70 @@ export default function CustomizePanel({
             label: t('generator.customize.colors.title'),
             content: (
               <>
-                {' '}
+                <ChoiceGroup<PaletteId>
+                  legend={t('generator.customize.palettes.title')}
+                  name="qr-palette"
+                  tiles
+                  value={paletteOf(design)}
+                  onChange={(id) => onChange(palettePatch(id))}
+                  options={PALETTES.map((palette) => ({
+                    value: palette.id,
+                    label: t(`generator.customize.palettes.${palette.id}`),
+                    visual: (
+                      <span
+                        className="flex h-9 w-full items-center justify-center gap-1 rounded-sm ring-1 ring-zinc-900/10 ring-inset"
+                        style={{ backgroundColor: palette.background }}
+                        aria-hidden="true"
+                      >
+                        <span
+                          className="size-3.5 rounded-full"
+                          style={{ backgroundColor: palette.foreground }}
+                        />
+                        <span
+                          className="size-3.5 rounded-full"
+                          style={{ backgroundColor: palette.eyeColor }}
+                        />
+                      </span>
+                    ),
+                  }))}
+                />
+                <div className="flex flex-col items-start gap-2">
+                  <p
+                    aria-live="polite"
+                    data-testid="contrast"
+                    className={`flex items-start gap-2 text-sm ${
+                      contrast.level === 'good'
+                        ? 'text-zinc-700 dark:text-zinc-300'
+                        : 'font-medium text-amber-900 dark:text-amber-200'
+                    }`}
+                  >
+                    {contrast.level === 'good' ? (
+                      <CheckCircle2
+                        className="mt-0.5 size-4 shrink-0 text-accent dark:text-accent-on-dark"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>
+                      {t(`generator.customize.contrast.${contrast.level}`, { ratio })}
+                      {contrast.inverted && (
+                        <span className="block">{t('generator.customize.contrast.inverted')}</span>
+                      )}
+                    </span>
+                  </p>
+                  {fix && (
+                    <button
+                      type="button"
+                      onClick={() => onChange(fix.patch)}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-(--radius-input) border border-zinc-300 bg-white px-4 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                    >
+                      <Wand2 className="size-4" aria-hidden="true" />
+                      {t(`generator.scan.fix.${fix.id}`)}
+                    </button>
+                  )}
+                </div>
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <ColorField
                     label={t('generator.customize.colors.foreground')}
@@ -237,30 +307,6 @@ export default function CustomizePanel({
                     onChange={(eyeInnerColor) => onChange({ eyeInnerColor })}
                   />
                 </div>
-                <p
-                  aria-live="polite"
-                  data-testid="contrast"
-                  className={`flex items-start gap-2 text-sm ${
-                    contrast.level === 'good'
-                      ? 'text-zinc-700 dark:text-zinc-300'
-                      : 'font-medium text-amber-900 dark:text-amber-200'
-                  }`}
-                >
-                  {contrast.level === 'good' ? (
-                    <CheckCircle2
-                      className="mt-0.5 size-4 shrink-0 text-accent dark:text-accent-on-dark"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  )}
-                  <span>
-                    {t(`generator.customize.contrast.${contrast.level}`, { ratio })}
-                    {contrast.inverted && (
-                      <span className="block">{t('generator.customize.contrast.inverted')}</span>
-                    )}
-                  </span>
-                </p>
                 <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-sm font-medium">
                   <input
                     type="checkbox"

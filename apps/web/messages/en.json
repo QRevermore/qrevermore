@@ -453,7 +453,18 @@
         "text": "Text",
         "hint": "Left empty, it shows what the code opens, for people who can’t scan it."
       },
-      "fixed": "The standard sets the look of this code: black on white, 46 mm wide, with the Swiss cross in the center. Logo, colors and frames are turned off because banks refuse them."
+      "fixed": "The standard sets the look of this code: black on white, 46 mm wide, with the Swiss cross in the center. Logo, colors and frames are turned off because banks refuse them.",
+      "palettes": {
+        "title": "Ready-made palettes",
+        "green": "Green",
+        "blue": "Blue",
+        "red": "Red",
+        "purple": "Purple",
+        "orange": "Orange",
+        "pink": "Pink",
+        "turquoise": "Turquoise",
+        "gold": "Gold"
+      }
     },
     "scan": {
       "ok": "Checked: it scans.",

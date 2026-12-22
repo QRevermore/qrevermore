@@ -453,7 +453,18 @@
         "text": "Texte",
         "hint": "Laissé vide, il affiche ce que le code ouvre, pour ceux qui ne peuvent pas le scanner."
       },
-      "fixed": "La norme fixe l’aspect de ce code : noir sur blanc, 46 mm de large, avec la croix suisse au centre. Logo, couleurs et cadre sont désactivés, car les banques les refusent."
+      "fixed": "La norme fixe l’aspect de ce code : noir sur blanc, 46 mm de large, avec la croix suisse au centre. Logo, couleurs et cadre sont désactivés, car les banques les refusent.",
+      "palettes": {
+        "title": "Palettes prêtes",
+        "green": "Vert",
+        "blue": "Bleu",
+        "red": "Rouge",
+        "purple": "Violet",
+        "orange": "Orange",
+        "pink": "Rose",
+        "turquoise": "Turquoise",
+        "gold": "Or"
+      }
     },
     "scan": {
       "ok": "Vérifié : il se scanne.",

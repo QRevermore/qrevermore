@@ -453,7 +453,18 @@
         "text": "Testo",
         "hint": "Se lo lasci vuoto, mostra che cosa apre il codice, per chi non può scansionarlo."
       },
-      "fixed": "L’aspetto di questo codice è fissato dalla norma: nero su bianco, largo 46 mm, con la croce svizzera al centro. Logo, colori e cornici sono disattivati perché le banche li rifiutano."
+      "fixed": "L’aspetto di questo codice è fissato dalla norma: nero su bianco, largo 46 mm, con la croce svizzera al centro. Logo, colori e cornici sono disattivati perché le banche li rifiutano.",
+      "palettes": {
+        "title": "Palette pronte",
+        "green": "Verde",
+        "blue": "Blu",
+        "red": "Rosso",
+        "purple": "Viola",
+        "orange": "Arancione",
+        "pink": "Rosa",
+        "turquoise": "Turchese",
+        "gold": "Oro"
+      }
     },
     "scan": {
       "ok": "Verificato: si scansiona.",

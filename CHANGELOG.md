@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
   open.
 - Restaurant menu page (`/restaurant-menu-qr-code`): the restaurant design and frame are set, and the
   table tent is offered right after the code.
+- Colored QR code page (`/colored-qr-code`), and eight ready-made palettes in the color options. The
+  contrast check moved to the top of the colors, with a one-click fix before anything is typed.
 
 ## [1.6.1] - 2026-12-22
 

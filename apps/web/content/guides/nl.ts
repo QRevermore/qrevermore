@@ -86,7 +86,7 @@ export const nl: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Ontwerp een QR-code' },
+      cta: { type: 'colored-qr-code', label: 'Ontwerp een QR-code' },
     },
     'static-vs-dynamic': {
       title: 'Statische of dynamische QR-code: wat kies je?',

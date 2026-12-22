@@ -81,4 +81,44 @@ export const it: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Generatore di codici QR colorati, gratis',
+    description:
+      'Crea un codice QR con i tuoi colori: palette pronte, sfumature e contrasto controllato in diretta, così si scansiona sempre. Gratis, senza registrazione.',
+    h1: 'Generatore di codici QR colorati',
+    name: 'Codice QR colorato',
+    card: 'I tuoi colori, con controllo del contrasto.',
+    intro:
+      'Scegli una palette o inserisci i colori del tuo marchio e tieni d’occhio il contrasto. Se un colore è troppo chiaro per i telefoni, un clic lo scurisce quanto basta.',
+    how: {
+      title: 'Come si crea un codice QR a colori?',
+      steps: [
+        'Scegli una delle palette pronte: hanno tutte abbastanza contrasto per la scansione.',
+        'Regolala con i tuoi codici esadecimali: punti, sfondo, angoli o una sfumatura.',
+        'Incolla il link, controlla che il codice si scansioni e scaricalo.',
+      ],
+    },
+    tips: {
+      title: 'I colori sullo schermo e sulla carta',
+      items: [
+        'Scuro su chiaro vince sempre. Un colore chiaro come il giallo o il celeste sta meglio sullo sfondo, con i punti scuri.',
+        'I punti bianchi su fondo scuro sono eleganti, ma non tutti i lettori li accettano. Per quello stile, metti un codice normale su un riquadro chiaro nella tua grafica scura.',
+        'In stampa i colori risultano più scuri o spenti che sullo schermo. Per una tipografia, invia il file PDF o EPS e chiedi una prova prima della tiratura.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Un codice QR può essere verde, blu o rosso?',
+        a: 'Sì. Verde scuro, blu navy, rosso intenso, viola e marrone si scansionano. Conta la differenza di luminosità, non il colore in sé.',
+      },
+      {
+        q: 'Posso usare due colori nello stesso codice?',
+        a: 'Sì. I punti possono sfumare da un colore all’altro e gli angoli avere il loro. Ogni colore deve restare nettamente più scuro dello sfondo.',
+      },
+      {
+        q: 'Uno sfondo trasparente funziona?',
+        a: 'Sì, se metti il codice su una superficie chiara e uniforme. Il generatore lo verifica come se fosse sul bianco: su una foto o un colore scuro, provalo tu.',
+      },
+    ],
+  },
 };

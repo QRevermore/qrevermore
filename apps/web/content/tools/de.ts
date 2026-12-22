@@ -81,4 +81,44 @@ export const de: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Farbige QR-Codes erstellen, kostenlos',
+    description:
+      'Erstellen Sie einen QR-Code in Ihren Farben: fertige Paletten, Verläufe und eine laufende Kontrastprüfung, damit er scannbar bleibt. Kostenlos.',
+    h1: 'Generator für farbige QR-Codes',
+    name: 'Farbiger QR-Code',
+    card: 'Ihre Farben, mit Kontrastprüfung.',
+    intro:
+      'Wählen Sie eine Palette oder geben Sie Ihre Markenfarben ein und behalten Sie den Kontrast im Blick. Ist eine Farbe zu blass für Handys, macht ein Klick sie dunkel genug.',
+    how: {
+      title: 'Wie erstelle ich einen farbigen QR-Code?',
+      steps: [
+        'Wählen Sie eine der fertigen Paletten: Jede hat genug Kontrast zum Scannen.',
+        'Passen Sie sie mit eigenen Hex-Codes an: Punkte, Hintergrund, Ecken oder ein Verlauf.',
+        'Fügen Sie Ihren Link ein, prüfen Sie, ob der Code scannbar ist, und laden Sie ihn herunter.',
+      ],
+    },
+    tips: {
+      title: 'Farben am Bildschirm und auf Papier',
+      items: [
+        'Dunkel auf Hell gewinnt immer. Helle Farben wie Gelb oder Himmelblau eignen sich als Hintergrund, mit dunklen Punkten darauf.',
+        'Weiße Punkte auf dunklem Grund sehen gut aus, aber nicht jeder Scanner akzeptiert sie. Setzen Sie für diesen Stil einen normalen Code auf ein helles Feld in Ihrem dunklen Layout.',
+        'Gedruckt wirken Farben dunkler oder matter als am Bildschirm. Schicken Sie der Druckerei die PDF- oder EPS-Datei und bitten Sie vor der Auflage um einen Probedruck.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Kann ein QR-Code grün, blau oder rot sein?',
+        a: 'Ja. Dunkelgrün, Marineblau, Tiefrot, Violett und Braun lassen sich scannen. Entscheidend ist der Helligkeitsunterschied, nicht die Farbe selbst.',
+      },
+      {
+        q: 'Kann ich zwei Farben in einem Code verwenden?',
+        a: 'Ja. Die Punkte können von einer Farbe in eine andere übergehen, und die Ecken können eine eigene Farbe haben. Jede Farbe muss deutlich dunkler als der Hintergrund bleiben.',
+      },
+      {
+        q: 'Funktioniert ein transparenter Hintergrund?',
+        a: 'Ja, wenn Sie den Code auf eine helle, einfarbige Fläche setzen. Der Generator prüft ihn wie auf Weiß: Auf einem Foto oder dunkler Farbe müssen Sie ihn selbst testen.',
+      },
+    ],
+  },
 };

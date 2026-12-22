@@ -86,7 +86,7 @@ export const en: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Design a QR code' },
+      cta: { type: 'colored-qr-code', label: 'Design a QR code' },
     },
     'static-vs-dynamic': {
       title: 'Static vs dynamic QR codes: which to choose?',

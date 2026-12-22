@@ -81,4 +81,44 @@ export const pt: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Gerador de código QR colorido, grátis',
+    description:
+      'Crie um código QR com as suas cores: paletas prontas, degradês e contraste verificado na hora, para ele continuar lendo. Grátis e sem cadastro.',
+    h1: 'Gerador de código QR colorido',
+    name: 'Código QR colorido',
+    card: 'Suas cores, com controle de contraste.',
+    intro:
+      'Escolha uma paleta ou digite as cores da sua marca e acompanhe o contraste na hora. Se uma cor for clara demais para os celulares, um clique a deixa escura o suficiente.',
+    how: {
+      title: 'Como faço um código QR colorido?',
+      steps: [
+        'Escolha uma das paletas prontas: todas têm contraste suficiente para a leitura.',
+        'Ajuste com seus próprios códigos hexadecimais: pontos, fundo, cantos ou um degradê.',
+        'Cole seu link, confira se o código lê e baixe.',
+      ],
+    },
+    tips: {
+      title: 'As cores na tela e no papel',
+      items: [
+        'Escuro sobre claro sempre ganha. Uma cor clara como amarelo ou azul-celeste fica melhor no fundo, com os pontos escuros.',
+        'Pontos brancos em fundo escuro são bonitos, mas nem todo leitor aceita. Para esse estilo, coloque um código normal sobre um cartão claro dentro da sua arte escura.',
+        'Impressas, as cores saem mais escuras ou apagadas do que na tela. Para uma gráfica, envie o arquivo PDF ou EPS e peça uma prova antes da tiragem.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Um código QR pode ser verde, azul ou vermelho?',
+        a: 'Sim. Verde-escuro, azul-marinho, vermelho profundo, roxo e marrom são lidos. O que conta é a diferença de luminosidade, não a cor em si.',
+      },
+      {
+        q: 'Posso usar duas cores no mesmo código?',
+        a: 'Sim. Os pontos podem passar de uma cor para outra e os cantos podem ter a sua. Cada cor precisa continuar bem mais escura que o fundo.',
+      },
+      {
+        q: 'Fundo transparente funciona?',
+        a: 'Sim, se você colocar o código em uma superfície clara e lisa. O gerador verifica como se fosse branco: sobre uma foto ou cor escura, teste você mesmo.',
+      },
+    ],
+  },
 };

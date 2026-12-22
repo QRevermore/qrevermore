@@ -86,7 +86,7 @@ export const es: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Diseñar un código QR' },
+      cta: { type: 'colored-qr-code', label: 'Diseñar un código QR' },
     },
     'static-vs-dynamic': {
       title: 'Código QR estático o dinámico: ¿cuál elegir?',

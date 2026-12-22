@@ -52,6 +52,31 @@ test('the restaurant page goes from the menu link to a table tent', async ({ pag
   await expect(page).toHaveURL(/\/restaurant-menu-qr-code$/);
 });
 
+test('the color page opens on the palettes and fixes a pale color at once', async ({ page }) => {
+  await page.goto('/colored-qr-code');
+  await page.locator('[data-generator][data-interactive]').waitFor();
+  await expect(page.getByRole('tab', { name: 'Colors' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('radio', { name: 'Green' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Blue' }).check();
+  const example = async () =>
+    decodeURIComponent((await page.getByTestId('qr-example').getAttribute('src')) ?? '');
+  await expect.poll(example).toContain('fill="#1e3a8a"');
+
+  // Before anything is typed, the warning brings its own fix.
+  await page.getByRole('textbox', { name: 'Hex code for Dots' }).fill('#fde047');
+  await expect(page.getByTestId('contrast')).toContainText('too low');
+  await expect(page.getByRole('radio', { name: 'Blue' })).not.toBeChecked();
+  await page.getByRole('button', { name: 'Use darker colors' }).click();
+  await expect(page.getByTestId('contrast')).toContainText('scans well');
+
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com');
+  await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
+
+  await page.goto('/guides/colors');
+  await page.getByRole('main').getByRole('link', { name: 'Design a QR code' }).click();
+  await expect(page).toHaveURL(/\/colored-qr-code$/);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

@@ -86,7 +86,7 @@ export const ar: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'صمّم رمز QR' },
+      cta: { type: 'colored-qr-code', label: 'صمّم رمز QR' },
     },
     'static-vs-dynamic': {
       title: 'رمز QR ثابت أم ديناميكي: أيهما تختار؟',

@@ -86,7 +86,7 @@ export const pt: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Personalizar um código QR' },
+      cta: { type: 'colored-qr-code', label: 'Personalizar um código QR' },
     },
     'static-vs-dynamic': {
       title: 'Código QR estático ou dinâmico?',

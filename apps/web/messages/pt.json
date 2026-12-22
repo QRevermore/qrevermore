@@ -453,7 +453,18 @@
         "text": "Texto",
         "hint": "Se ficar vazio, mostra o que o código abre, para quem não consegue escanear."
       },
-      "fixed": "O padrão define a aparência deste código: preto no branco, 46 mm de largura, com a cruz suíça no centro. Logo, cores e moldura ficam desativados porque os bancos os recusam."
+      "fixed": "O padrão define a aparência deste código: preto no branco, 46 mm de largura, com a cruz suíça no centro. Logo, cores e moldura ficam desativados porque os bancos os recusam.",
+      "palettes": {
+        "title": "Paletas prontas",
+        "green": "Verde",
+        "blue": "Azul",
+        "red": "Vermelho",
+        "purple": "Roxo",
+        "orange": "Laranja",
+        "pink": "Rosa",
+        "turquoise": "Turquesa",
+        "gold": "Dourado"
+      }
     },
     "scan": {
       "ok": "Verificado: ele lê.",

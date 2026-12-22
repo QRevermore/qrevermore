@@ -453,7 +453,18 @@
         "text": "Tekst",
         "hint": "Laat je het leeg, dan staat er wat de code opent, voor wie hem niet kan scannen."
       },
-      "fixed": "De norm bepaalt hoe deze code eruitziet: zwart op wit, 46 mm breed, met het Zwitserse kruis in het midden. Logo, kleuren en kaders staan uit omdat banken ze weigeren."
+      "fixed": "De norm bepaalt hoe deze code eruitziet: zwart op wit, 46 mm breed, met het Zwitserse kruis in het midden. Logo, kleuren en kaders staan uit omdat banken ze weigeren.",
+      "palettes": {
+        "title": "Kant-en-klare paletten",
+        "green": "Groen",
+        "blue": "Blauw",
+        "red": "Rood",
+        "purple": "Paars",
+        "orange": "Oranje",
+        "pink": "Roze",
+        "turquoise": "Turquoise",
+        "gold": "Goud"
+      }
     },
     "scan": {
       "ok": "Gecontroleerd: de code scant.",

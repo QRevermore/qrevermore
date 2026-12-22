@@ -86,7 +86,7 @@ export const tr: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'QR kod tasarla' },
+      cta: { type: 'colored-qr-code', label: 'QR kod tasarla' },
     },
     'static-vs-dynamic': {
       title: 'Statik mi, dinamik mi: hangi QR kod?',
