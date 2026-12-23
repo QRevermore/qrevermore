@@ -20,6 +20,7 @@ import {
   errorCorrectionOf,
   hasFixedDesign,
   svgOptionsOf,
+  updateDesign,
 } from '@/lib/generator/design.ts';
 import { ERROR_FIELD, generate, type GenerateResult } from '@/lib/generator/result.ts';
 import type { GeneratorStart } from '@/lib/generator/start.ts';
@@ -149,10 +150,15 @@ const PREVIEW_DELAY_MS = 150;
  */
 export function Generator({ start = {} }: { start?: GeneratorStart }) {
   const t = useTranslations();
-  const [state, dispatch] = useReducer(generatorReducer, start, ({ type = 'url' }) => ({
-    ...INITIAL_STATE,
-    type,
-  }));
+  const [state, dispatch] = useReducer(
+    generatorReducer,
+    start,
+    ({ type = 'url', design = {} }) => ({
+      ...INITIAL_STATE,
+      type,
+      design: updateDesign(INITIAL_STATE.design, design),
+    }),
+  );
   const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());
 
   const describe = (r: GenerateResult) =>
@@ -308,12 +314,17 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
     </div>
   );
 
+  // The kit a page is about comes right after the code; the others wait below the sharing.
+  const suggestedKit = start.kit && state.type !== 'swiss-qr-bill' && (
+    <PrintKit result={result} state={debounced} suggested={start.kit} />
+  );
+
   const print =
     state.type === 'swiss-qr-bill' ? (
       <PaymentPart result={result} />
     ) : (
       <div className="flex flex-wrap justify-center">
-        <PrintKit result={result} state={debounced} />
+        {!suggestedKit && <PrintKit result={result} state={debounced} />}
         <ArtMode result={result} size={design.pngSize} />
       </div>
     );
@@ -445,11 +456,13 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
           <div className="mt-5 hidden flex-col gap-3 lg:flex">
             {health}
             <DownloadBar result={result} latest={latestWithSave} transparent={design.transparent} />
+            {suggestedKit}
             <ShareActions result={result} latest={latest} link={link} />
             <div className="flex justify-center">{print}</div>
           </div>
         </div>
         <div className="flex flex-col items-center gap-1 lg:hidden">
+          {suggestedKit}
           <ShareActions result={result} latest={latest} link={link} />
           {print}
           <div className="w-full">{health}</div>

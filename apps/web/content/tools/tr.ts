@@ -41,4 +41,44 @@ export const tr: ToolPagesContent = {
       },
     ],
   },
+  'restaurant-menu-qr-code': {
+    title: 'Restoran menüsü için ücretsiz QR kod',
+    description:
+      'Menünüzün bağlantısını yazdırmaya hazır bir masa kartına dönüştürün. Ücretsiz, hesapsız, aboneliksiz; yemekler değişse de kod çalışmaya devam eder.',
+    h1: 'Restoran menüsü için QR kod',
+    name: 'Menü QR kodu',
+    card: 'Menü bağlantısından masa kartına.',
+    intro:
+      'Menünüzün bağlantısını yapıştırın ve masa kartını yazdırın. Renkler, çerçeve ve “Menü için tarayın” yazısı hazır; kod, arkasında abonelik olmadan kendi bağlantınızı taşır.',
+    how: {
+      title: 'Menümü masaya nasıl taşırım?',
+      steps: [
+        'Menüyü internete koyun ve bağlantısını kopyalayın. Siteniz yok mu? Paylaşılan bir çevrimiçi klasördeki PDF de olur.',
+        'Bağlantıyı aşağıya yapıştırın. İsterseniz renkleri değiştirin veya logonuzu ekleyin.',
+        'Masa kartını açın, PDF’i indirin, %100 ölçekte yazdırın ve ortadan katlayın.',
+      ],
+    },
+    tips: {
+      title: 'Bağlantı, güncelleme ve baskı boyutu',
+      items: [
+        'Nerede dursun: web sitenizde, rezervasyon veya sipariş sayfanızda ya da paylaşılan bir PDF’te. Müşterilerden oturum açmaları istenmediğinden emin olmak için bağlantıyı önce gizli pencerede açın.',
+        'Yemek veya fiyat değişirse: aynı adresi koruyun, gösterdiği içeriği değiştirin. Basılı kod aynı kalır.',
+        'Masada: en az 3 cm, rahat okuma için 5 cm. Masa kartı kodu bundan büyük basar; misafirler eline almadan tarayabilir.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Kodun çalışması için her ay ödeme yapmam gerekir mi?',
+        a: 'Hayır. Kodda yalnızca bağlantınız vardır: abonelik yoktur ve QRevermore’un yayında kalmasına bağlı değildir.',
+      },
+      {
+        q: 'Tek bir kod menüyü birden çok dilde açabilir mi?',
+        a: 'Evet, sayfanız dil seçimi sunuyorsa. Diğer seçenek, her dil için bir kod yapıp dili çerçeveye yazmaktır.',
+      },
+      {
+        q: 'Her masa için farklı bir kod basabilir miyim?',
+        a: 'Evet, sipariş sisteminiz masa başına bir bağlantı veriyorsa. Listeyi toplu oluşturucuya yapıştırın, tüm kodları bir kerede alın.',
+      },
+    ],
+  },
 };

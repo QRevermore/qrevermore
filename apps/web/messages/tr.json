@@ -678,7 +678,8 @@
           "letter": "US Letter"
         },
         "bleed": "Taşma payı: renk kesim çizgisini 2 mm aşar"
-      }
+      },
+      "suggested": "Yazdırmak için: {kit}"
     },
     "health": {
       "run": "Dayanıklılığı test et",

@@ -678,7 +678,8 @@
           "letter": "US Letter"
         },
         "bleed": "Fond perdu : la couleur dépasse la ligne de coupe de 2 mm"
-      }
+      },
+      "suggested": "À imprimer : {kit}"
     },
     "health": {
       "run": "Tester la robustesse",

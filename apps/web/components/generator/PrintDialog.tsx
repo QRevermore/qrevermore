@@ -6,6 +6,8 @@ interface PrintDialogProps {
   /** The button that opens the dialog, and the dialog's title. */
   open: string;
   title: string;
+  /** A full-width outlined button, for the next step the page suggests. */
+  prominent?: boolean;
   /** The button's icon: a printer by default. */
   icon?: ComponentType<{ className?: string; 'aria-hidden'?: 'true' }>;
   /** False while there is no code to print. */
@@ -25,6 +27,7 @@ interface PrintDialogProps {
 export function PrintDialog({
   open,
   title,
+  prominent = false,
   icon: Icon = Printer,
   ready,
   preview,
@@ -54,7 +57,11 @@ export function PrintDialog({
         type="button"
         disabled={!ready}
         onClick={() => dialog.current?.showModal()}
-        className="inline-flex min-h-11 items-center gap-2 rounded-(--radius-input) px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
+        className={`inline-flex min-h-11 items-center gap-2 rounded-(--radius-input) px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${
+          prominent
+            ? 'w-full justify-center border border-accent font-semibold text-accent hover:bg-accent-soft dark:border-accent-on-dark dark:text-accent-on-dark dark:hover:bg-zinc-800'
+            : 'font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
+        }`}
       >
         <Icon className="size-4" aria-hidden="true" />
         {open}

@@ -100,6 +100,7 @@ describe('hreflang and sitemap', () => {
       '/upi',
       '/gs1-digital-link',
       '/qr-code-with-logo',
+      '/restaurant-menu-qr-code',
       '/qr-code-reader',
       '/batch',
       '/faq',
@@ -132,7 +133,7 @@ describe('hreflang and sitemap', () => {
       ar: 'http://localhost:3000/ar',
       'x-default': 'http://localhost:3000/',
     });
-    expect(entries).toHaveLength(40 * LOCALE_CODES.length);
+    expect(entries).toHaveLength(41 * LOCALE_CODES.length);
     for (const entry of entries) expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

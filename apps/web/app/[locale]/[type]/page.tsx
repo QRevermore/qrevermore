@@ -1,7 +1,7 @@
-import { CONTENT_TYPES } from '@qrevermore/qr';
+import { CONTENT_TYPES, type Template, TEMPLATES } from '@qrevermore/qr';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { LandingPage } from '@/components/seo/LandingPage.tsx';
 import type { LandingSlug } from '@/components/seo/TypeLinks.tsx';
@@ -10,6 +10,7 @@ import { typePage } from '@/content/types/index.ts';
 import { LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import type { GeneratorStart } from '@/lib/generator/start.ts';
+import { templatePatch } from '@/lib/generator/templates.ts';
 
 // Every type and tool page in every language, built at export time; anything else is a 404.
 export const dynamicParams = false;
@@ -26,10 +27,21 @@ const isLanding = (value: string): value is LandingSlug =>
 const contentOf = (locale: Locale, slug: LandingSlug) =>
   isTool(slug) ? toolPage(locale, slug) : typePage(locale, slug);
 
-/** How each tool page opens the generator. */
-const STARTS: Record<ToolSlug, GeneratorStart> = {
-  'qr-code-with-logo': { tab: 'logo' },
-};
+const RESTAURANT = TEMPLATES.find(({ id }) => id === 'restaurant') as Template;
+
+/** How a tool page opens the generator. */
+async function startOf(slug: ToolSlug): Promise<GeneratorStart> {
+  const t = await getTranslations();
+  switch (slug) {
+    case 'qr-code-with-logo':
+      return { tab: 'logo' };
+    case 'restaurant-menu-qr-code':
+      return {
+        design: templatePatch(RESTAURANT, t('generator.customize.frame.cta.menu')),
+        kit: 'table-tent',
+      };
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -66,7 +78,7 @@ export default async function TypePageRoute({ params }: PageProps<'/[locale]/[ty
       locale={locale}
       slug={type}
       page={page}
-      start={STARTS[type]}
+      start={await startOf(type)}
       guide={`/guides/${TOOL_GUIDES[type]}`}
     />
   ) : (

@@ -41,4 +41,44 @@ export const en: ToolPagesContent = {
       },
     ],
   },
+  'restaurant-menu-qr-code': {
+    title: 'Restaurant menu QR code generator, free',
+    description:
+      'Turn the link to your menu into a table tent ready to print. Free, no account, no monthly fee, and the code keeps working when your dishes change.',
+    h1: 'QR code for a restaurant menu',
+    name: 'Menu QR code',
+    card: 'From the menu link to a table tent.',
+    intro:
+      'Paste the link to your menu and print the table tent. The colors, the frame and the words “Scan for the menu” are already set, and the code holds your own link, with no subscription behind it.',
+    how: {
+      title: 'How do I get from my menu to the table?',
+      steps: [
+        'Put the menu online and copy its link. No website? A PDF in a shared online folder works too.',
+        'Paste the link below. Change the colors or add your logo if you like.',
+        'Open the table tent, download the PDF, print it at 100 % and fold it in the middle.',
+      ],
+    },
+    tips: {
+      title: 'Link, updates and print size',
+      items: [
+        'Where to host: your website, your booking or ordering page, or a shared PDF. Open the link in a private window first, to be sure customers won’t be asked to sign in.',
+        'Changing dishes or prices: keep the same address and replace what is behind it. The printed code doesn’t need to change.',
+        'On the table: 3 cm is the minimum, 5 cm is comfortable. The table tent prints the code larger than that, so guests can scan it without picking it up.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Do I have to pay every month to keep the code working?',
+        a: 'No. The code contains your link and nothing else: there is no subscription, and it doesn’t depend on QRevermore staying online.',
+      },
+      {
+        q: 'Can one code open the menu in several languages?',
+        a: 'Yes, if your page offers the choice of language. Another option is one code per language, with the language written in the frame.',
+      },
+      {
+        q: 'Can I print a different code for each table?',
+        a: 'Yes, if your ordering tool gives a link per table. Paste the list in the bulk generator to get all the codes at once.',
+      },
+    ],
+  },
 };

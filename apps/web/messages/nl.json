@@ -678,7 +678,8 @@
           "letter": "US Letter"
         },
         "bleed": "Afloop: de kleur loopt 2 mm over de snijlijn"
-      }
+      },
+      "suggested": "Om te printen: {kit}"
     },
     "health": {
       "run": "Stevigheid testen",

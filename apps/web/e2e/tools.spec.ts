@@ -25,6 +25,33 @@ test('the logo page opens the generator on the logo options', async ({ page, req
   expect((await request.get('/og/qr-code-with-logo.png')).status()).toBe(200);
 });
 
+test('the restaurant page goes from the menu link to a table tent', async ({ page }) => {
+  await page.goto('/restaurant-menu-qr-code');
+  await page.locator('[data-generator][data-interactive]').waitFor();
+  const preview = async () =>
+    decodeURIComponent((await page.getByTestId('qr-example').getAttribute('src')) ?? '');
+  await expect.poll(preview).toContain('Scan for the menu');
+  expect(await preview()).toContain('fill="#9a3412"');
+
+  const tent = page
+    .getByRole('button', { name: 'Ready to print: Table tent' })
+    .filter({ visible: true });
+  await expect(tent).toBeDisabled();
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com/menu');
+  await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
+  await tent.click();
+  const dialog = page.getByRole('dialog', { name: 'Print kit' });
+  await expect(dialog.getByRole('radio', { name: 'Table tent' })).toBeChecked();
+  await expect(dialog.getByRole('textbox', { name: 'Big text' })).toHaveValue('Scan for the menu');
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download PDF' }).click();
+  expect((await pending).suggestedFilename()).toBe('qrevermore-table-tent.pdf');
+
+  await page.goto('/guides/restaurant-menu-qr-code');
+  await page.getByRole('main').getByRole('link', { name: 'Make a menu QR code' }).click();
+  await expect(page).toHaveURL(/\/restaurant-menu-qr-code$/);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
