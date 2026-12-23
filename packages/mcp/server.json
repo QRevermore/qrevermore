@@ -3,7 +3,7 @@
   "name": "io.github.QRevermore/qrevermore",
   "title": "QRevermore",
   "description": "Make and read QR codes on your computer: static codes that never expire, no account, no server.",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "websiteUrl": "https://qrevermore.com",
   "repository": {
     "url": "https://github.com/QRevermore/qrevermore",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "@qrevermore/mcp",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "transport": {
         "type": "stdio"
       }

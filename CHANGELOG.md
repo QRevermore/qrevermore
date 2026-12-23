@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-23
+
 ### Added
 
 - QR code with logo page (`/qr-code-with-logo`) in nine languages: the generator with the logo options
@@ -237,7 +239,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.6.1...develop
+[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.7.0...develop
+[1.7.0]: https://github.com/QRevermore/qrevermore/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/QRevermore/qrevermore/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/QRevermore/qrevermore/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/QRevermore/qrevermore/compare/v1.5.0...v1.5.1
