@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
   contrast check moved to the top of the colors, with a one-click fix before anything is typed.
 - Comparison of free QR code generators (`/free-qr-code-generators`): facts from each product's own
   site, with the source and the date, and when another tool is the better choice.
+- MCP server: each release is listed in the official MCP registry, as
+  `io.github.QRevermore/qrevermore`.
 
 ### Changed
 

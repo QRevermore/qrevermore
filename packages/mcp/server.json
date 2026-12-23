@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.QRevermore/qrevermore",
+  "title": "QRevermore",
+  "description": "Make and read QR codes on your computer: static codes that never expire, no account, no server.",
+  "version": "1.6.1",
+  "websiteUrl": "https://qrevermore.com",
+  "repository": {
+    "url": "https://github.com/QRevermore/qrevermore",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@qrevermore/mcp",
+      "version": "1.6.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
