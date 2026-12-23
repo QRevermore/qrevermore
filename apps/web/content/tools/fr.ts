@@ -81,4 +81,44 @@ export const fr: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Générateur de QR code en couleur, gratuit',
+    description:
+      'Créez un QR code à vos couleurs : palettes prêtes, dégradés et contraste vérifié en direct, pour qu’il se scanne toujours. Gratuit et sans inscription.',
+    h1: 'Générateur de QR code en couleur',
+    name: 'QR code en couleur',
+    card: 'Vos couleurs, avec contrôle du contraste.',
+    intro:
+      'Choisissez une palette ou entrez les couleurs de votre marque, et suivez le contraste en direct. Si une couleur est trop pâle pour les téléphones, un clic suffit à la foncer.',
+    how: {
+      title: 'Comment créer un QR code en couleur ?',
+      steps: [
+        'Choisissez une des palettes prêtes à l’emploi : toutes ont assez de contraste pour être scannées.',
+        'Ajustez-la avec vos propres codes hexadécimaux : points, fond, coins, ou un dégradé.',
+        'Collez votre lien, vérifiez que le code se scanne et téléchargez-le.',
+      ],
+    },
+    tips: {
+      title: 'Les couleurs à l’écran et sur papier',
+      items: [
+        'Le foncé sur clair gagne toujours. Une couleur aussi claire que le jaune ou le bleu ciel va bien en fond, avec des points foncés.',
+        'Des points blancs sur fond sombre sont élégants, mais tous les lecteurs ne les acceptent pas. Pour ce style, posez un code normal sur un carton clair dans votre visuel sombre.',
+        'À l’impression, les couleurs sortent plus sombres ou plus ternes qu’à l’écran. Pour un imprimeur, envoyez le fichier PDF ou EPS et demandez une épreuve avant le tirage.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Un QR code peut-il être vert, bleu ou rouge ?',
+        a: 'Oui. Vert foncé, bleu marine, rouge profond, violet et brun se scannent. C’est la différence de luminosité qui compte, pas la couleur elle-même.',
+      },
+      {
+        q: 'Puis-je mettre deux couleurs dans le même code ?',
+        a: 'Oui. Les points peuvent passer d’une couleur à l’autre et les coins avoir la leur. Chaque couleur doit rester nettement plus foncée que le fond.',
+      },
+      {
+        q: 'Un fond transparent fonctionne-t-il ?',
+        a: 'Oui, si vous placez le code sur une surface claire et unie. Le générateur le vérifie comme sur du blanc : sur une photo ou une couleur foncée, testez-le vous-même.',
+      },
+    ],
+  },
 };

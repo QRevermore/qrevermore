@@ -11,6 +11,7 @@ const pages = [
   '/qr-code-with-logo',
   '/ar/qr-code-with-logo',
   '/restaurant-menu-qr-code',
+  '/colored-qr-code',
   '/contact',
   '/qr-code-reader',
   '/ar/qr-code-reader',

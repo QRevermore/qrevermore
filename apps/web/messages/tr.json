@@ -453,7 +453,18 @@
         "text": "Metin",
         "hint": "Boş bırakılırsa, kodu tarayamayanlar için kodun ne açtığını gösterir."
       },
-      "fixed": "Bu kodun görünümünü standart belirler: beyaz üzerine siyah, 46 mm genişlik, ortada İsviçre haçı. Bankalar kabul etmediği için logo, renk ve çerçeve kapalıdır."
+      "fixed": "Bu kodun görünümünü standart belirler: beyaz üzerine siyah, 46 mm genişlik, ortada İsviçre haçı. Bankalar kabul etmediği için logo, renk ve çerçeve kapalıdır.",
+      "palettes": {
+        "title": "Hazır paletler",
+        "green": "Yeşil",
+        "blue": "Mavi",
+        "red": "Kırmızı",
+        "purple": "Mor",
+        "orange": "Turuncu",
+        "pink": "Pembe",
+        "turquoise": "Turkuaz",
+        "gold": "Altın"
+      }
     },
     "scan": {
       "ok": "Kontrol edildi: taranıyor.",

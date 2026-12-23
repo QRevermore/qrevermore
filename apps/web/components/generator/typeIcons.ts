@@ -13,6 +13,7 @@ import {
   MessageCircle,
   MessageSquareText,
   Package,
+  Palette,
   Phone,
   ReceiptText,
   Share2,
@@ -49,4 +50,5 @@ export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
 export const TOOL_ICONS: Record<ToolSlug, LucideIcon> = {
   'qr-code-with-logo': ImagePlus,
   'restaurant-menu-qr-code': UtensilsCrossed,
+  'colored-qr-code': Palette,
 };

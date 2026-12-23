@@ -24,6 +24,7 @@ const DYNAMIC_PREFIXES = [
   'generator.vcard.',
   'generator.wifi.security',
   'generator.customize.presets.',
+  'generator.customize.palettes.',
   'generator.customize.templates.',
   'home.tools.',
   'header.links.',

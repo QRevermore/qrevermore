@@ -453,7 +453,18 @@
         "text": "Texto",
         "hint": "Si lo dejas vacío, muestra lo que abre el código, para quien no pueda escanearlo."
       },
-      "fixed": "La norma fija el aspecto de este código: negro sobre blanco, 46 mm de ancho y con la cruz suiza en el centro. El logo, los colores y el marco están desactivados porque los bancos los rechazan."
+      "fixed": "La norma fija el aspecto de este código: negro sobre blanco, 46 mm de ancho y con la cruz suiza en el centro. El logo, los colores y el marco están desactivados porque los bancos los rechazan.",
+      "palettes": {
+        "title": "Paletas listas",
+        "green": "Verde",
+        "blue": "Azul",
+        "red": "Rojo",
+        "purple": "Morado",
+        "orange": "Naranja",
+        "pink": "Rosa",
+        "turquoise": "Turquesa",
+        "gold": "Dorado"
+      }
     },
     "scan": {
       "ok": "Comprobado: se escanea.",

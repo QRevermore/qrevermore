@@ -453,7 +453,18 @@
         "text": "Text",
         "hint": "Leer gelassen, zeigt er, was der Code öffnet, für alle, die ihn nicht scannen können."
       },
-      "fixed": "Der Standard legt das Aussehen dieses Codes fest: schwarz auf weiß, 46 mm breit, mit dem Schweizer Kreuz in der Mitte. Logo, Farben und Rahmen sind deaktiviert, weil Banken sie ablehnen."
+      "fixed": "Der Standard legt das Aussehen dieses Codes fest: schwarz auf weiß, 46 mm breit, mit dem Schweizer Kreuz in der Mitte. Logo, Farben und Rahmen sind deaktiviert, weil Banken sie ablehnen.",
+      "palettes": {
+        "title": "Fertige Paletten",
+        "green": "Grün",
+        "blue": "Blau",
+        "red": "Rot",
+        "purple": "Violett",
+        "orange": "Orange",
+        "pink": "Rosa",
+        "turquoise": "Türkis",
+        "gold": "Gold"
+      }
     },
     "scan": {
       "ok": "Geprüft: Der Code ist scannbar.",

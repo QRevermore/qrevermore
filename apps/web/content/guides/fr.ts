@@ -86,7 +86,7 @@ export const fr: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Personnaliser un QR code' },
+      cta: { type: 'colored-qr-code', label: 'Personnaliser un QR code' },
     },
     'static-vs-dynamic': {
       title: 'QR code statique ou dynamique : que choisir ?',

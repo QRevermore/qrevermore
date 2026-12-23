@@ -129,6 +129,10 @@ export function candidateFixes(design: Design): ScanFix[] {
   return fixes;
 }
 
+/** The fix for the colors alone, without reading the code back. */
+export const colorFix = (design: Design): ScanFix | null =>
+  candidateFixes(design).find(({ id }) => id === 'swapColors' || id === 'darkerDots') ?? null;
+
 /**
  * Checks that the code, drawn with this design, reads back as the payload and has safe colors.
  * When it doesn't, tries each candidate fix (then all of them together) and keeps the first one

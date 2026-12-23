@@ -439,6 +439,7 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
                     design={state.design}
                     type={state.type}
                     initialTab={start.tab}
+                    example={result.status === 'blank'}
                     onChange={(patch) => dispatch({ kind: 'design', patch })}
                     onPreset={(id) => dispatch({ kind: 'preset', id })}
                     autoCaption={captionOf(result)}

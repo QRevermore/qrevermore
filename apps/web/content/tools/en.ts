@@ -81,4 +81,44 @@ export const en: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Colored QR code generator, free',
+    description:
+      'Make a QR code in your colors: ready-made palettes, gradients and a live contrast check, so it still scans. Free, no sign-up, made on your device.',
+    h1: 'Colored QR code generator',
+    name: 'Colored QR code',
+    card: 'Your colors, with a contrast check.',
+    intro:
+      'Pick a palette or enter your brand colors, and watch the contrast as you go. If a color is too pale for phones, one click makes it dark enough.',
+    how: {
+      title: 'How do I make a QR code in color?',
+      steps: [
+        'Choose one of the ready-made palettes: each one has enough contrast to scan.',
+        'Adjust it with your own hex codes: dots, background, corners, or a gradient.',
+        'Paste your link, check that the code scans, and download it.',
+      ],
+    },
+    tips: {
+      title: 'Colors on screen and on paper',
+      items: [
+        'Dark on light always wins. For a color as light as yellow or sky blue, use it as the background and keep the dots dark.',
+        'White dots on a dark background look good but not every reader accepts them. If you want that style, put a normal code on a light card inside your dark design.',
+        'Printed colors come out darker or duller than on screen. For a professional printer, send the PDF or EPS file and ask for a proof before the full run.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Can a QR code be green, blue or red?',
+        a: 'Yes. Dark green, navy, deep red, purple and brown all scan. It is the difference in brightness that counts, not the color itself.',
+      },
+      {
+        q: 'Can I use two colors in the same code?',
+        a: 'Yes. The dots can go from one color to another, and the corners can take their own color. Every color you use must stay clearly darker than the background.',
+      },
+      {
+        q: 'Does a transparent background work?',
+        a: 'Yes, as long as you place the code on a light, plain surface. The generator checks it as if it were on white, so on a photo or a dark color you need to test it yourself.',
+      },
+    ],
+  },
 };

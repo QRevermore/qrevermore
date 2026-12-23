@@ -9,6 +9,7 @@ import { isTool, TOOL_GUIDES, TOOL_SLUGS, toolPage, type ToolSlug } from '@/cont
 import { typePage } from '@/content/types/index.ts';
 import { LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
+import { palettePatch } from '@/lib/generator/palettes.ts';
 import type { GeneratorStart } from '@/lib/generator/start.ts';
 import { templatePatch } from '@/lib/generator/templates.ts';
 
@@ -40,6 +41,8 @@ async function startOf(slug: ToolSlug): Promise<GeneratorStart> {
         design: templatePatch(RESTAURANT, t('generator.customize.frame.cta.menu')),
         kit: 'table-tent',
       };
+    case 'colored-qr-code':
+      return { tab: 'colors', design: palettePatch('green') };
   }
 }
 

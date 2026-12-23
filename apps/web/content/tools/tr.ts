@@ -81,4 +81,44 @@ export const tr: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Ücretsiz renkli QR kod oluşturucu',
+    description:
+      'Kendi renklerinizle QR kod yapın: hazır paletler, renk geçişleri ve anlık kontrast kontrolü sayesinde taranmaya devam eder. Ücretsiz, üyeliksiz.',
+    h1: 'Renkli QR kod oluşturucu',
+    name: 'Renkli QR kod',
+    card: 'Sizin renkleriniz, kontrast kontrolüyle.',
+    intro:
+      'Bir palet seçin veya markanızın renklerini girin, kontrastı anında izleyin. Bir renk telefonlar için fazla açıksa tek tıkla yeterince koyulaştırılır.',
+    how: {
+      title: 'Renkli QR kod nasıl yapılır?',
+      steps: [
+        'Hazır paletlerden birini seçin: hepsinin kontrastı tarama için yeterlidir.',
+        'Kendi hex kodlarınızla ayarlayın: noktalar, arka plan, köşeler veya renk geçişi.',
+        'Bağlantınızı yapıştırın, kodun tarandığını kontrol edin ve indirin.',
+      ],
+    },
+    tips: {
+      title: 'Ekranda ve kâğıtta renkler',
+      items: [
+        'Açık zemin üzerinde koyu her zaman kazanır. Sarı veya gök mavisi gibi açık bir rengi arka planda kullanın, noktaları koyu bırakın.',
+        'Koyu zeminde beyaz noktalar şık durur ama her okuyucu kabul etmez. Bu tarzı istiyorsanız koyu tasarımınızın içindeki açık renkli bir karta normal bir kod yerleştirin.',
+        'Baskıda renkler ekrandakinden daha koyu veya mat çıkar. Matbaaya PDF veya EPS dosyasını gönderin ve tüm baskıdan önce prova isteyin.',
+      ],
+    },
+    faq: [
+      {
+        q: 'QR kod yeşil, mavi veya kırmızı olabilir mi?',
+        a: 'Evet. Koyu yeşil, lacivert, koyu kırmızı, mor ve kahverengi taranır. Önemli olan rengin kendisi değil, parlaklık farkıdır.',
+      },
+      {
+        q: 'Aynı kodda iki renk kullanabilir miyim?',
+        a: 'Evet. Noktalar bir renkten diğerine geçebilir, köşelerin de kendi rengi olabilir. Her renk arka plandan belirgin şekilde koyu kalmalıdır.',
+      },
+      {
+        q: 'Saydam arka plan çalışır mı?',
+        a: 'Evet, kodu açık renkli ve düz bir yüzeye koyarsanız. Oluşturucu kodu beyaz üzerindeymiş gibi kontrol eder: fotoğraf veya koyu renk üzerinde kendiniz deneyin.',
+      },
+    ],
+  },
 };

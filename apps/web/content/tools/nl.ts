@@ -81,4 +81,44 @@ export const nl: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Gekleurde QR-code maken, gratis',
+    description:
+      'Maak een QR-code in je eigen kleuren: kant-en-klare paletten, verlopen en een directe contrastcontrole, zodat hij blijft scannen. Gratis, zonder account.',
+    h1: 'Gekleurde QR-code maken',
+    name: 'Gekleurde QR-code',
+    card: 'Jouw kleuren, met contrastcontrole.',
+    intro:
+      'Kies een palet of vul je merkkleuren in en houd het contrast in de gaten. Is een kleur te licht voor telefoons, dan maakt één klik hem donker genoeg.',
+    how: {
+      title: 'Hoe maak ik een QR-code in kleur?',
+      steps: [
+        'Kies een van de kant-en-klare paletten: ze hebben allemaal genoeg contrast om te scannen.',
+        'Pas het aan met je eigen hexcodes: stippen, achtergrond, hoeken of een verloop.',
+        'Plak je link, controleer of de code scant en download hem.',
+      ],
+    },
+    tips: {
+      title: 'Kleuren op het scherm en op papier',
+      items: [
+        'Donker op licht wint altijd. Een lichte kleur als geel of hemelsblauw gebruik je beter als achtergrond, met donkere stippen.',
+        'Witte stippen op een donkere achtergrond zijn mooi, maar niet elke lezer accepteert ze. Wil je die stijl, zet dan een gewone code op een licht vlak in je donkere ontwerp.',
+        'Geprinte kleuren zijn donkerder of doffer dan op het scherm. Stuur een drukker het pdf- of EPS-bestand en vraag een proefdruk voor de hele oplage.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Kan een QR-code groen, blauw of rood zijn?',
+        a: 'Ja. Donkergroen, marineblauw, dieprood, paars en bruin scannen allemaal. Het gaat om het verschil in helderheid, niet om de kleur zelf.',
+      },
+      {
+        q: 'Kan ik twee kleuren in één code gebruiken?',
+        a: 'Ja. De stippen kunnen van de ene kleur in de andere overlopen en de hoeken kunnen een eigen kleur hebben. Elke kleur moet duidelijk donkerder blijven dan de achtergrond.',
+      },
+      {
+        q: 'Werkt een transparante achtergrond?',
+        a: 'Ja, als je de code op een licht, effen vlak zet. De generator controleert hem alsof hij op wit staat: op een foto of donkere kleur moet je hem zelf testen.',
+      },
+    ],
+  },
 };

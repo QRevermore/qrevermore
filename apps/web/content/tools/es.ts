@@ -81,4 +81,44 @@ export const es: ToolPagesContent = {
       },
     ],
   },
+  'colored-qr-code': {
+    title: 'Generador de códigos QR de colores, gratis',
+    description:
+      'Crea un código QR con tus colores: paletas listas, degradados y contraste comprobado al momento para que se escanee. Gratis y sin registro.',
+    h1: 'Generador de códigos QR de colores',
+    name: 'Código QR de colores',
+    card: 'Tus colores, con control del contraste.',
+    intro:
+      'Elige una paleta o escribe los colores de tu marca y mira el contraste al instante. Si un color es demasiado pálido para los móviles, un clic lo oscurece lo justo.',
+    how: {
+      title: '¿Cómo hago un código QR de color?',
+      steps: [
+        'Elige una de las paletas listas: todas tienen contraste suficiente para escanearse.',
+        'Ajústala con tus propios códigos hexadecimales: puntos, fondo, esquinas o un degradado.',
+        'Pega tu enlace, comprueba que el código se escanea y descárgalo.',
+      ],
+    },
+    tips: {
+      title: 'Los colores en pantalla y en papel',
+      items: [
+        'Oscuro sobre claro siempre gana. Un color tan claro como el amarillo o el celeste queda mejor de fondo, con los puntos oscuros.',
+        'Los puntos blancos sobre fondo oscuro son elegantes, pero no todos los lectores los aceptan. Si buscas ese estilo, pon un código normal sobre una tarjeta clara dentro de tu diseño oscuro.',
+        'Al imprimir, los colores salen más oscuros o apagados que en pantalla. Para una imprenta, envía el archivo PDF o EPS y pide una prueba antes de la tirada.',
+      ],
+    },
+    faq: [
+      {
+        q: '¿Un código QR puede ser verde, azul o rojo?',
+        a: 'Sí. El verde oscuro, el azul marino, el rojo intenso, el morado y el marrón se escanean. Lo que cuenta es la diferencia de luminosidad, no el color en sí.',
+      },
+      {
+        q: '¿Puedo usar dos colores en el mismo código?',
+        a: 'Sí. Los puntos pueden pasar de un color a otro y las esquinas tener el suyo. Cada color debe seguir siendo claramente más oscuro que el fondo.',
+      },
+      {
+        q: '¿Funciona con fondo transparente?',
+        a: 'Sí, si colocas el código sobre una superficie clara y lisa. El generador lo comprueba como si estuviera sobre blanco: sobre una foto o un color oscuro, pruébalo tú.',
+      },
+    ],
+  },
 };
