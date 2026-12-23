@@ -19,4 +19,4 @@ const CONTENT: Record<Locale, GuidesContent> = { en, fr, es, de, pt, it, nl, tr,
 export const guides = (locale: Locale): GuidesContent => CONTENT[locale];
 
 /** Last change to the guides' text: sitemap lastmod and Article dateModified. */
-export const GUIDES_UPDATED = '2026-12-18';
+export const GUIDES_UPDATED = '2026-12-22';

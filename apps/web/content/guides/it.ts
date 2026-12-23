@@ -127,12 +127,12 @@ export const it: GuidesContent = {
       cta: { type: 'url', label: 'Crea un codice QR statico' },
     },
     'wifi-security': {
-      title: 'Il codice QR del Wi-Fi è sicuro?',
+      title: 'QR del Wi-Fi sicuro? Sì, con una rete ospiti',
       description:
-        'Un codice QR Wi-Fi contiene la password in chiaro. Chi può leggerla, perché è meglio una rete ospiti e che cosa fare quando cambi la password.',
+        'Sì, se il codice apre una rete ospiti: chi lo scansiona può leggere la password. Dove metterlo, che cosa evitare e quando stamparne uno nuovo.',
       h1: 'È sicuro condividere il Wi-Fi con un codice QR?',
       intro:
-        'Un codice QR Wi-Fi è sicuro quanto scrivere la password su un cartoncino: chiunque lo scansioni o lo fotografi può connettersi. Condividi una rete per gli ospiti, tieni il codice dove lo vedono solo loro e ristampalo quando cambia la password.',
+        'Sì, se condividi una rete per gli ospiti. Il codice contiene la password in chiaro: chiunque lo scansioni o lo fotografi può connettersi. Tienilo dove lo vedono solo i tuoi ospiti e ristampalo quando cambia la password.',
       sections: [
         {
           title: 'Che cosa contiene un codice QR Wi-Fi?',

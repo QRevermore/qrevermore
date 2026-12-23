@@ -127,12 +127,12 @@ export const nl: GuidesContent = {
       cta: { type: 'url', label: 'Maak een statische QR-code' },
     },
     'wifi-security': {
-      title: 'Is een wifi-QR-code veilig? Zo deel je hem',
+      title: 'Wifi-QR-code veilig? Ja, met een gastnetwerk',
       description:
-        'Een wifi-QR-code bevat je wachtwoord als leesbare tekst. Wie kan het lezen, waarom is een gastnetwerk veiliger, en wat doe je bij een nieuw wachtwoord?',
+        'Ja, als de code een gastnetwerk opent: wie hem scant, kan het wachtwoord lezen. Waar je hem ophangt, wat je vermijdt en wanneer je een nieuwe print.',
       h1: 'Is het veilig om wifi te delen met een QR-code?',
       intro:
-        'Een wifi-QR-code is net zo veilig als het wachtwoord op een kaartje schrijven: wie hem scant of fotografeert, kan verbinden. Deel een gastnetwerk, hang de code waar alleen je gasten hem zien en print hem opnieuw als het wachtwoord verandert.',
+        'Ja, als je een gastnetwerk deelt. De code bevat het wachtwoord als leesbare tekst: wie hem scant of fotografeert, kan verbinden. Hang hem waar alleen je gasten hem zien en print een nieuwe als het wachtwoord verandert.',
       sections: [
         {
           title: 'Wat staat er in een wifi-QR-code?',
