@@ -31,6 +31,7 @@ const CTAS = [
   'book',
   'photos',
   'write',
+  'answer',
 ] as const;
 type Cta = (typeof CTAS)[number];
 

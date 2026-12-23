@@ -60,25 +60,42 @@ test('the phone menu keeps the focus, closes on Escape and on its backdrop', asy
   await expect(sheet).toBeHidden();
 });
 
-test('a design of the gallery loads in the generator', async ({ page }) => {
+test('a need opens the generator ready to fill in', async ({ page }) => {
   await page.goto('/fr');
   await page.locator('[data-generator][data-interactive]').waitFor();
-  await page.getByRole('textbox', { name: 'Site web ou lien' }).fill('example.com/menu');
-  const preview = page.getByTestId('qr-preview');
-  await expect(preview).toBeVisible();
-  for (const [name, color, cta] of [
-    ['Restaurant', '#9a3412', 'Scannez pour le menu'],
-    ['Hôtel', '#1d4ed8', 'Scannez pour le Wi-Fi'],
+  const gallery = page.getByRole('region', { name: 'Que voulez-vous créer ?' });
+  await expect(gallery.getByRole('listitem')).toHaveCount(8);
+  const svg = async () =>
+    decodeURIComponent((await page.getByTestId('qr-example').getAttribute('src')) ?? '');
+  for (const [need, type, field, cta] of [
+    [
+      'Avis Google',
+      'Avis Google',
+      'Identifiant de lieu ou lien d’avis',
+      'Scannez pour laisser un avis',
+    ],
+    ['Wi-Fi des invités', 'Wi-Fi', 'Nom du réseau', 'Scannez pour le Wi-Fi'],
+    ['Photos de mariage', 'Lien', 'Site web ou lien', 'Partagez vos photos'],
   ] as const) {
-    await page.getByRole('link', { name: `Utiliser le modèle « ${name} »` }).click();
+    await gallery.getByRole('link', { name: need, exact: true }).click();
+    await expect(page.getByRole('radio', { name: type, exact: true })).toBeChecked();
+    await expect(page.getByRole('textbox', { name: field })).toBeFocused();
+    await expect(page.getByRole('textbox', { name: field })).toBeInViewport();
+    // Long calls to action are on two lines.
     await expect
-      .poll(async () => decodeURIComponent((await preview.getAttribute('src')) ?? ''))
-      .toContain(cta);
-    expect(decodeURIComponent((await preview.getAttribute('src')) ?? '')).toContain(color);
-    await expect(page.locator('[data-generator]')).toBeFocused();
-    await expect(preview).toBeInViewport();
+      .poll(async () => (await svg()).replaceAll(/<\/text><text[^>]*>/g, ' '))
+      .toContain(`>${cta}<`);
     await expect(page).toHaveURL(/\/fr$/);
   }
+  // The kit that goes with it comes right after the code, with the same words.
+  await page.getByRole('textbox', { name: 'Site web ou lien' }).fill('photos.example.com/album');
+  await page
+    .getByRole('button', { name: 'À imprimer : Chevalet de table' })
+    .filter({ visible: true })
+    .click();
+  await expect(page.getByRole('dialog').getByRole('textbox').first()).toHaveValue(
+    'Partagez vos photos',
+  );
 });
 
 test('a gallery link works from another page, and unknown templates are ignored', async ({
@@ -96,11 +113,11 @@ test('a gallery link works from another page, and unknown templates are ignored'
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
-test('the gallery shows its designs in every language', async ({ page, request }) => {
+test('the gallery shows an example of each need in every language', async ({ page, request }) => {
   for (const { code } of LOCALES) {
     await page.goto(code === 'en' ? '/' : `/${code}`);
-    const images = page.locator('section[aria-labelledby="designs"] img');
-    await expect(images).toHaveCount(6);
+    const images = page.locator('section[aria-labelledby="needs"] img');
+    await expect(images).toHaveCount(8);
     for (const src of await images.evaluateAll((all) => all.map((i) => i.getAttribute('src')))) {
       const res = await request.get(src ?? '');
       expect(res.status(), src ?? '').toBe(200);

@@ -76,10 +76,19 @@
       "offline": "Funktioniert offline",
       "source": "Open Source"
     },
-    "gallery": {
-      "title": "Mit einer Vorlage starten",
-      "intro": "Wählen Sie eine aus: Sie öffnet sich im Generator, mit Farben, Formen und Handlungsaufruf. Danach fügen Sie Ihren Inhalt ein.",
-      "use": "Vorlage „{name}“ verwenden"
+    "needs": {
+      "title": "Was möchten Sie erstellen?",
+      "intro": "Wählen Sie: Code-Typ, Rahmen und Druckvorlage sind fertig eingestellt. Es fehlt nur noch Ihr Inhalt.",
+      "items": {
+        "menu": "Speisekarte",
+        "review": "Google-Bewertung",
+        "whatsapp": "WhatsApp-Nachricht",
+        "wedding": "Hochzeitsfotos",
+        "event": "Veranstaltung",
+        "wifi": "Gäste-WLAN",
+        "form": "Formular oder Umfrage",
+        "social": "Soziale Medien"
+      }
     },
     "how": {
       "title": "Wie funktioniert es?",
@@ -435,7 +444,8 @@
           "listing": "Zum Exposé scannen",
           "book": "Zum Buchen scannen",
           "photos": "Teilen Sie Ihre Fotos",
-          "write": "Schreiben Sie uns"
+          "write": "Schreiben Sie uns",
+          "answer": "Scannen und antworten"
         }
       },
       "templates": {

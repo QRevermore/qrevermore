@@ -2,6 +2,7 @@
 
 import { type QrContentType, renderSvg } from '@qrevermore/qr';
 import { ChevronDown, Palette } from 'lucide-react';
+import type { Kit } from '@qrevermore/qr/kits';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import {
@@ -127,6 +128,17 @@ const CustomizePanel = dynamic(() => import('./customize/CustomizePanel.tsx'), {
   ssr: false,
   loading: () => <CustomizePlaceholder />,
 });
+
+/** Focuses the first field of the form, once it has loaded (each type's form is a chunk). */
+async function focusFirstField(form: HTMLElement | null) {
+  for (let i = 0; form && i < 60; i++) {
+    // React has shown the new type's form, or its placeholder, by the next frame.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const field = i > 0 && form.querySelector<HTMLElement>('input, select, textarea');
+    if (field) return field.focus({ preventScroll: true });
+    if (i > 10) await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
 
 const noSubscribe = () => () => {};
 
@@ -259,9 +271,12 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
     () => false,
   );
 
-  // Fragments the generator reads, then removes from the address: a design link (#d=…), and a
-  // template of the home gallery (#template=…), which also brings the generator into view.
+  // Fragments the generator reads, then removes from the address: a design link (#d=…), a need of
+  // the home gallery (#need=…), and a trade template (#template=…). The last two also bring the
+  // generator into view.
   const sectionRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+  const [need, setNeed] = useState<{ id: string; kit: Kit } | null>(null);
   useEffect(() => {
     const read = async () => {
       const { hash, pathname, search } = window.location;
@@ -269,6 +284,19 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
         const { decodeDesign } = await import('@/lib/generator/link.ts');
         const shared = decodeDesign(hash);
         if (shared) dispatch({ kind: 'restore', state: shared });
+      } else if (hash.startsWith('#need=')) {
+        const { needFromHash, needPatch, NEEDS } = await import('@/lib/generator/needs.ts');
+        const id = needFromHash(hash);
+        if (id) {
+          const { type, cta, kit } = NEEDS[id];
+          const patch = needPatch(NEEDS[id], t(`generator.customize.frame.cta.${cta}`));
+          dispatch({ kind: 'type', type });
+          dispatch({ kind: 'design', patch });
+          setNeed({ id, kit });
+          track({ name: 'template_used', props: { template: id, place: 'needs' } });
+          sectionRef.current?.scrollIntoView();
+          await focusFirstField(formRef.current);
+        }
       } else if (hash.startsWith('#template=')) {
         const { templateFromHash, templatePatch } = await import('@/lib/generator/templates.ts');
         const template = templateFromHash(hash);
@@ -330,8 +358,9 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
   );
 
   // The kit a page is about comes right after the code; the others wait below the sharing.
-  const suggestedKit = start.kit && state.type !== 'swiss-qr-bill' && (
-    <PrintKit result={result} state={shown} suggested={start.kit} />
+  const kit = need?.kit ?? start.kit;
+  const suggestedKit = kit && state.type !== 'swiss-qr-bill' && (
+    <PrintKit key={need?.id} result={result} state={shown} suggested={kit} />
   );
 
   const print =
@@ -356,65 +385,67 @@ export function Generator({ start = {} }: { start?: GeneratorStart }) {
       >
         <div className="flex min-w-0 flex-col gap-6">
           <TypePicker value={state.type} onChange={selectType} />
-          {state.type === 'url' && (
-            <UrlForm values={state.url} onChange={update('url')} {...formProps} />
-          )}
-          {state.type === 'text' && (
-            <TextForm values={state.text} onChange={update('text')} {...formProps} />
-          )}
-          {state.type === 'wifi' && (
-            <WifiForm values={state.wifi} onChange={update('wifi')} {...formProps} />
-          )}
-          {state.type === 'vcard' && (
-            <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
-          )}
-          {state.type === 'email' && (
-            <EmailForm values={state.email} onChange={update('email')} {...formProps} />
-          )}
-          {state.type === 'sms' && (
-            <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
-          )}
-          {state.type === 'phone' && (
-            <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
-          )}
-          {state.type === 'whatsapp' && (
-            <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
-          )}
-          {state.type === 'location' && (
-            <LocationForm values={state.location} onChange={update('location')} {...formProps} />
-          )}
-          {state.type === 'event' && (
-            <EventForm values={state.event} onChange={update('event')} {...formProps} />
-          )}
-          {state.type === 'social' && (
-            <SocialForm values={state.social} onChange={update('social')} {...formProps} />
-          )}
-          {state.type === 'review' && (
-            <ReviewForm values={state.review} onChange={update('review')} {...formProps} />
-          )}
-          {state.type === 'sepa' && (
-            <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
-          )}
-          {state.type === 'swiss-qr-bill' && (
-            <SwissBillForm
-              values={state['swiss-qr-bill']}
-              onChange={update('swiss-qr-bill')}
-              {...formProps}
-            />
-          )}
-          {state.type === 'pix' && (
-            <PixForm values={state.pix} onChange={update('pix')} {...formProps} />
-          )}
-          {state.type === 'upi' && (
-            <UpiForm values={state.upi} onChange={update('upi')} {...formProps} />
-          )}
-          {state.type === 'gs1-digital-link' && (
-            <ProductForm
-              values={state['gs1-digital-link']}
-              onChange={update('gs1-digital-link')}
-              {...formProps}
-            />
-          )}
+          <div ref={formRef} className="contents">
+            {state.type === 'url' && (
+              <UrlForm values={state.url} onChange={update('url')} {...formProps} />
+            )}
+            {state.type === 'text' && (
+              <TextForm values={state.text} onChange={update('text')} {...formProps} />
+            )}
+            {state.type === 'wifi' && (
+              <WifiForm values={state.wifi} onChange={update('wifi')} {...formProps} />
+            )}
+            {state.type === 'vcard' && (
+              <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
+            )}
+            {state.type === 'email' && (
+              <EmailForm values={state.email} onChange={update('email')} {...formProps} />
+            )}
+            {state.type === 'sms' && (
+              <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
+            )}
+            {state.type === 'phone' && (
+              <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
+            )}
+            {state.type === 'whatsapp' && (
+              <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
+            )}
+            {state.type === 'location' && (
+              <LocationForm values={state.location} onChange={update('location')} {...formProps} />
+            )}
+            {state.type === 'event' && (
+              <EventForm values={state.event} onChange={update('event')} {...formProps} />
+            )}
+            {state.type === 'social' && (
+              <SocialForm values={state.social} onChange={update('social')} {...formProps} />
+            )}
+            {state.type === 'review' && (
+              <ReviewForm values={state.review} onChange={update('review')} {...formProps} />
+            )}
+            {state.type === 'sepa' && (
+              <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
+            )}
+            {state.type === 'swiss-qr-bill' && (
+              <SwissBillForm
+                values={state['swiss-qr-bill']}
+                onChange={update('swiss-qr-bill')}
+                {...formProps}
+              />
+            )}
+            {state.type === 'pix' && (
+              <PixForm values={state.pix} onChange={update('pix')} {...formProps} />
+            )}
+            {state.type === 'upi' && (
+              <UpiForm values={state.upi} onChange={update('upi')} {...formProps} />
+            )}
+            {state.type === 'gs1-digital-link' && (
+              <ProductForm
+                values={state['gs1-digital-link']}
+                onChange={update('gs1-digital-link')}
+                {...formProps}
+              />
+            )}
+          </div>
           {hasFixedDesign(state.type) ? (
             <p
               data-testid="fixed-design"
