@@ -24,6 +24,10 @@ export const nl: FaqContent = {
           'Mag ik een gratis QR-code zakelijk gebruiken?',
           'Ja. De QR-codestandaard is vrij te gebruiken, en de codes die je hier maakt, mogen op producten, menu’s en advertenties zonder betaling of bronvermelding. ‘QR Code’ is een geregistreerd merk van Denso Wave, het bedrijf dat hem heeft uitgevonden.',
         ],
+        'which-generator': [
+          'Welke gratis QR-code-generator moet ik kiezen?',
+          'Voor een link, wifi of contactkaart die niet verandert, voldoet elke tool die statische codes zonder account maakt. Wil je de link na het printen wijzigen of statistieken zien, dan heb je dynamische codes nodig, meestal met een betaald abonnement.',
+        ],
         'app-to-scan': [
           'Heb ik een app nodig om een QR-code te scannen?',
           'Niet op een recente telefoon: open de camera, richt hem op de code en tik op de melding die verschijnt. Op een oudere telefoon doen Google Lens of een QR-lezer hetzelfde.',

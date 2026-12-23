@@ -2,6 +2,7 @@ import { CONTENT_TYPES } from '@qrevermore/qr';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
+import { COMPARE_PATH, comparePage } from '@/content/compare/index.ts';
 import { FAQ_PATH, faqUi } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
 import { TOOL_SLUGS, toolPage } from '@/content/tools/index.ts';
@@ -82,6 +83,7 @@ export async function Footer() {
             className="col-span-2 max-lg:order-last lg:col-span-1"
           >
             {link(FAQ_PATH, faqUi(locale).h1)}
+            {link(COMPARE_PATH, comparePage(locale).h1)}
             {link('/guides', guideContent.ui.title)}
             {GUIDE_SLUGS.map((slug) => link(`/guides/${slug}`, guideContent.guides[slug].h1))}
           </Column>

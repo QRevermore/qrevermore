@@ -1,6 +1,7 @@
 import type { QrContentType } from '@qrevermore/qr';
 import { getTranslations } from 'next-intl/server';
 
+import { COMPARE_PATH, comparePage } from '@/content/compare/index.ts';
 import { type GuideSlug, guides } from '@/content/guides/index.ts';
 import { isTool, toolPage, type ToolSlug } from '@/content/tools/index.ts';
 import { typePages } from '@/content/types/index.ts';
@@ -11,6 +12,7 @@ import { Link } from '@/i18n/navigation.ts';
 export type PagePath =
   | '/'
   | '/batch'
+  | typeof COMPARE_PATH
   | '/privacy'
   | '/qr-code-reader'
   | `/${QrContentType | ToolSlug}`
@@ -30,11 +32,13 @@ export async function PageLink({ locale, href }: { locale: Locale; href: PagePat
   const name =
     href in NAMES
       ? t(NAMES[href as keyof typeof NAMES])
-      : href.startsWith('/guides/')
-        ? guides(locale).guides[href.slice('/guides/'.length) as GuideSlug].h1
-        : isTool(slug)
-          ? toolPage(locale, slug).h1
-          : typePages(locale).pages[slug as QrContentType].h1;
+      : href === COMPARE_PATH
+        ? comparePage(locale).h1
+        : href.startsWith('/guides/')
+          ? guides(locale).guides[href.slice('/guides/'.length) as GuideSlug].h1
+          : isTool(slug)
+            ? toolPage(locale, slug).h1
+            : typePages(locale).pages[slug as QrContentType].h1;
   return (
     <Link
       href={href}

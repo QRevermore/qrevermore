@@ -24,6 +24,10 @@ export const tr: FaqContent = {
           'Ücretsiz bir QR kodu işletmemde kullanabilir miyim?',
           'Evet. QR kod standardı serbestçe kullanılabilir; burada oluşturulan kodları ödeme yapmadan ve kaynak göstermeden ürünlerde, menülerde ve reklamlarda kullanabilirsiniz. “QR Code”, onu icat eden Denso Wave şirketinin tescilli markasıdır.',
         ],
+        'which-generator': [
+          'Hangi ücretsiz QR kod oluşturucuyu seçmeliyim?',
+          'Değişmeyecek bir bağlantı, Wi-Fi veya kişi kartı için hesapsız statik kod yapan her araç uygundur. Baskıdan sonra bağlantıyı değiştirmek veya istatistik görmek istiyorsanız dinamik kod gerekir; bu da çoğu zaman ücretli plan demektir.',
+        ],
         'app-to-scan': [
           'QR kod taramak için uygulama gerekir mi?',
           'Yeni bir telefonda gerekmez: kamerayı açın, koda doğrultun ve çıkan bildirime dokunun. Daha eski bir telefonda Google Lens veya bir QR okuyucu aynı işi görür.',

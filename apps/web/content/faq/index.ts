@@ -15,7 +15,7 @@ import { FAQ_GROUPS, type FaqContent, type FaqGroup } from './types.ts';
 export const FAQ_PATH = '/faq';
 
 /** Last change to the questions: sitemap lastmod. */
-export const FAQ_UPDATED = '2026-12-18';
+export const FAQ_UPDATED = '2026-12-22';
 
 const CONTENT: Record<Locale, FaqContent> = { en, fr, es, de, pt, it, nl, tr, ar };
 
