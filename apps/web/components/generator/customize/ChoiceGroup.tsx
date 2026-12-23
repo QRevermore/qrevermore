@@ -8,6 +8,8 @@ interface ChoiceGroupProps<T extends string> {
   onChange: (value: T) => void;
   /** Grid of tiles (presets) instead of a row of chips. */
   tiles?: boolean;
+  /** Columns of the grid of tiles, when eight are too many. */
+  columns?: string;
   /** Keeps the legend for screen readers only (when a heading already says it). */
   hideLegend?: boolean;
 }
@@ -23,12 +25,13 @@ export function ChoiceGroup<T extends string>({
   options,
   onChange,
   tiles = false,
+  columns = 'grid-cols-4 sm:grid-cols-8',
   hideLegend = false,
 }: ChoiceGroupProps<T>) {
   return (
     <fieldset>
       <legend className={hideLegend ? 'sr-only' : 'mb-2 text-sm font-medium'}>{legend}</legend>
-      <div className={tiles ? 'grid grid-cols-4 gap-2 sm:grid-cols-8' : 'flex flex-wrap gap-2'}>
+      <div className={tiles ? `grid gap-2 ${columns}` : 'flex flex-wrap gap-2'}>
         {options.map((option) => (
           <label key={option.value} className="relative">
             <input

@@ -76,10 +76,19 @@
       "offline": "Funciona offline",
       "source": "Código aberto"
     },
-    "gallery": {
-      "title": "Comece com um modelo",
-      "intro": "Escolha um: ele abre no gerador com suas cores, formas e chamada para ação. Depois, adicione seu conteúdo.",
-      "use": "Usar o modelo “{name}”"
+    "needs": {
+      "title": "O que você quer criar?",
+      "intro": "Escolha: o tipo de código, a moldura e o formato de impressão já estão prontos. Falta só o seu conteúdo.",
+      "items": {
+        "menu": "Cardápio de restaurante",
+        "review": "Avaliação no Google",
+        "whatsapp": "Mensagem no WhatsApp",
+        "wedding": "Fotos de casamento",
+        "event": "Evento",
+        "wifi": "Wi-Fi para convidados",
+        "form": "Formulário ou pesquisa",
+        "social": "Redes sociais"
+      }
     },
     "how": {
       "title": "Como funciona?",
@@ -406,8 +415,17 @@
         "title": "Moldura",
         "enable": "Adicionar uma moldura com uma chamada para ação",
         "shape": "Forma",
-        "card": "Retângulo",
-        "round": "Redondo",
+        "shapes": {
+          "card": "Retângulo",
+          "round": "Redondo",
+          "trust": "Confiança",
+          "polaroid": "Polaroid",
+          "stars": "Estrelas",
+          "bubble": "Balão"
+        },
+        "trustNote": "Link direto, sem redirecionamento",
+        "trustAbout": "Mostra o endereço real do seu link, para saber aonde o código leva antes de ler.",
+        "trustOnly": "Esta moldura é só para links diretos. Seu endereço passa por outro serviço, ou não é um link, então aparece uma moldura simples.",
         "suggestions": "Chamada para ação",
         "custom": "Seu próprio texto",
         "text": "Texto da moldura",
@@ -424,7 +442,10 @@
           "pay": "Escaneie para pagar",
           "shop": "Escaneie para comprar",
           "listing": "Escaneie para ver o anúncio",
-          "book": "Escaneie para reservar"
+          "book": "Escaneie para reservar",
+          "photos": "Compartilhe suas fotos",
+          "write": "Escreva para nós",
+          "answer": "Escaneie para responder"
         }
       },
       "templates": {

@@ -76,10 +76,19 @@
       "offline": "Werkt offline",
       "source": "Open source"
     },
-    "gallery": {
-      "title": "Begin met een ontwerp",
-      "intro": "Kies er een: het wordt in de generator geladen met de kleuren, vormen en oproep tot actie. Voeg daarna je eigen inhoud toe.",
-      "use": "Gebruik het ontwerp ‘{name}’"
+    "needs": {
+      "title": "Wat wil je maken?",
+      "intro": "Kies er een: het soort code, het kader en de printopmaak staan klaar. Je voegt alleen je inhoud toe.",
+      "items": {
+        "menu": "Menukaart",
+        "review": "Google-review",
+        "whatsapp": "WhatsApp-bericht",
+        "wedding": "Trouwfoto’s",
+        "event": "Evenement",
+        "wifi": "Gastenwifi",
+        "form": "Formulier of enquête",
+        "social": "Sociale media"
+      }
     },
     "how": {
       "title": "Hoe werkt het?",
@@ -406,8 +415,17 @@
         "title": "Kader",
         "enable": "Een kader met een oproep tot actie toevoegen",
         "shape": "Vorm",
-        "card": "Rechthoek",
-        "round": "Rond",
+        "shapes": {
+          "card": "Rechthoek",
+          "round": "Rond",
+          "trust": "Vertrouwen",
+          "polaroid": "Polaroid",
+          "stars": "Sterren",
+          "bubble": "Tekstballon"
+        },
+        "trustNote": "Directe link, geen omleiding",
+        "trustAbout": "Toont het echte adres van je link, zodat mensen vóór het scannen weten waar de code heen gaat.",
+        "trustOnly": "Dit kader is alleen voor directe links. Je adres loopt via een andere dienst, of is geen link, dus je ziet een gewoon kader.",
         "suggestions": "Oproep tot actie",
         "custom": "Je eigen tekst",
         "text": "Tekst van het kader",
@@ -424,7 +442,10 @@
           "pay": "Scan om te betalen",
           "shop": "Scan om te shoppen",
           "listing": "Scan voor de woning",
-          "book": "Scan om te reserveren"
+          "book": "Scan om te reserveren",
+          "photos": "Deel je foto’s",
+          "write": "Schrijf ons",
+          "answer": "Scan om te antwoorden"
         }
       },
       "templates": {

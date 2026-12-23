@@ -47,6 +47,8 @@ const DYNAMIC_PREFIXES = [
   'generator.scan.issue.',
   'generator.scan.fix.',
   'generator.customize.frame.cta.',
+  'home.needs.items.',
+  'generator.customize.frame.shapes.',
   'generator.errors.',
   'generator.social.networks.',
   'generator.preview.label.',

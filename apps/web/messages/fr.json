@@ -76,10 +76,19 @@
       "offline": "Fonctionne hors ligne",
       "source": "Open source"
     },
-    "gallery": {
-      "title": "Partez d’un modèle",
-      "intro": "Choisissez-en un : il s’ouvre dans le générateur avec ses couleurs, ses formes et son appel à l’action. Ajoutez ensuite votre contenu.",
-      "use": "Utiliser le modèle « {name} »"
+    "needs": {
+      "title": "Que voulez-vous créer ?",
+      "intro": "Choisissez : le type de code, le cadre et le format d’impression sont prêts. Il ne reste que votre contenu à ajouter.",
+      "items": {
+        "menu": "Menu de restaurant",
+        "review": "Avis Google",
+        "whatsapp": "Message WhatsApp",
+        "wedding": "Photos de mariage",
+        "event": "Événement",
+        "wifi": "Wi-Fi des invités",
+        "form": "Formulaire ou sondage",
+        "social": "Réseaux sociaux"
+      }
     },
     "how": {
       "title": "Comment ça marche ?",
@@ -406,8 +415,17 @@
         "title": "Cadre",
         "enable": "Ajouter un cadre avec un appel à l’action",
         "shape": "Forme",
-        "card": "Rectangle",
-        "round": "Rond",
+        "shapes": {
+          "card": "Rectangle",
+          "round": "Rond",
+          "trust": "Confiance",
+          "polaroid": "Polaroid",
+          "stars": "Étoiles",
+          "bubble": "Bulle"
+        },
+        "trustNote": "Lien direct, sans redirection",
+        "trustAbout": "Montre l’adresse réelle de votre lien : on sait où mène le code avant de le scanner.",
+        "trustOnly": "Ce cadre est réservé aux liens directs. Votre adresse passe par un autre service, ou n’est pas un lien : un cadre simple la remplace.",
         "suggestions": "Appel à l’action",
         "custom": "Votre propre texte",
         "text": "Texte du cadre",
@@ -424,7 +442,10 @@
           "pay": "Scannez pour payer",
           "shop": "Scannez pour acheter",
           "listing": "Scannez pour voir l’annonce",
-          "book": "Scannez pour réserver"
+          "book": "Scannez pour réserver",
+          "photos": "Partagez vos photos",
+          "write": "Écrivez-nous",
+          "answer": "Scannez pour répondre"
         }
       },
       "templates": {

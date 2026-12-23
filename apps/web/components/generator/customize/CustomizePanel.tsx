@@ -76,6 +76,8 @@ interface CustomizePanelProps {
   onPreset: (id: string) => void;
   /** What an empty caption shows: the link, the network name… */
   autoCaption: string;
+  /** The code on screen, or null when nothing is typed: the Trust frame is for direct links. */
+  code: { type: QrContentType; payload: string } | null;
   /** The tab shown first; the templates by default. */
   initialTab?: CustomizeTab | undefined;
   /** The preview still shows the example: nothing has been typed. */
@@ -92,6 +94,7 @@ export default function CustomizePanel({
   onChange,
   onPreset,
   autoCaption,
+  code,
   initialTab,
   example = false,
 }: CustomizePanelProps) {
@@ -378,7 +381,7 @@ export default function CustomizePanel({
             content: (
               <>
                 {' '}
-                <FrameField design={design} type={type} onChange={onChange} />
+                <FrameField design={design} type={type} code={code} onChange={onChange} />
                 <Section title={t('generator.customize.caption.title')}>
                   <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-sm font-medium">
                     <input

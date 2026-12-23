@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
 import { type Design, type DesignPatch, svgOptionsOf } from '@/lib/generator/design.ts';
+import { type FrameModule, needsFrames, shownDesign, useFrames } from '@/lib/generator/frames.ts';
 import {
   addStyle,
   loadStyles,
@@ -16,10 +17,12 @@ import {
 import { templatePatch } from '@/lib/generator/templates.ts';
 
 /** One small code drawn in every template and saved style. */
-const SAMPLE = encodeMatrix('https://qrevermore.com');
+const SAMPLE_LINK = 'https://qrevermore.com';
+const SAMPLE = encodeMatrix(SAMPLE_LINK);
 
-const thumbnail = (design: Design) =>
-  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+const thumbnail = (saved: Design, frames: FrameModule | null) => {
+  const design = shownDesign(saved, { type: 'url', payload: SAMPLE_LINK }, frames);
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
     renderSvg(SAMPLE, {
       ...svgOptionsOf(design),
       quietZone: 2,
@@ -28,6 +31,7 @@ const thumbnail = (design: Design) =>
       frame: design.frame ? { ...svgOptionsOf(design).frame, text: '' } : null,
     }),
   )}`;
+};
 
 const TEMPLATE_THUMBNAILS = Object.fromEntries(
   TEMPLATES.map((template) => [
@@ -91,6 +95,7 @@ export function SavedStyles({
   // The panel is only rendered in the browser (loaded with ssr: false): storage is there.
   const [styles, setStyles] = useState<SavedStyle[]>(loadStyles);
   const [failed, setFailed] = useState(false);
+  const frames = useFrames(styles.some((style) => needsFrames(style.design)));
 
   function update(next: SavedStyle[]) {
     const ok = storeStyles(next);
@@ -116,7 +121,7 @@ export function SavedStyles({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- a generated data URL */}
                   <img
-                    src={thumbnail(style.design)}
+                    src={thumbnail(style.design, frames)}
                     alt=""
                     width={64}
                     height={64}

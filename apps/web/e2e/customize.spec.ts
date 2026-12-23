@@ -280,3 +280,43 @@ test('the design options are open on large screens and closed on phones', async 
   await button.click();
   await expect(panel).toBeVisible({ visible: isMobile });
 });
+
+test('frames made for one use: small previews, and Trust only for direct links', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const link = page.getByRole('textbox', { name: 'Website or link' });
+  await link.fill('https://www.qrevermore.com/menu');
+  await openCustomize(page, 'Frame');
+  await page.getByRole('checkbox', { name: 'Add a frame with a call to action' }).check();
+  const frames = page.getByRole('group', { name: 'Shape' });
+  await expect(frames.getByRole('radio')).toHaveCount(6);
+  await expect(frames.locator('img')).toHaveCount(6);
+  const text = page.getByRole('textbox', { name: 'Frame text' });
+  const svg = async () =>
+    decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
+
+  // Each frame brings its call to action, until the text is changed.
+  await frames.getByRole('radio', { name: 'Polaroid' }).check();
+  await expect(text).toHaveValue('Share your photos');
+  await frames.getByRole('radio', { name: 'Stars' }).check();
+  await expect(text).toHaveValue('Scan to leave a review');
+  await text.fill('Rate us');
+  await frames.getByRole('radio', { name: 'Bubble' }).check();
+  await expect(text).toHaveValue('Rate us');
+  await expect.poll(svg).toContain('>Rate us</text>');
+
+  await frames.getByRole('radio', { name: 'Trust' }).check();
+  await expect(text).toHaveCount(0);
+  await expect.poll(svg).toContain('>qrevermore.com</text>');
+  const image = await readFile(await (await downloadPng(page)).path());
+  expect(image.length).toBeGreaterThan(1000);
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(results.violations).toEqual([]);
+
+  // Through a shortener, the claim would be false: a plain frame, and an explanation.
+  await link.fill('https://bit.ly/3xyz');
+  await expect(page.getByText('This frame is only for direct links.')).toBeVisible();
+  await expect(frames.getByRole('radio', { name: 'Trust' })).toHaveCount(0);
+  await expect.poll(svg).not.toContain('</text>');
+});

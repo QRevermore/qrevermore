@@ -16,8 +16,13 @@ All notable changes to this project are documented here. The format follows
   contrast check moved to the top of the colors, with a one-click fix before anything is typed.
 - Comparison of free QR code generators (`/free-qr-code-generators`): facts from each product's own
   site, with the source and the date, and when another tool is the better choice.
+- Four frames made for one use, picked from small previews: Trust shows the real domain of a direct
+  link under the code, Polaroid is for shared photos, Stars for reviews, Bubble for messages.
 - MCP server: each release is listed in the official MCP registry, as
   `io.github.QRevermore/qrevermore`.
+- "What do you want to make?" on the home page: eight needs, from a restaurant menu to wedding photos,
+  open the generator with the type, design, frame, call to action and print kit already set. It
+  replaces the gallery of designs; old links to a design still work.
 
 ### Changed
 

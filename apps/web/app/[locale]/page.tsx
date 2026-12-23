@@ -5,7 +5,7 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { CloudNotice } from '@/components/CloudNotice.tsx';
 import { Generator } from '@/components/generator/Generator.tsx';
 import { CodeComparison } from '@/components/home/CodeComparison.tsx';
-import { DesignGallery } from '@/components/home/DesignGallery.tsx';
+import { NeedsGallery } from '@/components/home/NeedsGallery.tsx';
 import { TrustStrip } from '@/components/home/TrustStrip.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
@@ -38,7 +38,7 @@ const linkClass =
   'font-medium text-accent underline underline-offset-2 hover:no-underline dark:text-accent-on-dark';
 
 /**
- * The home page is the tool: headline, the tool, then example designs and short answer-first content that search
+ * The home page is the tool: headline, the tool, then a gallery of needs and short answer-first content that search
  * engines and AI answers can quote (how it works, FAQ), crawlable without JavaScript.
  */
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
@@ -69,7 +69,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <Generator />
       <TrustStrip />
       <div className="mt-8 flex w-full flex-col gap-14">
-        <DesignGallery />
+        <NeedsGallery locale={locale as Locale} />
         <section aria-labelledby="how-it-works">
           <h2 id="how-it-works" className={headingClass}>
             {t('home.how.title')}

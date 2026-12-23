@@ -76,10 +76,19 @@
       "offline": "Works offline",
       "source": "Open source"
     },
-    "gallery": {
-      "title": "Start from a design",
-      "intro": "Pick one: it loads in the generator, with its colors, shapes and call to action. Then add your own content.",
-      "use": "Use the “{name}” design"
+    "needs": {
+      "title": "What do you want to make?",
+      "intro": "Pick one: the kind of code, the frame and the print layout are ready. You only add your content.",
+      "items": {
+        "menu": "Restaurant menu",
+        "review": "Google review",
+        "whatsapp": "WhatsApp message",
+        "wedding": "Wedding photos",
+        "event": "Event",
+        "wifi": "Guest Wi-Fi",
+        "form": "Form or survey",
+        "social": "Social media"
+      }
     },
     "how": {
       "title": "How does it work?",
@@ -406,8 +415,17 @@
         "title": "Frame",
         "enable": "Add a frame with a call to action",
         "shape": "Shape",
-        "card": "Rectangle",
-        "round": "Round",
+        "shapes": {
+          "card": "Rectangle",
+          "round": "Round",
+          "trust": "Trust",
+          "polaroid": "Polaroid",
+          "stars": "Stars",
+          "bubble": "Bubble"
+        },
+        "trustNote": "Direct link, no redirect",
+        "trustAbout": "Shows the real address of your link, so people know where the code leads before they scan it.",
+        "trustOnly": "This frame is only for direct links. Your address goes through another service, or isn’t a link, so a plain frame is shown.",
         "suggestions": "Call to action",
         "custom": "Your own text",
         "text": "Frame text",
@@ -424,7 +442,10 @@
           "pay": "Scan to pay",
           "shop": "Scan to shop",
           "listing": "Scan for the listing",
-          "book": "Scan to book"
+          "book": "Scan to book",
+          "photos": "Share your photos",
+          "write": "Write to us",
+          "answer": "Scan to answer"
         }
       },
       "templates": {

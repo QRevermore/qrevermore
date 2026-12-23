@@ -76,10 +76,19 @@
       "offline": "Funciona sin conexión",
       "source": "Código abierto"
     },
-    "gallery": {
-      "title": "Empieza con un diseño",
-      "intro": "Elige uno: se carga en el generador con sus colores, formas y llamada a la acción. Luego añade tu contenido.",
-      "use": "Usar el diseño «{name}»"
+    "needs": {
+      "title": "¿Qué quieres crear?",
+      "intro": "Elige: el tipo de código, el marco y el formato de impresión ya están listos. Solo falta tu contenido.",
+      "items": {
+        "menu": "Carta de restaurante",
+        "review": "Reseña de Google",
+        "whatsapp": "Mensaje de WhatsApp",
+        "wedding": "Fotos de boda",
+        "event": "Evento",
+        "wifi": "Wifi para invitados",
+        "form": "Formulario o encuesta",
+        "social": "Redes sociales"
+      }
     },
     "how": {
       "title": "¿Cómo funciona?",
@@ -406,8 +415,17 @@
         "title": "Marco",
         "enable": "Añadir un marco con una llamada a la acción",
         "shape": "Forma",
-        "card": "Rectángulo",
-        "round": "Redondo",
+        "shapes": {
+          "card": "Rectángulo",
+          "round": "Redondo",
+          "trust": "Confianza",
+          "polaroid": "Polaroid",
+          "stars": "Estrellas",
+          "bubble": "Bocadillo"
+        },
+        "trustNote": "Enlace directo, sin redirección",
+        "trustAbout": "Muestra la dirección real de tu enlace, para saber adónde lleva el código antes de escanearlo.",
+        "trustOnly": "Este marco es solo para enlaces directos. Tu dirección pasa por otro servicio, o no es un enlace, así que se muestra un marco sencillo.",
         "suggestions": "Llamada a la acción",
         "custom": "Tu propio texto",
         "text": "Texto del marco",
@@ -424,7 +442,10 @@
           "pay": "Escanea para pagar",
           "shop": "Escanea para comprar",
           "listing": "Escanea para ver el anuncio",
-          "book": "Escanea para reservar"
+          "book": "Escanea para reservar",
+          "photos": "Comparte tus fotos",
+          "write": "Escríbenos",
+          "answer": "Escanea para responder"
         }
       },
       "templates": {
