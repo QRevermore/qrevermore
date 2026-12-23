@@ -4,6 +4,7 @@ import { BATCH_PATH, BATCH_UPDATED } from '@/content/batch/index.ts';
 import { FAQ_PATH, FAQ_UPDATED } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, GUIDES_UPDATED } from '@/content/guides/index.ts';
 import { READER_PATH, READER_UPDATED } from '@/content/reader/index.ts';
+import { TOOL_SLUGS, TOOLS_UPDATED } from '@/content/tools/index.ts';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 
 import { localizedPath } from '../alternates.ts';
@@ -32,6 +33,11 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
       path: `/${type}`,
       locales: [...LOCALE_CODES],
       lastModified: SITE_UPDATED,
+    })),
+    ...TOOL_SLUGS.map((slug) => ({
+      path: `/${slug}`,
+      locales: [...LOCALE_CODES],
+      lastModified: TOOLS_UPDATED,
     })),
     { path: READER_PATH, locales: [...LOCALE_CODES], lastModified: READER_UPDATED },
     { path: BATCH_PATH, locales: [...LOCALE_CODES], lastModified: BATCH_UPDATED },

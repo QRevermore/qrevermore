@@ -27,6 +27,7 @@ import {
   dotColorsOf,
   errorCorrectionOf,
 } from '@/lib/generator/design.ts';
+import type { CustomizeTab } from '@/lib/generator/start.ts';
 
 import { Field, inputClass, TextField } from '../forms/Field.tsx';
 import { ImageSizeField } from '../ImageSizeField.tsx';
@@ -73,6 +74,8 @@ interface CustomizePanelProps {
   onPreset: (id: string) => void;
   /** What an empty caption shows: the link, the network name… */
   autoCaption: string;
+  /** The tab shown first; the templates by default. */
+  initialTab?: CustomizeTab | undefined;
 }
 
 /**
@@ -85,6 +88,7 @@ export default function CustomizePanel({
   onChange,
   onPreset,
   autoCaption,
+  initialTab,
 }: CustomizePanelProps) {
   const t = useTranslations();
   // The weakest of the dots' colors (both ends of a gradient) is the one that counts.
@@ -96,8 +100,9 @@ export default function CustomizePanel({
 
   return (
     <div className="flex flex-col gap-5" data-testid="customize-panel">
-      <Tabs
+      <Tabs<CustomizeTab>
         label={t('generator.customize.title')}
+        initial={initialTab}
         tabs={[
           {
             id: 'templates',

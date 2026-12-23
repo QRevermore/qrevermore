@@ -2,6 +2,7 @@ import { CONTENT_TYPES } from '@qrevermore/qr';
 
 import { FAQ_PATH, faqGroups, faqUi } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
+import { TOOL_SLUGS, toolPage } from '@/content/tools/index.ts';
 import { typePage } from '@/content/types/index.ts';
 import { DEFAULT_LOCALE } from '@/i18n/config.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -30,6 +31,10 @@ export function GET() {
       'reads a code, says whether it can expire and warns about phishing links',
     ),
     link('Bulk QR code generator', '/batch', 'a CSV file or a list to a ZIP of up to 500 codes'),
+    ...TOOL_SLUGS.map((slug) => {
+      const page = toolPage(DEFAULT_LOCALE, slug);
+      return link(page.h1, `/${slug}`, page.intro);
+    }),
     '',
     '## QR codes by type',
     ...CONTENT_TYPES.map((type) => {
@@ -49,7 +54,7 @@ export function GET() {
       group.items.map(({ id, q, a }) => link(q, `${FAQ_PATH}#${id}`, a)),
     ),
     '',
-    'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt) and Arabic (/ar).',
+    'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt), Italian (/it), Dutch (/nl), Turkish (/tr) and Arabic (/ar).',
     '',
     '## About',
     link('Privacy policy', '/privacy'),

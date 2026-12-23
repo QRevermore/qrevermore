@@ -287,7 +287,7 @@ export const tr: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'QR koda logo ekle',
       },
     },

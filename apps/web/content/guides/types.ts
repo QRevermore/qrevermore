@@ -2,6 +2,8 @@ import type { QrContentType } from '@qrevermore/qr';
 
 import type { PagePath } from '@/components/seo/PageLink.tsx';
 
+import type { ToolSlug } from '../tools/types.ts';
+
 export const GUIDE_SLUGS = [
   'print-size',
   'colors',
@@ -39,7 +41,7 @@ export interface Guide {
   intro: string;
   sections: GuideSection[];
   /** The generator page the guide leads to. */
-  cta: { type: QrContentType; label: string };
+  cta: { type: QrContentType | ToolSlug; label: string };
 }
 
 export interface GuidesContent {

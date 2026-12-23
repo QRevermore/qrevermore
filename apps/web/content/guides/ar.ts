@@ -287,7 +287,7 @@ export const ar: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'إضافة شعار إلى رمز QR',
       },
     },

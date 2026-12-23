@@ -4,6 +4,7 @@ import {
   Contact,
   Euro,
   HandCoins,
+  ImagePlus,
   IndianRupee,
   Link,
   type LucideIcon,
@@ -19,6 +20,8 @@ import {
   Type,
   Wifi,
 } from 'lucide-react';
+
+import type { ToolSlug } from '@/content/tools/types.ts';
 
 /** One icon per content type, in the type picker and on the cards that link to the type pages. */
 export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
@@ -39,4 +42,9 @@ export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
   pix: HandCoins,
   upi: IndianRupee,
   'gs1-digital-link': Package,
+};
+
+/** Same, for the pages made for one use. */
+export const TOOL_ICONS: Record<ToolSlug, LucideIcon> = {
+  'qr-code-with-logo': ImagePlus,
 };

@@ -12,6 +12,7 @@ const PAGES = [
   '/ar',
   '/fr/wifi',
   '/vcard',
+  '/qr-code-with-logo',
   '/contact',
   '/guides/print-size',
   '/fr/privacy',

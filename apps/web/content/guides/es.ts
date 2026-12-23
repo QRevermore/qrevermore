@@ -289,7 +289,7 @@ export const es: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'Añadir un logo a un código QR',
       },
     },
