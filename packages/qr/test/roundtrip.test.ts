@@ -187,8 +187,9 @@ describe.each(USE_FRAME_SHAPES)('%s frame', (shape) => {
       expect(scan(svg, size), String(size)).toBe(payload);
   });
 
-  it.each(DOT_STYLES)('scans with %s dots, every eye, a logo and any frame color', (dotStyle) => {
-    for (const eyeStyle of EYE_STYLES) {
+  // One test per pair of styles: a scan takes over half a second on a small CI machine.
+  describe.each(DOT_STYLES)('%s dots', (dotStyle) => {
+    it.each(EYE_STYLES)('scan with %s eyes, a logo and any frame color', (eyeStyle) => {
       for (const color of ['#047857', '#fde047']) {
         const { payload, svg } = createQrSvg(CONTENTS.url as QrContent, {
           dotStyle,
@@ -198,9 +199,9 @@ describe.each(USE_FRAME_SHAPES)('%s frame', (shape) => {
           background: null,
           frame: { ...frame, text: 'امسح لترك تقييم', color },
         });
-        expect(scan(svg, 1024), `${eyeStyle} ${color}`).toBe(payload);
+        expect(scan(svg, 1024), color).toBe(payload);
       }
-    }
+    });
   });
 });
 
