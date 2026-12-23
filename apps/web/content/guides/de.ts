@@ -86,7 +86,7 @@ export const de: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'QR-Code gestalten' },
+      cta: { type: 'colored-qr-code', label: 'QR-Code gestalten' },
     },
     'static-vs-dynamic': {
       title: 'Statischer oder dynamischer QR-Code?',
@@ -127,12 +127,12 @@ export const de: GuidesContent = {
       cta: { type: 'url', label: 'Statischen QR-Code erstellen' },
     },
     'wifi-security': {
-      title: 'Ist ein WLAN-QR-Code sicher?',
+      title: 'WLAN-QR-Code sicher? Ja, mit einem Gastnetz',
       description:
-        'Ein WLAN-QR-Code enthält Ihr Passwort im Klartext. Wer es lesen kann, warum ein Gastnetz sicherer ist und was beim Passwortwechsel zu tun ist.',
+        'Ja, wenn der Code ein Gastnetz öffnet: Wer ihn scannt, kann das Passwort lesen. Wo er hängen sollte, was Sie vermeiden und wann ein neuer nötig ist.',
       h1: 'Ist es sicher, das WLAN per QR-Code zu teilen?',
       intro:
-        'Ein WLAN-QR-Code ist so sicher wie ein Passwort auf einer Karte: Wer ihn scannt oder fotografiert, kann sich verbinden. Teilen Sie ein Gastnetz, hängen Sie den Code dort auf, wo nur Gäste ihn sehen, und drucken Sie ihn neu, wenn sich das Passwort ändert.',
+        'Ja, wenn Sie ein Gastnetz teilen. Der Code enthält das Passwort im Klartext: Wer ihn scannt oder fotografiert, kann sich verbinden. Hängen Sie ihn dort auf, wo nur Gäste ihn sehen, und drucken Sie ihn neu, wenn sich das Passwort ändert.',
       sections: [
         {
           title: 'Was steht in einem WLAN-QR-Code?',
@@ -249,7 +249,7 @@ export const de: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'QR-Code für die Speisekarte',
       },
     },
@@ -287,7 +287,7 @@ export const de: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'Logo in QR-Code einfügen',
       },
     },

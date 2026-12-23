@@ -140,23 +140,23 @@ months. Cookies last 13 months at most.
 Events (in GA4: **Reports → Engagement → Events**; register the properties as custom dimensions
 in **Admin → Custom definitions** to break them down):
 
-| Event               | Properties                                                                                                                                                | When                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `page_view`         | page without `#…` and with `utm_*` only, referrer, language                                                                                               | every page                                                                                    |
-| `qr_type_selected`  | `type`                                                                                                                                                    | a content type is picked                                                                      |
-| `qr_downloaded`     | `type`, `format` (`png` / `svg` / `pdf` / `eps`), `has_logo`, `preset`                                                                                    | a code is downloaded                                                                          |
-| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable`                                                                                           | the scan check warns about a design                                                           |
-| `kit_downloaded`    | `kit` (`wifi-card` / `table-tent` / `business-card` / `sheet`), `type`                                                                                    | a printable kit is downloaded                                                                 |
-| `batch_downloaded`  | `count`, `format` (`png` / `svg` / `pdf`)                                                                                                                 | a ZIP of codes is downloaded from `/batch`                                                    |
-| `qr_shared`         | `type`, `method` (`copy` / `share` / `link`)                                                                                                              | the image is copied or shared, or a design link copied                                        |
-| `nfc_written`       | `type`                                                                                                                                                    | a code is written on an NFC tag                                                               |
-| `template_used`     | `template`, `place` (`gallery` / `options`)                                                                                                               | a trade template is picked on the home page or the tool                                       |
-| `art_picture_added` | `type`                                                                                                                                                    | a picture is added in the art mode; downloads follow as `qr_downloaded` with `preset` = `art` |
-| `robustness_tested` | `score` (0 to 4)                                                                                                                                          | the robustness test is run                                                                    |
-| `qr_read`           | `input` (`image` / `camera`), `result` (`link` / `dynamic` / `shortener` / `self-contained` / `not_found`), `risk` (`ok` / `caution` / `danger` / `none`) | the reader finishes; never the content                                                        |
-| `app_installed`     | none                                                                                                                                                      | the install dialog is accepted                                                                |
-| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                                                                                                                | language menu, or the automatic redirect on first visit                                       |
-| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                                                                                                                 | a server job ends (server features on, v2)                                                    |
+| Event               | Properties                                                                                                                                                | When                                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `page_view`         | page without `#…` and with `utm_*` only, referrer, language                                                                                               | every page                                                                                                                                       |
+| `qr_type_selected`  | `type`                                                                                                                                                    | a content type is picked                                                                                                                         |
+| `qr_downloaded`     | `type`, `format` (`png` / `svg` / `pdf` / `eps`), `has_logo`, `preset`                                                                                    | a code is downloaded                                                                                                                             |
+| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable`                                                                                           | the scan check warns about a design                                                                                                              |
+| `kit_downloaded`    | `kit` (`wifi-card` / `table-tent` / `business-card` / `sheet`), `type`                                                                                    | a printable kit is downloaded                                                                                                                    |
+| `batch_downloaded`  | `count`, `format` (`png` / `svg` / `pdf`)                                                                                                                 | a ZIP of codes is downloaded from `/batch`                                                                                                       |
+| `qr_shared`         | `type`, `method` (`copy` / `share` / `link`)                                                                                                              | the image is copied or shared, or a design link copied                                                                                           |
+| `nfc_written`       | `type`                                                                                                                                                    | a code is written on an NFC tag                                                                                                                  |
+| `template_used`     | `template`, `place` (`needs` / `gallery` / `options`)                                                                                                     | a need is picked on the home page (`needs`, `template` is its name), or a trade template in the tool (`options`) or from an old link (`gallery`) |
+| `art_picture_added` | `type`                                                                                                                                                    | a picture is added in the art mode; downloads follow as `qr_downloaded` with `preset` = `art`                                                    |
+| `robustness_tested` | `score` (0 to 4)                                                                                                                                          | the robustness test is run                                                                                                                       |
+| `qr_read`           | `input` (`image` / `camera`), `result` (`link` / `dynamic` / `shortener` / `self-contained` / `not_found`), `risk` (`ok` / `caution` / `danger` / `none`) | the reader finishes; never the content                                                                                                           |
+| `app_installed`     | none                                                                                                                                                      | the install dialog is accepted                                                                                                                   |
+| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                                                                                                                | language menu, or the automatic redirect on first visit                                                                                          |
+| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                                                                                                                 | a server job ends (server features on, v2)                                                                                                       |
 
 Visits from the browser extension arrive with `utm_source=extension&utm_medium=referral`: see
 **Reports → Acquisition**. The extension and the MCP server measure nothing themselves.
@@ -208,3 +208,26 @@ a `v*` tag is pushed, without a token. The first version is published by hand:
 3. Just before the next release, on the package's settings page, add a trusted publisher: GitHub
    Actions, `QRevermore`, `qrevermore`, `publish-mcp.yml`, and allow direct `npm publish`. npm drops
    this setting if nothing is published within two days. From then on, the tag is enough.
+
+## MCP registry
+
+The [official MCP registry](https://registry.modelcontextprotocol.io) lists the server as
+`io.github.QRevermore/qrevermore`, so assistants and directories can find it. The same workflow
+publishes `packages/mcp/server.json` there once the version is on npm. There is nothing to set up and
+no token: the registry trusts the workflows of the `QRevermore` organization for `io.github.QRevermore/*`.
+
+- **At each release**, bump `version` in `packages/mcp/server.json` (twice) with the one of
+  `package.json`: a test fails when they differ.
+- `mcpName` in `packages/mcp/package.json` proves that the npm package is ours. It must stay the same
+  as `name` in `server.json`.
+- A published version can't be changed. To fix the description, publish a new version.
+- **After the release**, check that the server is listed:
+
+  ```bash
+  curl 'https://registry.modelcontextprotocol.io/v0/servers?search=qrevermore'
+  ```
+
+- If only the `registry` job failed, run it again from the Actions tab: it skips what is already there.
+- The publisher's version is set in the workflow (`MCP_PUBLISHER_VERSION`). The registry is still in
+  preview: when it refuses an old publisher or an old `$schema`, read its
+  [publishing guide](https://modelcontextprotocol.io/registry/github-actions) and update both.

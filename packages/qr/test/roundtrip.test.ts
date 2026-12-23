@@ -2,6 +2,7 @@ import { Resvg } from '@resvg/resvg-js';
 import jsQR from 'jsqr';
 import { describe, expect, it } from 'vitest';
 
+import { USE_FRAMES } from '../src/frames.ts';
 import {
   createQrSvg,
   DOT_STYLES,
@@ -10,7 +11,9 @@ import {
   type ErrorCorrection,
   MAX_LOGO_SIZE,
   PRESETS,
+  registerFrames,
   TEMPLATES,
+  USE_FRAME_SHAPES,
   scanContrast,
   type QrContent,
   type SvgOptions,
@@ -168,6 +171,37 @@ describe('round frame', () => {
       });
       expect(scan(svg, 1024), eyeStyle).toBe(payload);
     }
+  });
+});
+
+describe.each(USE_FRAME_SHAPES)('%s frame', (shape) => {
+  registerFrames(USE_FRAMES);
+  const frame = { shape, text: 'Scannez pour laisser un avis', domain: 'qrevermore.com' };
+
+  it.each(Object.entries(CONTENTS))('%s scans back to its payload', (_, content) => {
+    // The narrowest margin the design options allow: the frame brings it back to 4 modules.
+    const options = { frame, quietZone: 2, caption: 'My code' };
+    const { payload, matrix, svg } = createQrSvg(content, options);
+    // Six pixels per module is what the scan check draws.
+    for (const size of [drawQr(matrix, options).width * 6, 1024])
+      expect(scan(svg, size), String(size)).toBe(payload);
+  });
+
+  // One test per pair of styles: a scan takes over half a second on a small CI machine.
+  describe.each(DOT_STYLES)('%s dots', (dotStyle) => {
+    it.each(EYE_STYLES)('scan with %s eyes, a logo and any frame color', (eyeStyle) => {
+      for (const color of ['#047857', '#fde047']) {
+        const { payload, svg } = createQrSvg(CONTENTS.url as QrContent, {
+          dotStyle,
+          eyeStyle,
+          logo: { src: LOGO, plate: true },
+          errorCorrection: 'H',
+          background: null,
+          frame: { ...frame, text: 'امسح لترك تقييم', color },
+        });
+        expect(scan(svg, 1024), color).toBe(payload);
+      }
+    });
   });
 });
 

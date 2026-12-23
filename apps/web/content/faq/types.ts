@@ -9,6 +9,7 @@ export const FAQ_GROUPS = {
     'what-is-it': '/guides/static-vs-dynamic',
     expire: '/guides/do-qr-codes-expire',
     free: '/',
+    'which-generator': '/free-qr-code-generators',
     'app-to-scan': '/guides/qr-code-not-working',
     offline: '/text',
   },

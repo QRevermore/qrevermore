@@ -60,7 +60,8 @@
     "batch": "Massenerstellung",
     "toolsTitle": "Tools",
     "typesTitle": "QR-Code-Arten",
-    "generator": "QR-Code-Generator"
+    "generator": "QR-Code-Generator",
+    "extension": "Chrome-Erweiterung"
   },
   "home": {
     "hero": {
@@ -75,10 +76,19 @@
       "offline": "Funktioniert offline",
       "source": "Open Source"
     },
-    "gallery": {
-      "title": "Mit einer Vorlage starten",
-      "intro": "Wählen Sie eine aus: Sie öffnet sich im Generator, mit Farben, Formen und Handlungsaufruf. Danach fügen Sie Ihren Inhalt ein.",
-      "use": "Vorlage „{name}“ verwenden"
+    "needs": {
+      "title": "Was möchten Sie erstellen?",
+      "intro": "Wählen Sie: Code-Typ, Rahmen und Druckvorlage sind fertig eingestellt. Es fehlt nur noch Ihr Inhalt.",
+      "items": {
+        "menu": "Speisekarte",
+        "review": "Google-Bewertung",
+        "whatsapp": "WhatsApp-Nachricht",
+        "wedding": "Hochzeitsfotos",
+        "event": "Veranstaltung",
+        "wifi": "Gäste-WLAN",
+        "form": "Formular oder Umfrage",
+        "social": "Soziale Medien"
+      }
     },
     "how": {
       "title": "Wie funktioniert es?",
@@ -405,8 +415,17 @@
         "title": "Rahmen",
         "enable": "Rahmen mit Handlungsaufforderung hinzufügen",
         "shape": "Form",
-        "card": "Rechteck",
-        "round": "Rund",
+        "shapes": {
+          "card": "Rechteck",
+          "round": "Rund",
+          "trust": "Vertrauen",
+          "polaroid": "Polaroid",
+          "stars": "Sterne",
+          "bubble": "Blase"
+        },
+        "trustNote": "Direkter Link ohne Weiterleitung",
+        "trustAbout": "Zeigt die echte Adresse Ihres Links: So weiß man vor dem Scannen, wohin der Code führt.",
+        "trustOnly": "Dieser Rahmen ist nur für direkte Links. Ihre Adresse läuft über einen anderen Dienst oder ist kein Link, daher erscheint ein einfacher Rahmen.",
         "suggestions": "Handlungsaufforderung",
         "custom": "Eigener Text",
         "text": "Rahmentext",
@@ -423,7 +442,10 @@
           "pay": "Scannen und bezahlen",
           "shop": "Zum Shop scannen",
           "listing": "Zum Exposé scannen",
-          "book": "Zum Buchen scannen"
+          "book": "Zum Buchen scannen",
+          "photos": "Teilen Sie Ihre Fotos",
+          "write": "Schreiben Sie uns",
+          "answer": "Scannen und antworten"
         }
       },
       "templates": {
@@ -452,7 +474,18 @@
         "text": "Text",
         "hint": "Leer gelassen, zeigt er, was der Code öffnet, für alle, die ihn nicht scannen können."
       },
-      "fixed": "Der Standard legt das Aussehen dieses Codes fest: schwarz auf weiß, 46 mm breit, mit dem Schweizer Kreuz in der Mitte. Logo, Farben und Rahmen sind deaktiviert, weil Banken sie ablehnen."
+      "fixed": "Der Standard legt das Aussehen dieses Codes fest: schwarz auf weiß, 46 mm breit, mit dem Schweizer Kreuz in der Mitte. Logo, Farben und Rahmen sind deaktiviert, weil Banken sie ablehnen.",
+      "palettes": {
+        "title": "Fertige Paletten",
+        "green": "Grün",
+        "blue": "Blau",
+        "red": "Rot",
+        "purple": "Violett",
+        "orange": "Orange",
+        "pink": "Rosa",
+        "turquoise": "Türkis",
+        "gold": "Gold"
+      }
     },
     "scan": {
       "ok": "Geprüft: Der Code ist scannbar.",
@@ -677,7 +710,8 @@
           "letter": "US Letter"
         },
         "bleed": "Beschnitt: Die Farbe reicht 2 mm über die Schnittlinie"
-      }
+      },
+      "suggested": "Zum Drucken: {kit}"
     },
     "health": {
       "run": "Robustheit testen",

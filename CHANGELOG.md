@@ -6,6 +6,31 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-23
+
+### Added
+
+- QR code with logo page (`/qr-code-with-logo`) in nine languages: the generator with the logo options
+  open.
+- Restaurant menu page (`/restaurant-menu-qr-code`): the restaurant design and frame are set, and the
+  table tent is offered right after the code.
+- Colored QR code page (`/colored-qr-code`), and eight ready-made palettes in the color options. The
+  contrast check moved to the top of the colors, with a one-click fix before anything is typed.
+- Comparison of free QR code generators (`/free-qr-code-generators`): facts from each product's own
+  site, with the source and the date, and when another tool is the better choice.
+- Four frames made for one use, picked from small previews: Trust shows the real domain of a direct
+  link under the code, Polaroid is for shared photos, Stars for reviews, Bubble for messages.
+- MCP server: each release is listed in the official MCP registry, as
+  `io.github.QRevermore/qrevermore`.
+- "What do you want to make?" on the home page: eight needs, from a restaurant menu to wedding photos,
+  open the generator with the type, design, frame, call to action and print kit already set. It
+  replaces the gallery of designs; old links to a design still work.
+
+### Changed
+
+- The Wi-Fi safety guide answers in its title and its first line, in nine languages. Guides about a
+  type or a tool link to its page right under the answer.
+
 ## [1.6.1] - 2026-12-22
 
 ### Changed
@@ -214,7 +239,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.6.1...develop
+[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.7.0...develop
+[1.7.0]: https://github.com/QRevermore/qrevermore/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/QRevermore/qrevermore/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/QRevermore/qrevermore/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/QRevermore/qrevermore/compare/v1.5.0...v1.5.1

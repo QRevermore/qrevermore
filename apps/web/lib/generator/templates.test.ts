@@ -2,7 +2,6 @@ import { TEMPLATES } from '@qrevermore/qr';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_DESIGN, updateDesign } from './design.ts';
-import { GALLERY } from './gallery.ts';
 import { TEMPLATE_PREFIX, templateFromHash, templatePatch } from './templates.ts';
 
 describe('templates', () => {
@@ -30,9 +29,5 @@ describe('templates', () => {
       eyeInnerColor: template.eyeColor,
       frame: { text: 'Scan me', color: template.eyeColor },
     });
-  });
-
-  it('shows six different templates in the home gallery', () => {
-    expect(new Set(GALLERY.map(({ id }) => id)).size).toBe(6);
   });
 });

@@ -30,7 +30,7 @@ export type AnalyticsEvent =
   | { name: 'batch_downloaded'; props: { count: number; format: Exclude<QrFileFormat, 'eps'> } }
   | { name: 'qr_shared'; props: { type: string; method: 'copy' | 'share' | 'link' } }
   | { name: 'nfc_written'; props: { type: string } }
-  | { name: 'template_used'; props: { template: string; place: 'gallery' | 'options' } }
+  | { name: 'template_used'; props: { template: string; place: 'gallery' | 'needs' | 'options' } }
   | { name: 'robustness_tested'; props: { score: number } }
   | { name: 'art_picture_added'; props: { type: string } }
   | {

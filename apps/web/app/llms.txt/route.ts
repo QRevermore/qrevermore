@@ -1,7 +1,9 @@
 import { CONTENT_TYPES } from '@qrevermore/qr';
 
+import { COMPARE_PATH, comparePage } from '@/content/compare/index.ts';
 import { FAQ_PATH, faqGroups, faqUi } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
+import { TOOL_SLUGS, toolPage } from '@/content/tools/index.ts';
 import { typePage } from '@/content/types/index.ts';
 import { DEFAULT_LOCALE } from '@/i18n/config.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -30,6 +32,10 @@ export function GET() {
       'reads a code, says whether it can expire and warns about phishing links',
     ),
     link('Bulk QR code generator', '/batch', 'a CSV file or a list to a ZIP of up to 500 codes'),
+    ...TOOL_SLUGS.map((slug) => {
+      const page = toolPage(DEFAULT_LOCALE, slug);
+      return link(page.h1, `/${slug}`, page.intro);
+    }),
     '',
     '## QR codes by type',
     ...CONTENT_TYPES.map((type) => {
@@ -38,6 +44,11 @@ export function GET() {
     }),
     '',
     '## Guides',
+    link(
+      comparePage(DEFAULT_LOCALE).h1,
+      COMPARE_PATH,
+      'QRevermore and six other generators, with sources and dates, and when to choose another tool',
+    ),
     ...GUIDE_SLUGS.map((slug) => {
       const guide = guides(DEFAULT_LOCALE).guides[slug];
       return link(guide.h1, `/guides/${slug}`, guide.intro);
@@ -49,7 +60,7 @@ export function GET() {
       group.items.map(({ id, q, a }) => link(q, `${FAQ_PATH}#${id}`, a)),
     ),
     '',
-    'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt) and Arabic (/ar).',
+    'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt), Italian (/it), Dutch (/nl), Turkish (/tr) and Arabic (/ar).',
     '',
     '## About',
     link('Privacy policy', '/privacy'),

@@ -7,6 +7,7 @@ import {
   type DotStyle,
   type ErrorCorrection,
   type EyeStyle,
+  type FrameShape,
   type GradientAngle,
   type GradientType,
   parseHex,
@@ -55,7 +56,13 @@ export interface Design {
    * Frame with a call to action, under the code or along the ring of a round one; its color follows
    * the dots when null.
    */
-  frame: { text: string; color: string | null; shape?: 'round' } | null;
+  frame: {
+    text: string;
+    color: string | null;
+    shape?: FrameShape;
+    /** Trust frame only, and never saved: set from the link when the code is drawn. */
+    domain?: string;
+  } | null;
   /** Text under the code; an empty text shows what the code holds (the link, the network…). */
   caption: { text: string } | null;
   /** `auto`: M, or H as soon as there is a logo (it hides part of the code). */
@@ -200,6 +207,7 @@ export function svgOptionsOf(design: Design, autoCaption = ''): SvgOptions {
           text: design.frame.text,
           ...(design.frame.color ? { color: design.frame.color } : {}),
           ...(design.frame.shape ? { shape: design.frame.shape } : {}),
+          ...(design.frame.domain ? { domain: design.frame.domain } : {}),
         }
       : null,
     caption: design.caption ? design.caption.text.trim() || autoCaption : null,

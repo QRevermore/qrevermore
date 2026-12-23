@@ -86,7 +86,7 @@ export const pt: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Personalizar um código QR' },
+      cta: { type: 'colored-qr-code', label: 'Personalizar um código QR' },
     },
     'static-vs-dynamic': {
       title: 'Código QR estático ou dinâmico?',
@@ -127,12 +127,12 @@ export const pt: GuidesContent = {
       cta: { type: 'url', label: 'Criar um código QR estático' },
     },
     'wifi-security': {
-      title: 'Código QR de Wi-Fi é seguro?',
+      title: 'QR do Wi-Fi: seguro com rede de convidados',
       description:
-        'Um código QR de Wi-Fi guarda sua senha sem proteção. Quem pode ler, por que uma rede de convidados é mais segura e o que fazer ao trocar a senha.',
+        'Sim, o código QR do Wi-Fi é seguro se abrir uma rede de convidados: quem o lê pode ver a senha. Onde deixar, o que evitar e quando imprimir outro.',
       h1: 'É seguro compartilhar o Wi-Fi com um código QR?',
       intro:
-        'Um código QR de Wi-Fi é tão seguro quanto uma senha escrita num cartão: quem ler ou fotografar o código pode entrar. Compartilhe uma rede de convidados, deixe o código onde só os convidados veem e imprima de novo quando a senha mudar.',
+        'Sim, se você compartilhar uma rede de convidados. O código guarda a senha sem proteção: quem ler ou fotografar pode entrar. Deixe-o onde só os convidados veem e imprima outro quando a senha mudar.',
       sections: [
         {
           title: 'O que um código QR de Wi-Fi contém?',
@@ -249,7 +249,7 @@ export const pt: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'Criar QR code do cardápio',
       },
     },
@@ -287,7 +287,7 @@ export const pt: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'Adicionar logo a um QR code',
       },
     },

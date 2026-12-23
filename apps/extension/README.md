@@ -4,6 +4,8 @@ The QRevermore browser extension (Manifest V3) for Chrome, Edge and Firefox: a Q
 tab, a link or a selected text. It also reads the codes a page shows, and warns about scams and codes
 that can expire. Everything runs on the device, with `@qrevermore/qr` and jsQR.
 
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/qrevermore-make-and-read/amnldjpemdodmlljlmblgfmajpklehgc).
+
 ## Try it
 
 ```bash

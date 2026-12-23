@@ -2,6 +2,7 @@
 
 import { type QrContentType, renderSvg } from '@qrevermore/qr';
 import { ChevronDown, Palette } from 'lucide-react';
+import type { Kit } from '@qrevermore/qr/kits';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import {
@@ -20,8 +21,11 @@ import {
   errorCorrectionOf,
   hasFixedDesign,
   svgOptionsOf,
+  updateDesign,
 } from '@/lib/generator/design.ts';
+import { needsFrames, shownDesign, useFrames } from '@/lib/generator/frames.ts';
 import { ERROR_FIELD, generate, type GenerateResult } from '@/lib/generator/result.ts';
+import type { GeneratorStart } from '@/lib/generator/start.ts';
 import {
   contentOf,
   type FormValues,
@@ -125,6 +129,17 @@ const CustomizePanel = dynamic(() => import('./customize/CustomizePanel.tsx'), {
   loading: () => <CustomizePlaceholder />,
 });
 
+/** Focuses the first field of the form, once it has loaded (each type's form is a chunk). */
+async function focusFirstField(form: HTMLElement | null) {
+  for (let i = 0; form && i < 60; i++) {
+    // React has shown the new type's form, or its placeholder, by the next frame.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const field = i > 0 && form.querySelector<HTMLElement>('input, select, textarea');
+    if (field) return field.focus({ preventScroll: true });
+    if (i > 10) await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
 const noSubscribe = () => () => {};
 
 /** Tailwind's `lg`: the two-column layout. */
@@ -139,6 +154,10 @@ const onWideChange = (onChange: () => void) => {
 const EXAMPLE = { type: 'url', url: 'https://qrevermore.com' } as const;
 type ReadyResult = Extract<GenerateResult, { status: 'ready' }>;
 
+/** What a frame may need to know about the code. */
+const codeOf = (result: GenerateResult) =>
+  result.status === 'ready' ? { type: result.content.type, payload: result.payload } : null;
+
 /** The preview follows the typing after this pause, so it doesn't flicker on every key. */
 const PREVIEW_DELAY_MS = 150;
 
@@ -146,12 +165,17 @@ const PREVIEW_DELAY_MS = 150;
  * The QR generator: pick a type, fill the form, the code updates live, download it. Everything
  * happens on the device; analytics only ever see the type and the format.
  */
-export function Generator({ initialType = 'url' }: { initialType?: QrContentType }) {
+export function Generator({ start = {} }: { start?: GeneratorStart }) {
   const t = useTranslations();
-  const [state, dispatch] = useReducer(generatorReducer, initialType, (type) => ({
-    ...INITIAL_STATE,
-    type,
-  }));
+  const [state, dispatch] = useReducer(
+    generatorReducer,
+    start,
+    ({ type = 'url', design = {} }) => ({
+      ...INITIAL_STATE,
+      type,
+      design: updateDesign(INITIAL_STATE.design, design),
+    }),
+  );
   const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());
 
   const describe = (r: GenerateResult) =>
@@ -161,19 +185,25 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
 
   const build = usePayloadBuilder(state.type);
   const debounced = useDebounced(state, PREVIEW_DELAY_MS);
-  const design = useMemo(
+  const chosen = useMemo(
     () => designFor(debounced.type, debounced.design),
     [debounced.type, debounced.design],
   );
   const result: GenerateResult = useMemo(
-    () => generate(build, contentOf(debounced), isBlank(debounced), errorCorrectionOf(design)),
-    [build, debounced, design],
+    () => generate(build, contentOf(debounced), isBlank(debounced), errorCorrectionOf(chosen)),
+    [build, debounced, chosen],
   );
   // Shown until something is typed, so the design options can be tried at once.
   const example = useMemo(
-    () => generate(build, EXAMPLE, false, errorCorrectionOf(design)) as ReadyResult,
-    [build, design],
+    () => generate(build, EXAMPLE, false, errorCorrectionOf(chosen)) as ReadyResult,
+    [build, chosen],
   );
+  const frames = useFrames(needsFrames(state.design));
+  const design = useMemo(
+    () => shownDesign(chosen, codeOf(result.status === 'blank' ? example : result), frames),
+    [chosen, result, example, frames],
+  );
+  const shown = useMemo(() => ({ ...debounced, design }), [debounced, design]);
   const svgOptions = useMemo(
     () =>
       result.status === 'blank'
@@ -184,20 +214,24 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
   );
   const scan = useScanCheck(result, design);
   // The design options are open on large screens and closed on small ones, until the visitor
-  // decides. The CSS alone gives the first state, so nothing moves when the page gets interactive.
+  // decides, and on both when the page is about one of them. The CSS alone gives the first state, so nothing moves when the page gets interactive.
   const wide = useSyncExternalStore(
     onWideChange,
     () => matchMedia(WIDE).matches,
     () => false,
   );
-  const [customizeChoice, setCustomizeChoice] = useState<boolean | null>(null);
+  const [customizeChoice, setCustomizeChoice] = useState<boolean | null>(start.tab ? true : null);
   const customizeOpen = customizeChoice ?? wide;
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
   const latest = () => {
     const now = designFor(state.type, state.design);
     const fresh = generate(build, contentOf(state), isBlank(state), errorCorrectionOf(now));
-    return { result: fresh, label: describe(fresh), design: now };
+    return {
+      result: fresh,
+      label: describe(fresh),
+      design: shownDesign(now, codeOf(fresh), frames),
+    };
   };
 
   // The result runs a moment behind the form: an error that is already fixed must not show, as it
@@ -237,9 +271,12 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     () => false,
   );
 
-  // Fragments the generator reads, then removes from the address: a design link (#d=…), and a
-  // template of the home gallery (#template=…), which also brings the generator into view.
+  // Fragments the generator reads, then removes from the address: a design link (#d=…), a need of
+  // the home gallery (#need=…), and a trade template (#template=…). The last two also bring the
+  // generator into view.
   const sectionRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+  const [need, setNeed] = useState<{ id: string; kit: Kit } | null>(null);
   useEffect(() => {
     const read = async () => {
       const { hash, pathname, search } = window.location;
@@ -247,6 +284,19 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
         const { decodeDesign } = await import('@/lib/generator/link.ts');
         const shared = decodeDesign(hash);
         if (shared) dispatch({ kind: 'restore', state: shared });
+      } else if (hash.startsWith('#need=')) {
+        const { needFromHash, needPatch, NEEDS } = await import('@/lib/generator/needs.ts');
+        const id = needFromHash(hash);
+        if (id) {
+          const { type, cta, kit } = NEEDS[id];
+          const patch = needPatch(NEEDS[id], t(`generator.customize.frame.cta.${cta}`));
+          dispatch({ kind: 'type', type });
+          dispatch({ kind: 'design', patch });
+          setNeed({ id, kit });
+          track({ name: 'template_used', props: { template: id, place: 'needs' } });
+          sectionRef.current?.scrollIntoView();
+          await focusFirstField(formRef.current);
+        }
       } else if (hash.startsWith('#template=')) {
         const { templateFromHash, templatePatch } = await import('@/lib/generator/templates.ts');
         const template = templateFromHash(hash);
@@ -307,12 +357,18 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     </div>
   );
 
+  // The kit a page is about comes right after the code; the others wait below the sharing.
+  const kit = need?.kit ?? start.kit;
+  const suggestedKit = kit && state.type !== 'swiss-qr-bill' && (
+    <PrintKit key={need?.id} result={result} state={shown} suggested={kit} />
+  );
+
   const print =
     state.type === 'swiss-qr-bill' ? (
       <PaymentPart result={result} />
     ) : (
       <div className="flex flex-wrap justify-center">
-        <PrintKit result={result} state={debounced} />
+        {!suggestedKit && <PrintKit result={result} state={shown} />}
         <ArtMode result={result} size={design.pngSize} />
       </div>
     );
@@ -329,65 +385,67 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
       >
         <div className="flex min-w-0 flex-col gap-6">
           <TypePicker value={state.type} onChange={selectType} />
-          {state.type === 'url' && (
-            <UrlForm values={state.url} onChange={update('url')} {...formProps} />
-          )}
-          {state.type === 'text' && (
-            <TextForm values={state.text} onChange={update('text')} {...formProps} />
-          )}
-          {state.type === 'wifi' && (
-            <WifiForm values={state.wifi} onChange={update('wifi')} {...formProps} />
-          )}
-          {state.type === 'vcard' && (
-            <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
-          )}
-          {state.type === 'email' && (
-            <EmailForm values={state.email} onChange={update('email')} {...formProps} />
-          )}
-          {state.type === 'sms' && (
-            <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
-          )}
-          {state.type === 'phone' && (
-            <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
-          )}
-          {state.type === 'whatsapp' && (
-            <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
-          )}
-          {state.type === 'location' && (
-            <LocationForm values={state.location} onChange={update('location')} {...formProps} />
-          )}
-          {state.type === 'event' && (
-            <EventForm values={state.event} onChange={update('event')} {...formProps} />
-          )}
-          {state.type === 'social' && (
-            <SocialForm values={state.social} onChange={update('social')} {...formProps} />
-          )}
-          {state.type === 'review' && (
-            <ReviewForm values={state.review} onChange={update('review')} {...formProps} />
-          )}
-          {state.type === 'sepa' && (
-            <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
-          )}
-          {state.type === 'swiss-qr-bill' && (
-            <SwissBillForm
-              values={state['swiss-qr-bill']}
-              onChange={update('swiss-qr-bill')}
-              {...formProps}
-            />
-          )}
-          {state.type === 'pix' && (
-            <PixForm values={state.pix} onChange={update('pix')} {...formProps} />
-          )}
-          {state.type === 'upi' && (
-            <UpiForm values={state.upi} onChange={update('upi')} {...formProps} />
-          )}
-          {state.type === 'gs1-digital-link' && (
-            <ProductForm
-              values={state['gs1-digital-link']}
-              onChange={update('gs1-digital-link')}
-              {...formProps}
-            />
-          )}
+          <div ref={formRef} className="contents">
+            {state.type === 'url' && (
+              <UrlForm values={state.url} onChange={update('url')} {...formProps} />
+            )}
+            {state.type === 'text' && (
+              <TextForm values={state.text} onChange={update('text')} {...formProps} />
+            )}
+            {state.type === 'wifi' && (
+              <WifiForm values={state.wifi} onChange={update('wifi')} {...formProps} />
+            )}
+            {state.type === 'vcard' && (
+              <VCardForm values={state.vcard} onChange={update('vcard')} {...formProps} />
+            )}
+            {state.type === 'email' && (
+              <EmailForm values={state.email} onChange={update('email')} {...formProps} />
+            )}
+            {state.type === 'sms' && (
+              <SmsForm values={state.sms} onChange={update('sms')} {...formProps} />
+            )}
+            {state.type === 'phone' && (
+              <PhoneForm values={state.phone} onChange={update('phone')} {...formProps} />
+            )}
+            {state.type === 'whatsapp' && (
+              <WhatsAppForm values={state.whatsapp} onChange={update('whatsapp')} {...formProps} />
+            )}
+            {state.type === 'location' && (
+              <LocationForm values={state.location} onChange={update('location')} {...formProps} />
+            )}
+            {state.type === 'event' && (
+              <EventForm values={state.event} onChange={update('event')} {...formProps} />
+            )}
+            {state.type === 'social' && (
+              <SocialForm values={state.social} onChange={update('social')} {...formProps} />
+            )}
+            {state.type === 'review' && (
+              <ReviewForm values={state.review} onChange={update('review')} {...formProps} />
+            )}
+            {state.type === 'sepa' && (
+              <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
+            )}
+            {state.type === 'swiss-qr-bill' && (
+              <SwissBillForm
+                values={state['swiss-qr-bill']}
+                onChange={update('swiss-qr-bill')}
+                {...formProps}
+              />
+            )}
+            {state.type === 'pix' && (
+              <PixForm values={state.pix} onChange={update('pix')} {...formProps} />
+            )}
+            {state.type === 'upi' && (
+              <UpiForm values={state.upi} onChange={update('upi')} {...formProps} />
+            )}
+            {state.type === 'gs1-digital-link' && (
+              <ProductForm
+                values={state['gs1-digital-link']}
+                onChange={update('gs1-digital-link')}
+                {...formProps}
+              />
+            )}
+          </div>
           {hasFixedDesign(state.type) ? (
             <p
               data-testid="fixed-design"
@@ -426,9 +484,12 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
                   <CustomizePanel
                     design={state.design}
                     type={state.type}
+                    initialTab={start.tab}
+                    example={result.status === 'blank'}
                     onChange={(patch) => dispatch({ kind: 'design', patch })}
                     onPreset={(id) => dispatch({ kind: 'preset', id })}
                     autoCaption={captionOf(result)}
+                    code={codeOf(result)}
                   />
                 )}
               </div>
@@ -443,11 +504,13 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           <div className="mt-5 hidden flex-col gap-3 lg:flex">
             {health}
             <DownloadBar result={result} latest={latestWithSave} transparent={design.transparent} />
+            {suggestedKit}
             <ShareActions result={result} latest={latest} link={link} />
             <div className="flex justify-center">{print}</div>
           </div>
         </div>
         <div className="flex flex-col items-center gap-1 lg:hidden">
+          {suggestedKit}
           <ShareActions result={result} latest={latest} link={link} />
           {print}
           <div className="w-full">{health}</div>

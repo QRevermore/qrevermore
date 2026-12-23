@@ -87,16 +87,53 @@ export interface SvgOptions {
   emblem?: 'swiss-cross' | null;
 }
 
+/** Frames made for one use, drawn by `@qrevermore/qr/frames`. */
+export const USE_FRAME_SHAPES = ['trust', 'polaroid', 'stars', 'bubble'] as const;
+export type UseFrameShape = (typeof USE_FRAME_SHAPES)[number];
+
+export const FRAME_SHAPES = ['round', ...USE_FRAME_SHAPES] as const;
+export type FrameShape = (typeof FRAME_SHAPES)[number];
+
 export interface FrameOptions {
   /**
    * `round`: the code in a disc, with decorative modules around its quiet zone and the texts along
-   * the ring. Otherwise a card with the call to action under the code.
+   * the ring. The shapes of `USE_FRAME_SHAPES` need `registerFrames` first. Without a shape, or
+   * when it can't be drawn, a card with the call to action under the code.
    */
-  shape?: 'round';
+  shape?: FrameShape;
+  /** `trust`: the domain the code's link opens, shown under the code. */
+  domain?: string;
   /** Call to action, up to 40 characters; an empty text draws the frame without a band. */
   text: string;
   /** Frame color; the dots' color when not set. */
   color?: string;
+}
+
+/** What a use frame is drawn from. Sizes are in modules. */
+export interface FrameParts {
+  /** Width of the code, then with its quiet zone, then its height with the quiet zone and caption. */
+  size: number;
+  total: number;
+  codeHeight: number;
+  quiet: number;
+  /** The code, its quiet zone starting at (0, 0). */
+  code: SceneItem[];
+  /** Light color under the code. */
+  card: string;
+  /** The frame's color. */
+  color: string;
+  text: string;
+  domain: string;
+}
+
+/** Draws a frame around the code, or returns null when it has nothing to show. */
+export type FrameDrawer = (parts: FrameParts) => Omit<Scene, 'crisp'> | null;
+
+const drawers: Partial<Record<UseFrameShape, FrameDrawer>> = {};
+
+/** Turns the use frames on: they are apart so that pages load them only when needed. */
+export function registerFrames(frames: Partial<Record<UseFrameShape, FrameDrawer>>): void {
+  Object.assign(drawers, frames);
 }
 
 export const MAX_FRAME_TEXT = 40;
@@ -562,6 +599,23 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
   }
 
   const frameColor = color(options.frame.color ?? foreground);
+  const { shape } = options.frame;
+  const framed =
+    shape && shape !== 'round'
+      ? drawers[shape]?.({
+          size,
+          total,
+          codeHeight,
+          quiet,
+          code,
+          card: background ?? '#ffffff',
+          color: frameColor,
+          text,
+          domain: options.frame.domain ?? '',
+        })
+      : null;
+  if (framed) return { ...framed, crisp: false };
+
   const border = 1.5;
   const band = text ? Math.max(5, total * 0.2) : 0;
   const width = total + border * 2;

@@ -86,7 +86,7 @@ export const tr: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'QR kod tasarla' },
+      cta: { type: 'colored-qr-code', label: 'QR kod tasarla' },
     },
     'static-vs-dynamic': {
       title: 'Statik mi, dinamik mi: hangi QR kod?',
@@ -127,12 +127,12 @@ export const tr: GuidesContent = {
       cta: { type: 'url', label: 'Statik QR kod oluştur' },
     },
     'wifi-security': {
-      title: 'Wi-Fi QR kodu güvenli mi? Doğru paylaşım',
+      title: 'Wi-Fi QR kodu güvenli mi? Evet, misafir ağıyla',
       description:
-        'Wi-Fi QR kodu şifrenizi açık metin olarak içerir. Kimler okuyabilir, misafir ağı neden daha güvenli ve şifre değişince ne yapmalı.',
+        'Evet, kod bir misafir ağını açıyorsa: tarayan herkes şifreyi okuyabilir. Nereye koymalı, nelerden kaçınmalı ve ne zaman yenisini basmalı.',
       h1: 'Wi-Fi’yi QR kodla paylaşmak güvenli mi?',
       intro:
-        'Wi-Fi QR kodu, şifreyi bir karta yazmak kadar güvenlidir: tarayan veya fotoğrafını çeken herkes bağlanabilir. Misafir ağı paylaşın, kodu yalnızca misafirlerinizin gördüğü yerde tutun ve şifre değişince yeniden basın.',
+        'Evet, misafir ağı paylaşırsanız. Kod şifreyi açık metin olarak içerir: tarayan veya fotoğrafını çeken herkes bağlanabilir. Kodu yalnızca misafirlerinizin gördüğü yerde tutun ve şifre değişince yenisini basın.',
       sections: [
         {
           title: 'Wi-Fi QR kodu ne içerir?',
@@ -249,7 +249,7 @@ export const tr: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'Menü QR kodu oluştur',
       },
     },
@@ -287,7 +287,7 @@ export const tr: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'QR koda logo ekle',
       },
     },

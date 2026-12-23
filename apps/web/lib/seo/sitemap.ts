@@ -1,9 +1,11 @@
 import { CONTENT_TYPES } from '@qrevermore/qr';
 
 import { BATCH_PATH, BATCH_UPDATED } from '@/content/batch/index.ts';
+import { COMPARE_PATH, COMPARE_UPDATED } from '@/content/compare/index.ts';
 import { FAQ_PATH, FAQ_UPDATED } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, GUIDES_UPDATED } from '@/content/guides/index.ts';
 import { READER_PATH, READER_UPDATED } from '@/content/reader/index.ts';
+import { TOOL_SLUGS, TOOLS_UPDATED } from '@/content/tools/index.ts';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 
 import { localizedPath } from '../alternates.ts';
@@ -19,7 +21,7 @@ export interface SitemapPage {
 }
 
 /** Last change to the home page content. Update it with the content. */
-export const SITE_UPDATED = '2026-12-22';
+export const SITE_UPDATED = '2026-12-23';
 
 /**
  * Every indexable page and the languages it exists in. Add your pages here; a page that exists
@@ -33,9 +35,15 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
       locales: [...LOCALE_CODES],
       lastModified: SITE_UPDATED,
     })),
+    ...TOOL_SLUGS.map((slug) => ({
+      path: `/${slug}`,
+      locales: [...LOCALE_CODES],
+      lastModified: TOOLS_UPDATED,
+    })),
     { path: READER_PATH, locales: [...LOCALE_CODES], lastModified: READER_UPDATED },
     { path: BATCH_PATH, locales: [...LOCALE_CODES], lastModified: BATCH_UPDATED },
     { path: FAQ_PATH, locales: [...LOCALE_CODES], lastModified: FAQ_UPDATED },
+    { path: COMPARE_PATH, locales: [...LOCALE_CODES], lastModified: COMPARE_UPDATED },
     { path: '/guides', locales: [...LOCALE_CODES], lastModified: GUIDES_UPDATED },
     ...GUIDE_SLUGS.map((slug) => ({
       path: `/guides/${slug}`,

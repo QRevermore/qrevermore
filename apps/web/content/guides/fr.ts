@@ -86,7 +86,7 @@ export const fr: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Personnaliser un QR code' },
+      cta: { type: 'colored-qr-code', label: 'Personnaliser un QR code' },
     },
     'static-vs-dynamic': {
       title: 'QR code statique ou dynamique : que choisir ?',
@@ -127,12 +127,12 @@ export const fr: GuidesContent = {
       cta: { type: 'url', label: 'Créer un QR code statique' },
     },
     'wifi-security': {
-      title: 'QR code Wi-Fi : est-ce sûr ? Bien le partager',
+      title: 'QR code Wi-Fi : sûr avec un réseau invité',
       description:
-        'Un QR code Wi-Fi contient votre mot de passe en clair. Qui peut le lire, pourquoi un réseau invité est plus sûr, et que faire en changeant de mot de passe.',
+        'Oui, un QR code Wi-Fi est sûr s’il ouvre un réseau invité : qui le scanne peut lire le mot de passe. Où le placer, quoi éviter et quand le réimprimer.',
       h1: 'Est-ce sûr de partager son Wi-Fi avec un QR code ?',
       intro:
-        'Un QR code Wi-Fi est aussi sûr qu’un mot de passe écrit sur une carte : toute personne qui le scanne ou le photographie peut se connecter. Partagez un réseau invité, placez le code là où seuls vos invités le voient, et réimprimez-le quand le mot de passe change.',
+        'Oui, si vous partagez un réseau invité. Le code contient le mot de passe en clair : toute personne qui le scanne ou le photographie peut se connecter. Placez-le là où seuls vos invités le voient, et réimprimez-le quand le mot de passe change.',
       sections: [
         {
           title: 'Que contient un QR code Wi-Fi ?',
@@ -251,7 +251,7 @@ export const fr: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'restaurant-menu-qr-code',
         label: 'Créer un QR code pour le menu',
       },
     },
@@ -289,7 +289,7 @@ export const fr: GuidesContent = {
         },
       ],
       cta: {
-        type: 'url',
+        type: 'qr-code-with-logo',
         label: 'Ajouter un logo à un QR code',
       },
     },

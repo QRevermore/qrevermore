@@ -25,6 +25,7 @@ import {
 } from '@/lib/generator/design.ts';
 import { saveFile } from '@/lib/generator/download.ts';
 import { loadStyles } from '@/lib/generator/styles.ts';
+import { needsFrames, shownDesign, useFrames } from '@/lib/generator/frames.ts';
 import { captionOf } from '@/lib/generator/subject.ts';
 import { NO_UTM, type UtmTags } from '@/lib/generator/utm.ts';
 
@@ -82,13 +83,16 @@ export function BatchTool() {
     if (own) return own.design;
     return applyPreset(DEFAULT_DESIGN, style);
   }, [saved, style]);
+  const frames = useFrames(needsFrames(design));
 
   const previews = useMemo(
     () =>
       ready.slice(0, 8).map((row) => {
         if (row.result.status !== 'ready') return null;
+        const code = { type: row.result.content.type, payload: row.result.payload };
+        const look = shownDesign(design, code, frames);
         const options = svgOptionsOf(
-          caption ? design : { ...design, caption: null },
+          caption ? look : { ...look, caption: null },
           row.caption || captionOf(row.result),
         );
         const matrix = encodeMatrix(row.result.payload, {
@@ -99,7 +103,7 @@ export function BatchTool() {
           src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderSvg(matrix, { ...options, size: 96 }))}`,
         };
       }),
-    [ready, design, caption],
+    [ready, design, caption, frames],
   );
 
   async function readFile(file: File | undefined) {
@@ -133,8 +137,9 @@ export function BatchTool() {
         const matrix = encodeMatrix(row.result.payload, {
           errorCorrection: errorCorrectionOf(look),
         });
+        const code = { type: row.result.content.type, payload: row.result.payload };
         const options = {
-          ...svgOptionsOf(look, row.caption || captionOf(row.result)),
+          ...svgOptionsOf(shownDesign(look, code, frames), row.caption || captionOf(row.result)),
           label: row.caption || captionOf(row.result),
         };
         let data: Uint8Array;

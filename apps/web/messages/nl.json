@@ -60,7 +60,8 @@
     "batch": "Bulkgenerator",
     "toolsTitle": "Hulpmiddelen",
     "typesTitle": "Soorten QR-codes",
-    "generator": "QR-codegenerator"
+    "generator": "QR-codegenerator",
+    "extension": "Chrome-extensie"
   },
   "home": {
     "hero": {
@@ -75,10 +76,19 @@
       "offline": "Werkt offline",
       "source": "Open source"
     },
-    "gallery": {
-      "title": "Begin met een ontwerp",
-      "intro": "Kies er een: het wordt in de generator geladen met de kleuren, vormen en oproep tot actie. Voeg daarna je eigen inhoud toe.",
-      "use": "Gebruik het ontwerp ‘{name}’"
+    "needs": {
+      "title": "Wat wil je maken?",
+      "intro": "Kies er een: het soort code, het kader en de printopmaak staan klaar. Je voegt alleen je inhoud toe.",
+      "items": {
+        "menu": "Menukaart",
+        "review": "Google-review",
+        "whatsapp": "WhatsApp-bericht",
+        "wedding": "Trouwfoto’s",
+        "event": "Evenement",
+        "wifi": "Gastenwifi",
+        "form": "Formulier of enquête",
+        "social": "Sociale media"
+      }
     },
     "how": {
       "title": "Hoe werkt het?",
@@ -405,8 +415,17 @@
         "title": "Kader",
         "enable": "Een kader met een oproep tot actie toevoegen",
         "shape": "Vorm",
-        "card": "Rechthoek",
-        "round": "Rond",
+        "shapes": {
+          "card": "Rechthoek",
+          "round": "Rond",
+          "trust": "Vertrouwen",
+          "polaroid": "Polaroid",
+          "stars": "Sterren",
+          "bubble": "Tekstballon"
+        },
+        "trustNote": "Directe link, geen omleiding",
+        "trustAbout": "Toont het echte adres van je link, zodat mensen vóór het scannen weten waar de code heen gaat.",
+        "trustOnly": "Dit kader is alleen voor directe links. Je adres loopt via een andere dienst, of is geen link, dus je ziet een gewoon kader.",
         "suggestions": "Oproep tot actie",
         "custom": "Je eigen tekst",
         "text": "Tekst van het kader",
@@ -423,7 +442,10 @@
           "pay": "Scan om te betalen",
           "shop": "Scan om te shoppen",
           "listing": "Scan voor de woning",
-          "book": "Scan om te reserveren"
+          "book": "Scan om te reserveren",
+          "photos": "Deel je foto’s",
+          "write": "Schrijf ons",
+          "answer": "Scan om te antwoorden"
         }
       },
       "templates": {
@@ -452,7 +474,18 @@
         "text": "Tekst",
         "hint": "Laat je het leeg, dan staat er wat de code opent, voor wie hem niet kan scannen."
       },
-      "fixed": "De norm bepaalt hoe deze code eruitziet: zwart op wit, 46 mm breed, met het Zwitserse kruis in het midden. Logo, kleuren en kaders staan uit omdat banken ze weigeren."
+      "fixed": "De norm bepaalt hoe deze code eruitziet: zwart op wit, 46 mm breed, met het Zwitserse kruis in het midden. Logo, kleuren en kaders staan uit omdat banken ze weigeren.",
+      "palettes": {
+        "title": "Kant-en-klare paletten",
+        "green": "Groen",
+        "blue": "Blauw",
+        "red": "Rood",
+        "purple": "Paars",
+        "orange": "Oranje",
+        "pink": "Roze",
+        "turquoise": "Turquoise",
+        "gold": "Goud"
+      }
     },
     "scan": {
       "ok": "Gecontroleerd: de code scant.",
@@ -677,7 +710,8 @@
           "letter": "US Letter"
         },
         "bleed": "Afloop: de kleur loopt 2 mm over de snijlijn"
-      }
+      },
+      "suggested": "Om te printen: {kit}"
     },
     "health": {
       "run": "Stevigheid testen",

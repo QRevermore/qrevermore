@@ -60,7 +60,8 @@
     "batch": "Toplu oluşturucu",
     "toolsTitle": "Araçlar",
     "typesTitle": "QR kod türleri",
-    "generator": "QR kod oluşturucu"
+    "generator": "QR kod oluşturucu",
+    "extension": "Chrome uzantısı"
   },
   "home": {
     "hero": {
@@ -75,10 +76,19 @@
       "offline": "Çevrimdışı çalışır",
       "source": "Açık kaynak"
     },
-    "gallery": {
-      "title": "Bir tasarımla başlayın",
-      "intro": "Birini seçin: renkleri, şekilleri ve çağrı metniyle oluşturucuda açılır. Ardından kendi içeriğinizi ekleyin.",
-      "use": "“{name}” tasarımını kullan"
+    "needs": {
+      "title": "Ne yapmak istiyorsunuz?",
+      "intro": "Birini seçin: kod türü, çerçeve ve baskı düzeni hazır. Size yalnızca içeriğinizi eklemek kalıyor.",
+      "items": {
+        "menu": "Restoran menüsü",
+        "review": "Google yorumu",
+        "whatsapp": "WhatsApp mesajı",
+        "wedding": "Düğün fotoğrafları",
+        "event": "Etkinlik",
+        "wifi": "Misafir Wi-Fi’si",
+        "form": "Form veya anket",
+        "social": "Sosyal medya"
+      }
     },
     "how": {
       "title": "Nasıl çalışır?",
@@ -405,8 +415,17 @@
         "title": "Çerçeve",
         "enable": "Çağrı metinli bir çerçeve ekle",
         "shape": "Şekil",
-        "card": "Dikdörtgen",
-        "round": "Yuvarlak",
+        "shapes": {
+          "card": "Dikdörtgen",
+          "round": "Yuvarlak",
+          "trust": "Güven",
+          "polaroid": "Polaroid",
+          "stars": "Yıldızlar",
+          "bubble": "Balon"
+        },
+        "trustNote": "Doğrudan bağlantı, yönlendirme yok",
+        "trustAbout": "Bağlantınızın gerçek adresini gösterir; insanlar taramadan önce kodun nereye gittiğini bilir.",
+        "trustOnly": "Bu çerçeve yalnızca doğrudan bağlantılar içindir. Adresiniz başka bir hizmetten geçiyor veya bir bağlantı değil; bu yüzden sade bir çerçeve gösterilir.",
         "suggestions": "Çağrı metni",
         "custom": "Kendi metniniz",
         "text": "Çerçeve metni",
@@ -423,7 +442,10 @@
           "pay": "Ödemek için tarayın",
           "shop": "Alışveriş için tarayın",
           "listing": "İlan için tarayın",
-          "book": "Randevu için tarayın"
+          "book": "Randevu için tarayın",
+          "photos": "Fotoğraflarınızı paylaşın",
+          "write": "Bize yazın",
+          "answer": "Yanıtlamak için tarayın"
         }
       },
       "templates": {
@@ -452,7 +474,18 @@
         "text": "Metin",
         "hint": "Boş bırakılırsa, kodu tarayamayanlar için kodun ne açtığını gösterir."
       },
-      "fixed": "Bu kodun görünümünü standart belirler: beyaz üzerine siyah, 46 mm genişlik, ortada İsviçre haçı. Bankalar kabul etmediği için logo, renk ve çerçeve kapalıdır."
+      "fixed": "Bu kodun görünümünü standart belirler: beyaz üzerine siyah, 46 mm genişlik, ortada İsviçre haçı. Bankalar kabul etmediği için logo, renk ve çerçeve kapalıdır.",
+      "palettes": {
+        "title": "Hazır paletler",
+        "green": "Yeşil",
+        "blue": "Mavi",
+        "red": "Kırmızı",
+        "purple": "Mor",
+        "orange": "Turuncu",
+        "pink": "Pembe",
+        "turquoise": "Turkuaz",
+        "gold": "Altın"
+      }
     },
     "scan": {
       "ok": "Kontrol edildi: taranıyor.",
@@ -677,7 +710,8 @@
           "letter": "US Letter"
         },
         "bleed": "Taşma payı: renk kesim çizgisini 2 mm aşar"
-      }
+      },
+      "suggested": "Yazdırmak için: {kit}"
     },
     "health": {
       "run": "Dayanıklılığı test et",

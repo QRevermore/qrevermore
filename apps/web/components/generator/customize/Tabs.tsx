@@ -5,15 +5,23 @@ import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'rea
  * (mirrored in right-to-left languages), Home and End go to the ends. Every panel stays in the
  * page, so a half-typed value or an error message is still there when coming back.
  */
-export function Tabs({
+export function Tabs<Id extends string>({
   label,
   tabs,
+  initial,
 }: {
   label: string;
-  tabs: ReadonlyArray<{ id: string; label: string; content: ReactNode }>;
+  /** The tab open at first; the first one by default. */
+  initial?: Id | undefined;
+  tabs: ReadonlyArray<{ id: Id; label: string; content: ReactNode }>;
 }) {
   const base = useId();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() =>
+    Math.max(
+      0,
+      tabs.findIndex((tab) => tab.id === initial),
+    ),
+  );
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {

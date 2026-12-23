@@ -20,6 +20,11 @@ export const BRAND = {
     process.env.NEXT_PUBLIC_REPOSITORY_URL,
     'https://github.com/QRevermore/qrevermore',
   ),
+  /** The browser extension on the Chrome Web Store (also installs in Edge, Brave, Opera). */
+  chromeExtension: env(
+    process.env.NEXT_PUBLIC_CHROME_EXTENSION_URL,
+    'https://chromewebstore.google.com/detail/qrevermore-make-and-read/amnldjpemdodmlljlmblgfmajpklehgc',
+  ),
   /** Contact address for privacy requests, legal notices and security reports. */
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contact@qrevermore.com'),
   /** Accent color of the manifest and the Open Graph image (Tailwind's `--color-accent`). */

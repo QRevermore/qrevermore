@@ -24,6 +24,10 @@ export const en: FaqContent = {
           'Can I use a free QR code for my business?',
           'Yes. The QR code standard is free to use, and the codes made here can go on products, menus and adverts without paying or crediting anyone. “QR Code” is a registered trademark of Denso Wave, the company that invented it.',
         ],
+        'which-generator': [
+          'Which free QR code generator should I choose?',
+          'For a link, Wi-Fi or a contact card that won’t change, any tool that makes static codes without an account will do. If you must edit the link after printing or see scan statistics, you need dynamic codes, which usually means a paid plan.',
+        ],
         'app-to-scan': [
           'Do I need an app to scan a QR code?',
           'Not on a recent phone: open the camera, point it at the code and tap the message that appears. On an older phone, Google Lens or a QR reader does the same.',

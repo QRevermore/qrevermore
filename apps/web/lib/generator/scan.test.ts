@@ -4,7 +4,7 @@ import jsQR from 'jsqr';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_DESIGN, type Design, newLogo, updateDesign } from './design.ts';
-import { candidateFixes, checkScan, colorIssue, darken, type Decoder } from './scan.ts';
+import { candidateFixes, checkScan, colorFix, colorIssue, darken, type Decoder } from './scan.ts';
 
 /** The browser decoder, in Node: resvg draws the SVG on white, jsQR reads it. */
 const decode: Decoder = async (svg) => {
@@ -71,6 +71,22 @@ describe('candidateFixes', () => {
         eyeInnerColor: '#000000',
       },
     });
+  });
+});
+
+describe('colorFix', () => {
+  it('fixes the colors before there is a code to read', () => {
+    expect(colorFix(DEFAULT_DESIGN)).toBeNull();
+    for (const patch of [
+      { foreground: '#fde047' },
+      { eyeColor: '#bbbbbb' },
+      { foreground: '#ffffff', background: '#111827', eyeColor: '#ffffff' },
+    ]) {
+      const pale = design(patch);
+      const fix = colorFix(pale);
+      expect(fix, JSON.stringify(patch)).not.toBeNull();
+      expect(colorIssue(updateDesign(pale, fix?.patch ?? {}))).toBeNull();
+    }
   });
 });
 

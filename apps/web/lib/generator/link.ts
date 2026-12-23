@@ -2,6 +2,7 @@ import {
   CONTENT_TYPES,
   DOT_STYLES,
   EYE_STYLES,
+  FRAME_SHAPES,
   GRADIENT_ANGLES,
   GRADIENT_TYPES,
   isPngSize,
@@ -96,6 +97,7 @@ export function decodeDesign(
   const d = (shared.d ?? {}) as Record<string, unknown>;
   const color = (value: unknown) =>
     typeof value === 'string' ? (normalizeHex(value) ?? undefined) : undefined;
+  const shape = oneOf(FRAME_SHAPES, (d.frame as { shape?: unknown } | null | undefined)?.shape);
   const frame =
     d.frame &&
     typeof d.frame === 'object' &&
@@ -103,9 +105,7 @@ export function decodeDesign(
       ? {
           text: (d.frame as { text: string }).text,
           color: color((d.frame as { color?: unknown }).color) ?? null,
-          ...((d.frame as { shape?: unknown }).shape === 'round'
-            ? { shape: 'round' as const }
-            : {}),
+          ...(shape ? { shape } : {}),
         }
       : d.frame === null
         ? null

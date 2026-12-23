@@ -29,31 +29,41 @@ interface PrintKitProps {
   /** The code shown in the preview. */
   result: GenerateResult;
   state: GeneratorState;
+  /** The kit to open on: its button names it and stands out. */
+  suggested?: Kit;
 }
 
 /**
  * "Print kit" button and its dialog: the current code laid out on a Wi-Fi card, a table tent, a
  * business card, an A4 sheet or a sheet of stickers, previewed and downloaded as a vector PDF made on the device.
  */
-export default function PrintKit({ result, state }: PrintKitProps) {
+export default function PrintKit({ result, state, suggested }: PrintKitProps) {
   const t = useTranslations();
   // The kit button is on the page twice (desktop and phone layouts): ids must stay unique.
   const uid = useId();
   const kits = kitsFor(state.type);
-  const [settings, setSettings] = useState<KitSettings>(() => ({
-    kit: kits[0] as Kit,
-    headline: state.design.frame?.text || t('generator.print.defaultHeadline'),
+  const offered = suggested && kits.includes(suggested) ? suggested : null;
+  // The headline follows the frame's call to action until it is typed.
+  const [settings, setSettings] = useState<
+    Omit<KitSettings, 'headline'> & { headline: string | null }
+  >(() => ({
+    kit: offered ?? (kits[0] as Kit),
+    headline: null,
     subline: '',
     showPassword: true,
     sheetSize: 40,
     stickerSize: 50,
-    stickerShape: 'round',
+    // A round sticker has its own ring: a page about one kind of frame keeps that frame.
+    stickerShape: offered === 'stickers' ? 'square' : 'round',
     paper: 'a4',
     bleed: false,
   }));
   // The type changed while the dialog was closed: fall back to a kit it offers.
   const kit = kits.includes(settings.kit) ? settings.kit : (kits[0] as Kit);
-  const current = { ...settings, kit };
+  const { frame } = state.design;
+  const call = frame?.shape === 'trust' ? '' : frame?.text;
+  const headline = settings.headline ?? (call || t('generator.print.defaultHeadline'));
+  const current: KitSettings = { ...settings, kit, headline };
   const ready = result.status === 'ready';
 
   const scenes = useMemo(
@@ -90,7 +100,12 @@ export default function PrintKit({ result, state }: PrintKitProps) {
 
   return (
     <PrintDialog
-      open={t('generator.print.open')}
+      open={
+        offered
+          ? t('generator.print.suggested', { kit: t(`generator.print.kits.${offered}`) })
+          : t('generator.print.open')
+      }
+      prominent={offered !== null}
       title={t('generator.print.title')}
       ready={ready}
       preview={scenes && sceneToSvg(scenes.page)}
@@ -114,7 +129,7 @@ export default function PrintKit({ result, state }: PrintKitProps) {
         <>
           <TextField
             label={t('generator.print.headline')}
-            value={settings.headline}
+            value={headline}
             onValue={(headline) => set({ headline })}
             maxLength={40}
           />

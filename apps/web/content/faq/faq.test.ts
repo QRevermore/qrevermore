@@ -21,7 +21,7 @@ describe.each(LOCALE_CODES)('questions in %s', (locale) => {
 
   it('have short answers and unique anchors', () => {
     const all = items(locale);
-    expect(all).toHaveLength(30);
+    expect(all).toHaveLength(31);
     const ids = [...faqGroups(locale).map((group) => group.id), ...all.map(({ id }) => id)];
     expect(new Set(ids).size).toBe(ids.length);
     for (const { q, a } of all) {

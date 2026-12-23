@@ -1,22 +1,23 @@
 import { CONTENT_TYPES, type QrContentType } from '@qrevermore/qr';
 import { ImageResponse } from 'next/og';
 
+import { isTool, TOOL_SLUGS, toolPage } from '@/content/tools/index.ts';
 import { typePage } from '@/content/types/index.ts';
 import { BRAND, LOGO_SVG } from '@/lib/brand.ts';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
-/** `/og/wifi.png`, `/og/vcard.png`…: one Open Graph image per content type, made at build time. */
+/** `/og/wifi.png`, `/og/vcard.png`…: one Open Graph image per type or tool page, made at build time. */
 export function generateStaticParams() {
-  return CONTENT_TYPES.map((type) => ({ file: `${type}.png` }));
+  return [...CONTENT_TYPES, ...TOOL_SLUGS].map((type) => ({ file: `${type}.png` }));
 }
 
 const LOGO = `data:image/svg+xml;base64,${Buffer.from(LOGO_SVG).toString('base64')}`;
 
 export async function GET(_request: Request, { params }: RouteContext<'/og/[file]'>) {
-  const type = (await params).file.replace(/\.png$/, '') as QrContentType;
-  const page = typePage('en', type);
+  const slug = (await params).file.replace(/\.png$/, '');
+  const page = isTool(slug) ? toolPage('en', slug) : typePage('en', slug as QrContentType);
   return new ImageResponse(
     <div
       style={{
