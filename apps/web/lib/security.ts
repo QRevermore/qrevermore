@@ -5,8 +5,8 @@
  * its RSC payload into inline <script> tags: script-src keeps 'unsafe-inline' for those. Everything
  * else is locked down: scripts only from our origin (plus the analytics scripts when configured), no
  * plugins, no <base> injection, no framing, forms only to ourselves, and network requests only to
- * our own origins. No WebAssembly or media, workers only from our origin (offline mode), and
- * 'unsafe-eval' only for the development server.
+ * our own origins. No media, workers only from our origin (offline mode, image decoders),
+ * WebAssembly for those decoders, and 'unsafe-eval' only for the development server.
  */
 export interface SecurityOptions {
   /** NEXT_PUBLIC_ENV: HSTS and upgrade-insecure-requests only make sense on the HTTPS deploys. */
@@ -53,15 +53,21 @@ export function contentSecurityPolicy({
   const https = env !== 'development';
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
-    // No WebAssembly in QRevermore: no 'wasm-unsafe-eval'.
-    'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : []), ...scripts],
+    // 'wasm-unsafe-eval' allows WebAssembly and no JavaScript eval: the reader's image decoders.
+    'script-src': [
+      "'self'",
+      "'unsafe-inline'",
+      "'wasm-unsafe-eval'",
+      ...(dev ? ["'unsafe-eval'"] : []),
+      ...scripts,
+    ],
     'style-src': ["'self'", "'unsafe-inline'"],
     // The preview, thumbnails and logos are data: URLs; downloads and the scan check draw
     // blob: URLs on a canvas.
     'img-src': ["'self'", 'blob:', 'data:', ...images],
     'font-src': ["'self'"],
     'connect-src': ["'self'", ...new Set(connect)],
-    // The offline worker (/sw.js) only.
+    // The offline worker (/sw.js) and the reader's image decoders (lib/reader/photo.worker.ts).
     'worker-src': ["'self'"],
     'manifest-src': ["'self'"],
     'media-src': ["'none'"],

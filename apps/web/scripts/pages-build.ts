@@ -7,7 +7,8 @@
  * - _headers carries the security headers of lib/security.ts (+ noindex outside production),
  *   and long caching for hashed assets;
  * - _routes.json runs the language Function (functions/_middleware.ts) on unprefixed pages only;
- * - sw.js, the offline worker (lib/offline/sw.ts), keeps the site's JavaScript and CSS.
+ * - sw.js, the offline worker (lib/offline/sw.ts), keeps the site's JavaScript and CSS,
+ *   without the reader's image decoders (lib/offline/precache.ts).
  * Run by `pnpm build`, after `next build`.
  */
 import { createHash } from 'node:crypto';
@@ -16,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../i18n/config.ts';
+import { decoderOnly } from '../lib/offline/precache.ts';
 import { serviceWorkerSource } from '../lib/offline/sw.ts';
 import { pageHeaders } from '../lib/security.ts';
 
@@ -74,18 +76,33 @@ await writeFile(
   `/${DEFAULT_LOCALE} / 301\n/${DEFAULT_LOCALE}/* /:splat 301\n`,
 );
 
-// 5. Offline worker: the hashed JavaScript and CSS, named after their content.
+// 5. Offline worker: the hashed JavaScript and CSS, named after their content. The image decoders
+// are left out: they weigh more than all the rest.
 const statics = (await readdir(path.join(out, '_next', 'static'), { recursive: true }))
   .filter((f) => /\.(js|css)$/.test(f))
   .map((f) => `/_next/static/${f.split(path.sep).join('/')}`)
   .sort();
 const hash = createHash('sha256');
-for (const file of statics) hash.update(file).update(await readFile(path.join(out, file)));
+const sources: Array<{ path: string; source: string }> = [];
+for (const file of statics) {
+  const content = await readFile(path.join(out, file));
+  hash.update(file).update(content);
+  sources.push({ path: file, source: content.toString('utf8') });
+}
+const pages = (await readdir(out, { recursive: true })).filter((f) => f.endsWith('.html'));
+const decoders = decoderOnly(
+  sources,
+  await Promise.all(pages.map((f) => readFile(path.join(out, f), 'utf8'))),
+);
+if (!decoders.size) {
+  console.error('pages-build: the image decoders were not found, sw.js would keep megabytes.');
+  process.exit(1);
+}
 await writeFile(
   path.join(out, 'sw.js'),
   serviceWorkerSource({
     version: hash.digest('hex').slice(0, 16),
-    precache: statics,
+    precache: statics.filter((file) => !decoders.has(file)),
     locales: LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE),
   }),
 );

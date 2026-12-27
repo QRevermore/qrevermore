@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { contentSchema } from './content.ts';
 import { createCode, FORMATS, saveFile } from './create.ts';
 import { decodeImage } from './image.ts';
+import { toReadable } from './photo.ts';
 import { describe, readImage } from './read.ts';
 
 const PRESET_IDS = PRESETS.map((preset) => preset.id) as [string, ...string[]];
@@ -76,7 +77,7 @@ export function createServer(version: string): McpServer {
     {
       title: 'Read a QR code',
       description:
-        'Reads the QR code in a PNG, JPEG or GIF image and says what it holds, whether the link looks like phishing, and whether it depends on a service that can stop working. Nothing is opened or sent.',
+        'Reads the QR code in an image (PNG, JPEG, GIF, HEIC, WebP, AVIF or TIFF) and says what it holds, whether the link looks like phishing, and whether it depends on a service that can stop working. Nothing is opened or sent.',
       inputSchema: z.object({
         path: z.string().optional().describe('Image file on this computer'),
         data: z.string().optional().describe('The image in base64, instead of a path'),
@@ -104,7 +105,7 @@ export function createServer(version: string): McpServer {
         const image = path
           ? await readImage(path)
           : Buffer.from((data ?? '').replace(/^data:[^,]*,/, ''), 'base64');
-        const text = decodeImage(image);
+        const text = decodeImage(await toReadable(image));
         if (text === null) throw new Error('No QR code found in this image.');
         const result = analyze(text);
         return {

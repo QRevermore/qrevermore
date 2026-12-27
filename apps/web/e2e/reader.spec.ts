@@ -52,6 +52,29 @@ test('a plain link is safe, and a copy opens in the generator', async ({ page })
   );
 });
 
+test('a HEIC photo is read on the device, even without a type', async ({ page }) => {
+  const problems: string[] = [];
+  const away: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error') problems.push(m.text());
+  });
+  await page.goto('/qr-code-reader');
+  const { origin } = new URL(page.url());
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url()) && !r.url().startsWith(`${origin}/`)) away.push(r.url());
+  });
+  await page.getByTestId('reader-file').setInputFiles({
+    name: 'IMG_0001.HEIC',
+    mimeType: '',
+    buffer: await readFile(new URL('fixtures/code.heic', import.meta.url)),
+  });
+  await expect(page.getByTestId('reader-text')).toHaveText('https://example.com/menu', {
+    timeout: 20_000,
+  });
+  expect(problems).toEqual([]);
+  expect(away).toEqual([]);
+});
+
 test('a link that imitates a brand is flagged as phishing', async ({ page }) => {
   const png = await codePng(page, 'https://paypal.secure-login.top/verify');
   await read(page, '/qr-code-reader', png);

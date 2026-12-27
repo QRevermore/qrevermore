@@ -64,13 +64,19 @@ and the like are checked as on the website, and every code is read back before y
 
 ### `read_qr`
 
-Reads the code in a PNG, JPEG or GIF image (`path`, or `data` in base64). It gives the content, the
+Reads the code in a PNG, JPEG, GIF, HEIC (iPhone photos), WebP, AVIF or TIFF image (`path`, or `data`
+in base64). It gives the content, the
 signs of a phishing link, and says if the code goes through a service that can stop working.
 
 ## Privacy
 
 The server makes no network request. What you ask for is seen by your assistant, under its own
 privacy policy: think of it before you give it a Wi-Fi password.
+
+## Licenses
+
+This package is MIT. HEIC photos are read by [libheif-js](https://github.com/catdad-experiments/libheif-js)
+(libheif and libde265), a separate dependency under LGPL-3.0, used unmodified.
 
 ## Development
 

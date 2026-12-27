@@ -5,6 +5,7 @@
 *.jpeg binary
 *.png binary
 *.gif binary
+*.heic binary
 *.ico binary
 *.pdf binary
 *.wasm binary

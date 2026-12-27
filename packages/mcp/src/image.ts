@@ -12,8 +12,8 @@ export const svgToPng = (svg: string, width: number): Buffer =>
 export const MAX_BYTES = 25 * 1024 * 1024;
 const SIDES = [1600, 800, 400];
 
-/** The format from the first bytes; the file name can be wrong. */
-function mimeOf(data: Uint8Array): string | null {
+/** The formats the SVG renderer opens, from the first bytes; the file name can be wrong. */
+export function mimeOf(data: Uint8Array): string | null {
   const start = Buffer.from(data.subarray(0, 4)).toString('latin1');
   if (start === '\x89PNG') return 'image/png';
   if (start.startsWith('\xff\xd8\xff')) return 'image/jpeg';

@@ -30,6 +30,10 @@ export const de: ReaderPage = {
       a: 'Nein. Ihr Browser liest das Bild auf Ihrem Gerät, und das Kamerabild verlässt es nie. Nichts vom Code wird an uns oder an andere gesendet.',
     },
     {
+      q: 'Kann ich ein HEIC-Foto von einem iPhone verwenden?',
+      a: 'Ja, in jedem Browser. Wenn Ihrer kein HEIC öffnen kann, lädt die Seite einmalig einen kleinen Decoder (libheif, Open Source unter der LGPL-Lizenz) und liest das Foto auf Ihrem Gerät.',
+    },
+    {
       q: 'Wie finde ich heraus, wohin ein dynamischer Code wirklich führt?',
       a: 'Öffnen Sie den Link einmal: Ihr Browser folgt der Weiterleitung und zeigt die Zieladresse. Kopieren Sie sie in das Feld unter dem Ergebnis, um einen statischen Code zu erstellen.',
     },

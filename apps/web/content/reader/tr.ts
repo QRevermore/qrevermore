@@ -30,6 +30,10 @@ export const tr: ReaderPage = {
       a: 'Hayır. Görseli tarayıcınız cihazınızda okur ve kamera görüntüsü cihazınızdan asla çıkmaz. Kodla ilgili hiçbir şey bize veya başkasına gönderilmez.',
     },
     {
+      q: 'iPhone’dan bir HEIC fotoğrafı kullanabilir miyim?',
+      a: 'Evet, her tarayıcıda. Tarayıcınız HEIC açamıyorsa sayfa küçük bir kod çözücüyü (libheif, LGPL lisanslı, açık kaynak) bir kez indirir ve fotoğrafı cihazınızda okur.',
+    },
+    {
       q: 'Dinamik bir kodun gerçekte nereye gittiğini nasıl öğrenirim?',
       a: 'Bağlantısını bir kez açın: tarayıcınız yönlendirmeyi izler ve son adresi gösterir. Statik kodunu oluşturmak için bu adresi sonucun altındaki alana kopyalayın.',
     },

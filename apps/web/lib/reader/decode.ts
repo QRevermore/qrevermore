@@ -17,6 +17,16 @@ function pixelsOf(source: CanvasImageSource, width: number, height: number, side
   return { data: context.getImageData(0, 0, w, h).data, width: w, height: h };
 }
 
+/** The browser opens what it can; the decoders are only downloaded for the rest. */
+async function open(file: Blob): Promise<ImageBitmap> {
+  try {
+    return await createImageBitmap(file);
+  } catch {
+    const { openPhoto } = await import('./photo.ts');
+    return openPhoto(file, MAX_SIDE);
+  }
+}
+
 /**
  * Reads a QR code in a still image (file, photo, pasted screenshot) on the device, with jsQR
  * loaded on first use. Tries the full size, then smaller ones (noise in big photos), light on
@@ -24,7 +34,7 @@ function pixelsOf(source: CanvasImageSource, width: number, height: number, side
  */
 export async function decodeImageFile(file: Blob): Promise<string | null> {
   const { default: jsQR } = await import('jsqr');
-  const bitmap = await createImageBitmap(file);
+  const bitmap = await open(file);
   try {
     for (const side of [MAX_SIDE, 800, 400]) {
       const pixels = pixelsOf(bitmap, bitmap.width, bitmap.height, side);

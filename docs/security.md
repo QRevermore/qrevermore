@@ -15,23 +15,25 @@ framing, no leak to third parties).
 Set by `apps/web/lib/security.ts` (`_headers` on Cloudflare Pages, `next dev` headers locally),
 checked by `lib/security.test.ts` and `e2e/security.spec.ts`.
 
-| Directive                                                | Value                                | Why                                                                         |
-| -------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------- |
-| `default-src`                                            | `'self'`                             |                                                                             |
-| `script-src`                                             | `'self' 'unsafe-inline'` + analytics | Static export: Next.js writes its RSC payload in inline scripts, no nonces. |
-| `img-src`                                                | `'self' blob: data:`                 | Preview, thumbnails and logos are `data:`; downloads draw `blob:` images.   |
-| `connect-src`                                            | `'self'` + analytics/Sentry when set | No third-party call unless configured.                                      |
-| `worker-src`                                             | `'none'`                             | Removed in v1: no workers.                                                  |
-| `media-src`                                              | `'none'`                             | Removed in v1: no media.                                                    |
-| `object-src`, `frame-src`, `base-uri`, `frame-ancestors` | `'none'`                             |                                                                             |
+| Directive                                                | Value                                                   | Why                                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `default-src`                                            | `'self'`                                                |                                                                                                                        |
+| `script-src`                                             | `'self' 'unsafe-inline' 'wasm-unsafe-eval'` + analytics | Static export: Next.js writes its RSC payload in inline scripts, no nonces. WebAssembly: image decoders of the reader. |
+| `img-src`                                                | `'self' blob: data:`                                    | Preview, thumbnails and logos are `data:`; downloads draw `blob:` images.                                              |
+| `connect-src`                                            | `'self'` + analytics/Sentry when set                    | No third-party call unless configured.                                                                                 |
+| `worker-src`                                             | `'self'`                                                | The offline worker and the image decoders of the reader.                                                               |
+| `media-src`                                              | `'none'`                                                | Removed in v1: no media.                                                                                               |
+| `object-src`, `frame-src`, `base-uri`, `frame-ancestors` | `'none'`                                                |                                                                                                                        |
 
 Analytics origins are added only when configured: Google Tag Manager (`script-src`), Google
 Analytics (`connect-src`, `img-src`) and Cloudflare Insights (`script-src`, `connect-src`).
 
-`'wasm-unsafe-eval'` (from the starter) was removed: the decoder (jsQR) is plain JavaScript. Other
-headers: HSTS (HTTPS deploys), `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
-`X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`, a restrictive
-`Permissions-Policy` (camera, microphone, geolocation… off).
+`'wasm-unsafe-eval'` lets the reader decode the images that the browser can't open, such as HEIC
+(`lib/reader/photo.ts`): it allows WebAssembly, not `eval` in JavaScript. An image comes from a
+stranger: it is decoded in a worker, and one with too many pixels is refused. Other headers: HSTS
+(HTTPS deploys), `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options:
+DENY`, `Cross-Origin-Opener-Policy: same-origin`, a restrictive `Permissions-Policy`
+(camera, microphone, geolocation… off).
 
 ## Where user input goes
 
@@ -66,8 +68,8 @@ The only `dangerouslySetInnerHTML` uses are the JSON-LD above and the theme scri
 ## Dependencies
 
 `pnpm audit --prod`: no known vulnerabilities (2026-12-03). Dependabot is on (minor and patch
-grouped). Frontend runtime dependencies: Next.js, React, next-intl, lucide-react, uqr, jsqr (loaded
-on demand), Sentry (only when configured).
+grouped). Frontend runtime dependencies: Next.js, React, next-intl, lucide-react, uqr, jsqr and
+@imgalchemy/core with @imgalchemy/heic (loaded on demand), Sentry (only when configured).
 
 ## Abuse
 

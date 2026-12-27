@@ -30,6 +30,10 @@ export const nl: ReaderPage = {
       a: 'Nee. Je browser leest de afbeelding op je apparaat, en het camerabeeld verlaat het nooit. Niets over de code wordt naar ons of iemand anders gestuurd.',
     },
     {
+      q: 'Kan ik een HEIC-foto van een iPhone gebruiken?',
+      a: 'Ja, in elke browser. Kan die van jou geen HEIC openen, dan downloadt de pagina één keer een kleine decoder (libheif, open source onder de LGPL-licentie) en leest de foto op je apparaat.',
+    },
+    {
       q: 'Hoe weet ik waar een dynamische code echt naartoe leidt?',
       a: 'Open de link één keer: je browser volgt de doorverwijzing en toont het uiteindelijke adres. Kopieer dat adres naar het veld onder de uitslag om er een statische code van te maken.',
     },

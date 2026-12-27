@@ -12,7 +12,7 @@ export interface ReaderPage {
   name: string;
   how: { title: string; steps: [string, string, string] };
   expiry: { title: string; paragraphs: [string, string, string] };
-  faq: [Qa, Qa, Qa, Qa];
+  faq: [Qa, Qa, Qa, Qa, Qa];
   /** Breadcrumb root: the home page. */
   home: string;
   faqTitle: string;

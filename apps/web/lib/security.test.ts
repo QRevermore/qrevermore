@@ -16,9 +16,13 @@ describe('security headers', () => {
     connect: ['https://api.example.com'],
   } as const;
 
-  it('locks scripts to our origin, with no WebAssembly, workers or eval in production', () => {
+  it('locks scripts to our origin, with no eval in production', () => {
     const csp = contentSecurityPolicy(production);
-    expect(directive(csp, 'script-src')).toEqual(["'self'", "'unsafe-inline'"]);
+    expect(directive(csp, 'script-src')).toEqual([
+      "'self'",
+      "'unsafe-inline'",
+      "'wasm-unsafe-eval'",
+    ]);
     expect(directive(csp, 'worker-src')).toEqual(["'self'"]);
     expect(directive(csp, 'media-src')).toEqual(["'none'"]);
     expect(directive(csp, 'object-src')).toEqual(["'none'"]);
@@ -86,19 +90,21 @@ describe('page headers from the build environment', () => {
       "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     );
     expect(directive(ga, 'script-src')).toBe(
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com",
     );
     expect(directive(ga, 'img-src')).toContain('https://*.google-analytics.com');
     expect(connect({ NEXT_PUBLIC_GA_ID: 'UA-1234-1' })).toBe("connect-src 'self'");
     expect(connect({})).toBe("connect-src 'self'");
-    expect(directive({}, 'script-src')).toBe("script-src 'self' 'unsafe-inline'");
+    expect(directive({}, 'script-src')).toBe(
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
+    );
   });
 
   it('allows the Cloudflare Web Analytics beacon only with a token', () => {
     const cf = { NEXT_PUBLIC_CF_ANALYTICS_TOKEN: '0123456789abcdef0123456789abcdef' };
     expect(connect(cf)).toBe("connect-src 'self' https://cloudflareinsights.com");
     expect(directive(cf, 'script-src')).toBe(
-      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com",
     );
     expect(connect({ NEXT_PUBLIC_CF_ANALYTICS_TOKEN: 'nope' })).toBe("connect-src 'self'");
   });

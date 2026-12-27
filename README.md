@@ -38,7 +38,7 @@ Italian, Dutch, Turkish and Arabic.
 - **Bulk generator**: a CSV file (or a pasted list) to a ZIP of up to 500 codes.
 - **Robustness test**: a simulated field test (far away, blurred, dim light, damaged), and a
   one-click removal of tracking parameters for a smaller, sturdier code.
-- **QR code reader**: reads a photo, a screenshot or the camera, tells you what the code holds,
+- **QR code reader**: reads a photo (HEIC from an iPhone included), a screenshot or the camera, tells you what the code holds,
   warns about dynamic QR services that can stop working and about links that look like phishing.
 - **Works offline** once visited (service worker), with no account and no tracking without
   consent.
@@ -156,4 +156,4 @@ and report them privately. Questions: [qrevermore.com/contact](https://qrevermor
 
 ## License
 
-[MIT](./LICENSE).
+[MIT](./LICENSE). Dependencies under another license: [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).

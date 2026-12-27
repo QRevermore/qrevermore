@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The QR code reader opens the HEIC photos of iPhones in every browser, and other images that the
+  browser can't open, such as TIFF. The decoder is downloaded with the first photo that needs it.
+- MCP server: `read_qr` reads HEIC, WebP, AVIF and TIFF images too.
+
 ## [1.7.0] - 2026-12-23
 
 ### Added

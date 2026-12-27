@@ -16,6 +16,8 @@
     "app-screenshots": "node scripts/app-screenshots.ts"
   },
   "dependencies": {
+    "@imgalchemy/core": "1.0.0",
+    "@imgalchemy/heic": "1.0.0",
     "@qrevermore/qr": "workspace:*",
     "@qrevermore/types": "workspace:*",
     "@sentry/browser": "11.28.0",

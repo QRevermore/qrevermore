@@ -33,6 +33,7 @@ import { track } from '@/lib/analytics.ts';
 import { encodeDesign } from '@/lib/generator/link.ts';
 import { INITIAL_STATE } from '@/lib/generator/state.ts';
 import { SHARED_HASH, takeSharedImage } from '@/lib/offline/share.ts';
+import { IMAGE_ACCEPT, isImageFile } from '@/lib/reader/files.ts';
 
 import { inputClass } from '../generator/forms/Field.tsx';
 
@@ -133,7 +134,7 @@ export function QrReader() {
   // A screenshot pasted anywhere on the page is read.
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
-      const file = [...(event.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
+      const file = [...(event.clipboardData?.files ?? [])].find(isImageFile);
       if (!file) return;
       event.preventDefault();
       void readFile(file);
@@ -199,7 +200,7 @@ export function QrReader() {
   function onDrop(event: DragEvent) {
     event.preventDefault();
     setDragging(false);
-    const file = [...event.dataTransfer.files].find((f) => f.type.startsWith('image/'));
+    const file = [...event.dataTransfer.files].find(isImageFile);
     if (file) void readFile(file);
   }
 
@@ -264,7 +265,7 @@ export function QrReader() {
             <input
               id={inputId}
               type="file"
-              accept="image/*"
+              accept={IMAGE_ACCEPT}
               className="sr-only"
               data-testid="reader-file"
               onChange={(event) => {

@@ -59,13 +59,17 @@ export function appManifest(locale: Locale, text: ManifestText): MetadataRoute.M
         title: 'title',
         text: 'text',
         url: 'url',
-        files: [{ name: 'image', accept: ['image/*'] }],
+        files: [{ name: 'image', accept: ['image/*', '.heic', '.heif'] }],
       },
     },
     file_handlers: [
       {
         action: at('/qr-code-reader'),
-        accept: { 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'] },
+        accept: {
+          'image/png': ['.png'],
+          'image/jpeg': ['.jpg', '.jpeg'],
+          'image/heic': ['.heic', '.heif'],
+        },
       },
     ],
     screenshots: (['phone', 'desktop'] as const).map((device) => {

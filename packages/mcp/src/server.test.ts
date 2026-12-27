@@ -1,7 +1,9 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+import { createConverter } from '@imgalchemy/core';
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import { buildPayload, CONTENT_TYPES, PRESETS, type QrContent } from '@qrevermore/qr';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -157,6 +159,20 @@ describe('read_qr', () => {
     });
   });
 
+  it('reads a HEIC photo, like those of iPhones', async () => {
+    const file = fileURLToPath(new URL('fixtures/code.heic', import.meta.url));
+    const result = await call('read_qr', { path: file });
+    expect(result.structuredContent).toMatchObject({ text: 'https://example.com/menu' });
+  });
+
+  it.each(['webp', 'avif'] as const)('reads a %s image', async (format) => {
+    const png = await codeOf('https://example.com/menu');
+    const { blob } = await createConverter({ workers: 0 }).convert(png, format);
+    const data = Buffer.from(await blob.arrayBuffer()).toString('base64');
+    const result = await call('read_qr', { data });
+    expect(result.structuredContent).toMatchObject({ text: 'https://example.com/menu' });
+  });
+
   it('warns about phishing and dynamic codes', async () => {
     const fake = await call('read_qr', {
       data: (await codeOf('https://paypal-login.com')).toString('base64'),
@@ -180,11 +196,13 @@ describe('read_qr', () => {
   });
 
   it('explains what it can’t read', async () => {
+    const heic = await readFile(new URL('fixtures/code.heic', import.meta.url));
     const blank = svgToPng('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"/>', 200);
     for (const [args, message] of [
       [{}, 'either'],
       [{ path: path.join(folder, 'missing.png') }, 'No such file'],
-      [{ data: Buffer.from('hello').toString('base64') }, 'Not a PNG'],
+      [{ data: Buffer.from('hello').toString('base64') }, 'Not an image'],
+      [{ data: heic.subarray(0, heic.length / 2).toString('base64') }, 'damaged'],
       [{ data: Buffer.from('\x89PNG broken', 'latin1').toString('base64') }, 'damaged'],
       [{ data: blank.toString('base64') }, 'No QR code'],
     ] as const) {
