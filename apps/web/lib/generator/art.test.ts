@@ -53,6 +53,9 @@ describe('failedTrials', () => {
 describe('strongerThatReads', () => {
   it('gives the first stronger contrast that passes', async () => {
     expect(await strongerThatReads(0, matrix, PAYLOAD, picture, env)).toBeLessThanOrEqual(0.5);
+  });
+
+  it('goes up to the strongest contrast', async () => {
     expect(await strongerThatReads(0.95, matrix, PAYLOAD, picture, env)).toBe(1);
   });
 
