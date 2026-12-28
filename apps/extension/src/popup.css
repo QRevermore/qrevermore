@@ -115,32 +115,68 @@ header button[aria-pressed='true'] {
 h1 {
   display: flex;
   flex: 1;
+  /* With a wide font, the name goes to a second line, out of sight: the logo stays. */
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  height: 24px;
   margin: 0;
+  overflow: hidden;
   font-size: 16px;
+  line-height: 24px;
 }
 
 .preview {
   display: grid;
   place-items: center;
-  min-height: 200px;
+  min-height: 184px;
   margin-block-end: 10px;
 }
 
 #code {
+  width: 184px;
+  height: 184px;
   border-radius: 12px;
   box-shadow: 0 0 0 1px rgb(120 113 108 / 0.3);
 }
 
-/* Room for the custom colors: browsers cut a popup at 600 px high. */
-#make:has(#colors:not([hidden])) .preview {
-  min-height: 108px;
+/*
+ * Browsers cut a popup at 600 px high. With the custom colors, the code goes beside the text: this
+ * leaves room for fonts wider than ours, which put more texts on two lines.
+ */
+#make:has(#colors:not([hidden])) {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 12px;
+}
+
+#make:has(#colors:not([hidden])) > * {
+  grid-column: 1 / -1;
+}
+
+#make:has(#colors:not([hidden])) > .preview {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  min-height: 116px;
+}
+
+#make:has(#colors:not([hidden])) > :is(.row, textarea) {
+  grid-column: 2;
+}
+
+#make:has(#colors:not([hidden])) > .row {
+  flex-wrap: wrap;
 }
 
 #make:has(#colors:not([hidden])) #code {
-  width: 108px;
-  height: 108px;
+  width: 116px;
+  height: 116px;
+}
+
+#make:has(#colors:not([hidden])) #message {
+  padding: 0;
+  font-size: 12px;
 }
 
 #message {
@@ -208,6 +244,7 @@ fieldset {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
   border-radius: 10px;
   box-shadow: 0 0 0 1px rgb(120 113 108 / 0.4);
 }
