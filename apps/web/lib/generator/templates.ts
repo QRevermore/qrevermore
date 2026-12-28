@@ -15,7 +15,7 @@ export const templateFromHash = (hash: string): Template | undefined =>
     : undefined;
 
 /** The design patch a template or a preset applies: its look and a frame with its call to action. */
-export function templatePatch(template: Preset, cta: string): DesignPatch {
+export function templatePatch(template: Omit<Preset, 'id'>, cta: string): DesignPatch {
   return {
     foreground: template.foreground,
     background: template.background,

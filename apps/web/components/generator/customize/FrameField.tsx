@@ -45,6 +45,10 @@ const MADE_FOR: Partial<Record<Shape, Cta>> = {
   cup: 'menu',
   ticket: 'event',
   tag: 'shop',
+  hearts: 'love',
+  lantern: 'iftar',
+  crescent: 'eid',
+  gift: 'gift',
 };
 
 /** The smallest code there is, so the frame stands out in its preview. */

@@ -1,4 +1,10 @@
-import { type QrContentType, type QrMatrix, type Scene, drawQr } from '@qrevermore/qr';
+import {
+  type FrameShape,
+  type QrContentType,
+  type QrMatrix,
+  type Scene,
+  drawQr,
+} from '@qrevermore/qr';
 import {
   businessCard,
   codeSheet,
@@ -40,6 +46,9 @@ export interface KitSettings {
   paper: StickerPaper;
   bleed: boolean;
 }
+
+/** Frames that fill their rectangle to the edge. */
+const FILLED: FrameShape[] = ['stars', 'hearts', 'crescent'];
 
 /** Fixed words of the kits, translated by the caller. */
 export interface KitWords {
@@ -140,7 +149,7 @@ export function kitScene(
       const background = design.transparent ? '#ffffff' : design.background;
       // Filled frames go to the edge; the others need a light background to be seen.
       const shape = design.frame?.shape;
-      const framed = design.frame !== null && (!shape || shape === 'stars');
+      const framed = design.frame !== null && (!shape || FILLED.includes(shape));
       return {
         code,
         page: stickerSheet(code, {

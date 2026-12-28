@@ -87,8 +87,13 @@
         "event": "Evento",
         "wifi": "Wi-Fi per gli ospiti",
         "form": "Modulo o sondaggio",
-        "social": "Social media"
-      }
+        "social": "Social media",
+        "valentine": "San Valentino",
+        "ramadan": "Ramadan",
+        "eid": "Eid",
+        "holidays": "Natale e Capodanno"
+      },
+      "seasons": "Per i giorni speciali"
     },
     "how": {
       "title": "Come funziona?",
@@ -425,7 +430,11 @@
           "cup": "Bicchiere",
           "ticket": "Biglietto",
           "tag": "Etichetta",
-          "viewfinder": "Mirino"
+          "viewfinder": "Mirino",
+          "hearts": "Cuori",
+          "lantern": "Lanterna",
+          "crescent": "Mezzaluna",
+          "gift": "Regalo"
         },
         "trustNote": "Link diretto, senza reindirizzamento",
         "trustAbout": "Mostra il vero indirizzo del link: si sa dove porta il codice prima di scansionarlo.",
@@ -453,7 +462,11 @@
           "book": "Scansiona per prenotare",
           "photos": "Condividi le tue foto",
           "write": "Scrivici",
-          "answer": "Scansiona per rispondere"
+          "answer": "Scansiona per rispondere",
+          "love": "C’è un messaggio d’amore",
+          "iftar": "Condividi l’iftar con noi",
+          "eid": "Scansiona gli auguri di Eid",
+          "gift": "Scansiona e apri il regalo"
         }
       },
       "templates": {

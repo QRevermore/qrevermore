@@ -87,8 +87,13 @@
         "event": "Evenement",
         "wifi": "Gastenwifi",
         "form": "Formulier of enquête",
-        "social": "Sociale media"
-      }
+        "social": "Sociale media",
+        "valentine": "Valentijnsdag",
+        "ramadan": "Ramadan",
+        "eid": "Eid",
+        "holidays": "Kerst en Nieuwjaar"
+      },
+      "seasons": "Voor bijzondere dagen"
     },
     "how": {
       "title": "Hoe werkt het?",
@@ -425,7 +430,11 @@
           "cup": "Beker",
           "ticket": "Ticket",
           "tag": "Prijskaartje",
-          "viewfinder": "Zoeker"
+          "viewfinder": "Zoeker",
+          "hearts": "Hartjes",
+          "lantern": "Lantaarn",
+          "crescent": "Halve maan",
+          "gift": "Cadeau"
         },
         "trustNote": "Directe link, geen omleiding",
         "trustAbout": "Toont het echte adres van je link, zodat mensen vóór het scannen weten waar de code heen gaat.",
@@ -453,7 +462,11 @@
           "book": "Scan om te reserveren",
           "photos": "Deel je foto’s",
           "write": "Schrijf ons",
-          "answer": "Scan om te antwoorden"
+          "answer": "Scan om te antwoorden",
+          "love": "Scan voor een lief bericht",
+          "iftar": "Schuif aan voor de iftar",
+          "eid": "Scan voor je Eid-wens",
+          "gift": "Scan en open je cadeau"
         }
       },
       "templates": {

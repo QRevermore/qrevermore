@@ -97,6 +97,10 @@ export const USE_FRAME_SHAPES = [
   'ticket',
   'tag',
   'viewfinder',
+  'hearts',
+  'lantern',
+  'crescent',
+  'gift',
 ] as const;
 export type UseFrameShape = (typeof USE_FRAME_SHAPES)[number];
 

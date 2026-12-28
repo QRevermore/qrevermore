@@ -18,7 +18,7 @@ import {
 
 /**
  * Frames made for one use: Trust (the link's real domain), Polaroid, Stars, Bubble, Cup, Ticket,
- * Tag and Viewfinder. Apart from the engine so that apps load them on demand: `registerFrames(USE_FRAMES)` turns them on.
+ * Tag and Viewfinder, then Heart, Lantern, Crescent and Gift for special days. Apart from the engine so that apps load them on demand: `registerFrames(USE_FRAMES)` turns them on.
  * Every border is a whole number of modules, so the code stays on whole pixels in images.
  */
 
@@ -27,7 +27,7 @@ const CLEAR = 4;
 
 const DARK = '#111827';
 const WHITE = '#ffffff';
-const STAR = '#facc15';
+const GOLD = '#facc15';
 
 const contrast = (a: string, b: string) => contrastRatio(a, b) ?? 1;
 
@@ -36,6 +36,10 @@ function readable(wanted: string, on: string): string {
   if (contrast(wanted, on) >= 4.5) return wanted;
   return contrast(DARK, on) >= contrast(WHITE, on) ? DARK : WHITE;
 }
+
+/** Gold when it shows on the frame's color, else what reads best on it. */
+const gold = ({ card, color }: Pick<FrameParts, 'card' | 'color'>) =>
+  contrast(GOLD, color) >= 3 ? GOLD : readable(card, color);
 
 const path = (d: string, fill: string): SceneItem => ({ kind: 'path', d, fill });
 
@@ -262,8 +266,7 @@ const stars: FrameDrawer = (parts) => {
       path(roundedRect(0, 0, width, y + (band || border), 3), color),
       path(
         [-2, -1, 0, 1, 2].map((i) => star(width / 2 + i * r * 2.3, row / 2 + 0.2, r)).join(''),
-        // Gold when it shows on the frame's color.
-        contrast(STAR, color) >= 3 ? STAR : readable(card, color),
+        gold(parts),
       ),
       path(roundedRect(border, row, box.width, box.height, 1.5), card),
       box.at(border, row),
@@ -529,6 +532,168 @@ const viewfinder: FrameDrawer = (parts) => {
   };
 };
 
+/** A heart as wide as 2.1 × `r` around (cx, cy). */
+const heart = (cx: number, cy: number, r: number): string => {
+  const lobe = `a${n(0.526 * r)} ${n(0.526 * r)} 0 0 1 `;
+  return (
+    `M${n(cx)} ${n(cy + 0.85 * r)}L${n(cx - 0.95 * r)} ${n(cy - 0.1 * r)}` +
+    `${lobe}${n(0.95 * r)} ${n(-0.45 * r)}${lobe}${n(0.95 * r)} ${n(0.45 * r)}z`
+  );
+};
+
+/** A crescent of radius `r` around (cx, cy), open to the right. */
+const crescent = (cx: number, cy: number, r: number): string =>
+  `M${n(cx + 0.5 * r)} ${n(cy - 0.866 * r)}a${n(r)} ${n(r)} 0 1 0 0 ${n(1.732 * r)}` +
+  `a${n(0.9 * r)} ${n(0.9 * r)} 0 1 1 0 ${n(-1.732 * r)}z`;
+
+/** The code and the call to action in the lower part of a filled frame, from `top` on. */
+function panel(parts: FrameParts, top: number, inset = 0) {
+  const { size, card, color, total } = parts;
+  const box = codeBox(parts);
+  const border = 2;
+  const x = inset + border;
+  const width = box.width + 2 * x;
+  const words = { width: box.width * 0.96, max: total * 0.092 };
+  const band = parts.text
+    ? heightFor(parts, Math.max(5, total * 0.2), words.width, words.max)
+    : border;
+  const y = top + box.height;
+  return {
+    width,
+    bottom: y + band,
+    items: [
+      path(roundedRect(x, top, box.width, box.height, 1.5), card),
+      box.at(x, top),
+      ...callToAction(
+        parts,
+        { x: width / 2, y: y + band / 2, height: band * 0.8, ...words },
+        readable(card, color),
+      ),
+    ],
+    code: box.first(x, top, size),
+  };
+}
+
+/** Three hearts above the code. */
+const hearts: FrameDrawer = (parts) => {
+  const row = Math.ceil(Math.max(6, parts.total * 0.2));
+  const { width, bottom, items, code } = panel(parts, row);
+  const [middle, r] = [width / 2, row * 0.36];
+  return {
+    width,
+    height: bottom,
+    items: [
+      path(roundedRect(0, 0, width, bottom, 5), parts.color),
+      path(
+        heart(middle, row / 2, r) +
+          heart(middle - 2.3 * r, row / 2 + 0.1 * r, 0.6 * r) +
+          heart(middle + 2.3 * r, row / 2 + 0.1 * r, 0.6 * r),
+        readable(parts.card, parts.color),
+      ),
+      ...items,
+    ],
+    code,
+  };
+};
+
+/** A hanging lantern with a crescent on its dome, for Ramadan evenings. */
+const lantern: FrameDrawer = (parts) => {
+  const { total, color } = parts;
+  const hook = Math.max(1.5, total * 0.045);
+  const dome = Math.round(total * 0.26);
+  // Dome, a thin gap, then the body on a whole module.
+  const top = Math.ceil(2 * hook) + dome;
+  const { width, bottom, items, code } = panel(parts, top + 2);
+  const foot = Math.max(2, total * 0.07);
+  const gap = 0.7;
+  const middle = width / 2;
+  const base = top - gap;
+  return {
+    width,
+    height: bottom + gap + foot,
+    items: [
+      path(
+        circle(middle, hook, hook) +
+          circleReversed(middle, hook, hook * 0.5) +
+          `M${n(width * 0.04)} ${n(base)}a${n(width * 0.46)} ${n(dome - gap)} 0 0 1 ${n(width * 0.92)} 0z`,
+        color,
+      ),
+      path(crescent(middle, base - dome * 0.42, dome * 0.27), gold(parts)),
+      path(roundedRect(0, top, width, bottom - top, 1.5), color),
+      path(
+        `M${n(width * 0.12)} ${n(bottom + gap)}H${n(width * 0.88)}L${n(width * 0.78)} ${n(bottom + gap + foot)}` +
+          `H${n(width * 0.22)}z`,
+        color,
+      ),
+      ...items,
+    ],
+    code,
+  };
+};
+
+/** A crescent and stars hanging above the code, for Eid. */
+const crescentFrame: FrameDrawer = (parts) => {
+  const row = Math.ceil(Math.max(8, parts.total * 0.27));
+  const { width, bottom, items, code } = panel(parts, row);
+  const middle = width / 2;
+  const hanging = [-0.36, -0.2, 0.2, 0.36].map((at, i) => {
+    const [x, y, r] = [
+      middle + at * width,
+      row * (i % 3 ? 0.62 : 0.4),
+      row * (i % 3 ? 0.13 : 0.16),
+    ];
+    return roundedRect(x - 0.12, 0, 0.24, y - r * 0.9, 0) + star(x, y, r);
+  });
+  return {
+    width,
+    height: bottom,
+    items: [
+      path(roundedRect(0, 0, width, bottom, 3), parts.color),
+      path(crescent(middle, row * 0.5, row * 0.33) + hanging.join(''), gold(parts)),
+      ...items,
+    ],
+    code,
+  };
+};
+
+/** A present with its lid and its bow, for the end of the year and birthdays. */
+const gift: FrameDrawer = (parts) => {
+  const { total, card, color } = parts;
+  const rim = 1;
+  const bow = Math.round(Math.max(5, total * 0.19));
+  const lid = Math.max(3, Math.round(total * 0.1));
+  const top = bow + lid + 1;
+  const { width, bottom, items, code } = panel(parts, top + 2, rim);
+  const middle = width / 2;
+  /** A loop of the bow, from its knot towards the upper left or right. */
+  const loop = (side: 1 | -1, scale: number, reverse: boolean) => {
+    const [dx, dy] = [side * bow * 1.5 * scale, -bow * 0.8 * scale];
+    const start = (1 - scale) * 0.55;
+    const r = bow * 1.05 * scale;
+    const arc = `a${n(r)} ${n(r)} 0 0 ${reverse ? 0 : 1} `;
+    return (
+      `M${n(middle + side * bow * 1.5 * start)} ${n(bow * (0.95 - 0.8 * start))}` +
+      `${arc}${n(dx)} ${n(dy)}${arc}${n(-dx)} ${n(-dy)}z`
+    );
+  };
+  return {
+    width,
+    height: bottom,
+    items: [
+      path(
+        ([1, -1] as const).map((side) => loop(side, 1, false) + loop(side, 0.5, true)).join(''),
+        color,
+      ),
+      path(roundedRect(0, bow, width, lid, 1), color),
+      path(roundedRect(middle - 1.6, bow, 3.2, lid, 0), readable(card, color)),
+      path(circle(middle, bow * 0.95, Math.max(1.2, bow * 0.24)), color),
+      path(roundedRect(rim, top, width - 2 * rim, bottom - top, 1.5), color),
+      ...items,
+    ],
+    code,
+  };
+};
+
 export const USE_FRAMES: Record<UseFrameShape, FrameDrawer> = {
   trust,
   polaroid,
@@ -538,4 +703,8 @@ export const USE_FRAMES: Record<UseFrameShape, FrameDrawer> = {
   ticket,
   tag,
   viewfinder,
+  hearts,
+  lantern,
+  crescent: crescentFrame,
+  gift,
 };

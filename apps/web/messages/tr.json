@@ -87,8 +87,13 @@
         "event": "Etkinlik",
         "wifi": "Misafir Wi-Fi’si",
         "form": "Form veya anket",
-        "social": "Sosyal medya"
-      }
+        "social": "Sosyal medya",
+        "valentine": "Sevgililer Günü",
+        "ramadan": "Ramazan",
+        "eid": "Bayram",
+        "holidays": "Yılbaşı"
+      },
+      "seasons": "Özel günler için"
     },
     "how": {
       "title": "Nasıl çalışır?",
@@ -425,7 +430,11 @@
           "cup": "Bardak",
           "ticket": "Bilet",
           "tag": "Etiket",
-          "viewfinder": "Vizör"
+          "viewfinder": "Vizör",
+          "hearts": "Kalpler",
+          "lantern": "Fener",
+          "crescent": "Hilal",
+          "gift": "Hediye"
         },
         "trustNote": "Doğrudan bağlantı, yönlendirme yok",
         "trustAbout": "Bağlantınızın gerçek adresini gösterir; insanlar taramadan önce kodun nereye gittiğini bilir.",
@@ -453,7 +462,11 @@
           "book": "Randevu için tarayın",
           "photos": "Fotoğraflarınızı paylaşın",
           "write": "Bize yazın",
-          "answer": "Yanıtlamak için tarayın"
+          "answer": "Yanıtlamak için tarayın",
+          "love": "Sevgi dolu bir mesajınız var",
+          "iftar": "İftara bekleriz",
+          "eid": "Bayram mesajınız için tarayın",
+          "gift": "Hediyenizi açmak için tarayın"
         }
       },
       "templates": {

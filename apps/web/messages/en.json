@@ -87,8 +87,13 @@
         "event": "Event",
         "wifi": "Guest Wi-Fi",
         "form": "Form or survey",
-        "social": "Social media"
-      }
+        "social": "Social media",
+        "valentine": "Valentine’s Day",
+        "ramadan": "Ramadan",
+        "eid": "Eid",
+        "holidays": "Holiday season"
+      },
+      "seasons": "For special days"
     },
     "how": {
       "title": "How does it work?",
@@ -425,7 +430,11 @@
           "cup": "Cup",
           "ticket": "Ticket",
           "tag": "Tag",
-          "viewfinder": "Viewfinder"
+          "viewfinder": "Viewfinder",
+          "hearts": "Hearts",
+          "lantern": "Lantern",
+          "crescent": "Crescent",
+          "gift": "Gift"
         },
         "trustNote": "Direct link, no redirect",
         "trustAbout": "Shows the real address of your link, so people know where the code leads before they scan it.",
@@ -453,7 +462,11 @@
           "book": "Scan to book",
           "photos": "Share your photos",
           "write": "Write to us",
-          "answer": "Scan to answer"
+          "answer": "Scan to answer",
+          "love": "Scan for a love note",
+          "iftar": "Share iftar with us",
+          "eid": "Scan for your Eid card",
+          "gift": "Scan to open your gift"
         }
       },
       "templates": {
