@@ -17,7 +17,7 @@ export { isTool, TOOL_GUIDES, TOOL_SLUGS, type ToolSlug } from './types.ts';
 const CONTENT: Record<Locale, ToolPagesContent> = { en, fr, es, de, pt, it, nl, tr, ar };
 
 /** Last change to the tool pages' text: sitemap lastmod. */
-export const TOOLS_UPDATED = '2026-12-22';
+export const TOOLS_UPDATED = '2026-12-28';
 
 /** The tool pages' copy in a language. Server-only: it never ships in the page's JavaScript. */
 export const toolPage = (locale: Locale, slug: ToolSlug): TypePage => CONTENT[locale][slug];

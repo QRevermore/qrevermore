@@ -2,16 +2,16 @@ import type { ToolPagesContent } from './types.ts';
 
 export const pt: ToolPagesContent = {
   'qr-code-with-logo': {
-    title: 'Gerador de código QR com logo grátis',
+    title: 'Gerador de QR code com logo grátis',
     description:
-      'Coloque seu logo no centro de um código QR e veja na hora se ele ainda lê. Grátis, sem cadastro nem marca-d’água, e a imagem fica no seu dispositivo.',
-    h1: 'Gerador de código QR com logo',
-    name: 'Código QR com logo',
+      'Coloque seu logo no centro de um QR code e veja na hora se ele ainda lê. Grátis, sem cadastro nem marca-d’água, e a imagem fica no seu dispositivo.',
+    h1: 'Gerador de QR code com logo',
+    name: 'QR code com logo',
     card: 'Seu logo no centro, verificado na hora.',
     intro:
       'Solte seu logo aqui embaixo e ele vai para o meio do código. O gerador reforça o código para abrir espaço e depois lê o resultado para dizer se os celulares conseguirão escanear.',
     how: {
-      title: 'Como coloco meu logo em um código QR?',
+      title: 'Como coloco meu logo em um QR code?',
       steps: [
         'Cole seu link ou escolha outro tipo de conteúdo.',
         'Na aba Logo, adicione sua imagem ou escolha um ícone e ajuste o tamanho.',
@@ -42,11 +42,11 @@ export const pt: ToolPagesContent = {
     ],
   },
   'restaurant-menu-qr-code': {
-    title: 'Código QR para cardápio de restaurante',
+    title: 'QR code para cardápio de restaurante',
     description:
       'Transforme o link do cardápio em um display de mesa pronto para imprimir. Grátis, sem conta nem mensalidade, e o código vale mesmo se os pratos mudarem.',
-    h1: 'Código QR para cardápio de restaurante',
-    name: 'Código QR de cardápio',
+    h1: 'QR code para cardápio de restaurante',
+    name: 'QR code de cardápio',
     card: 'Do link do cardápio ao display de mesa.',
     intro:
       'Cole o link do seu cardápio e imprima o display de mesa. As cores, a moldura e o texto “Escaneie para ver o cardápio” já estão prontos, e o código leva o seu próprio link, sem assinatura por trás.',
@@ -82,16 +82,16 @@ export const pt: ToolPagesContent = {
     ],
   },
   'colored-qr-code': {
-    title: 'Gerador de código QR colorido, grátis',
+    title: 'Gerador de QR code colorido, grátis',
     description:
-      'Crie um código QR com as suas cores: paletas prontas, degradês e contraste verificado na hora, para ele continuar lendo. Grátis e sem cadastro.',
-    h1: 'Gerador de código QR colorido',
-    name: 'Código QR colorido',
+      'Crie um QR code com as suas cores: paletas prontas, degradês e contraste verificado na hora, para ele continuar lendo. Grátis e sem cadastro.',
+    h1: 'Gerador de QR code colorido',
+    name: 'QR code colorido',
     card: 'Suas cores, com controle de contraste.',
     intro:
       'Escolha uma paleta ou digite as cores da sua marca e acompanhe o contraste na hora. Se uma cor for clara demais para os celulares, um clique a deixa escura o suficiente.',
     how: {
-      title: 'Como faço um código QR colorido?',
+      title: 'Como faço um QR code colorido?',
       steps: [
         'Escolha uma das paletas prontas: todas têm contraste suficiente para a leitura.',
         'Ajuste com seus próprios códigos hexadecimais: pontos, fundo, cantos ou um degradê.',
@@ -108,7 +108,7 @@ export const pt: ToolPagesContent = {
     },
     faq: [
       {
-        q: 'Um código QR pode ser verde, azul ou vermelho?',
+        q: 'Um QR code pode ser verde, azul ou vermelho?',
         a: 'Sim. Verde-escuro, azul-marinho, vermelho profundo, roxo e marrom são lidos. O que conta é a diferença de luminosidade, não a cor em si.',
       },
       {

@@ -1,8 +1,8 @@
-Transforme a página aberta em um código QR com um clique. Mostre para alguém, passe a página para o celular ou coloque em um cartaz.
+Transforme a página aberta em um QR code com um clique. Mostre para alguém, passe a página para o celular ou coloque em um cartaz.
 
 • A aba aberta: clique no botão e o código está pronto.
 • Um link ou texto selecionado: clique com o botão direito.
-• Ler os códigos QR da página: um clique, mesmo que haja vários. Você vê o que cada um contém antes de abrir.
+• Ler os QR codes da página: um clique, mesmo que haja vários. Você vê o que cada um contém antes de abrir.
 • Alertas: sinais de phishing e códigos que dependem de um serviço que pode expirar.
 • Remover rastreadores (utm, fbclid…) de um link, para um código mais leve.
 • Atalhos: Alt+Shift+Q para criar, Alt+Shift+R para ler.

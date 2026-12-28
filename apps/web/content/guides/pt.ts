@@ -2,24 +2,24 @@ import type { GuidesContent } from './types.ts';
 
 export const pt: GuidesContent = {
   ui: {
-    title: 'Guias sobre códigos QR',
+    title: 'Guias sobre QR codes',
     description:
-      'Guias curtos e práticos: em que tamanho imprimir um código QR, que cores leem bem, estático ou dinâmico, e como compartilhar o Wi-Fi.',
-    intro: 'Respostas curtas para as dúvidas de quem vai imprimir um código QR.',
+      'Guias curtos e práticos: em que tamanho imprimir um QR code, que cores leem bem, estático ou dinâmico, e como compartilhar o Wi-Fi.',
+    intro: 'Respostas curtas para as dúvidas de quem vai imprimir um QR code.',
   },
   guides: {
     'print-size': {
-      title: 'Em que tamanho imprimir um código QR?',
+      title: 'Em que tamanho imprimir um QR code?',
       description:
-        'A regra de 10 para 1: o código QR deve ter pelo menos um décimo da distância de leitura. Tamanhos para cartões, cardápios, cartazes e placas.',
-      h1: 'Em que tamanho devo imprimir um código QR?',
+        'A regra de 10 para 1: o QR code deve ter pelo menos um décimo da distância de leitura. Tamanhos para cartões, cardápios, cartazes e placas.',
+      h1: 'Em que tamanho devo imprimir um QR code?',
       intro:
         'O código deve ter pelo menos um décimo da distância de onde será lido: 2 cm num cartão de visita na mão, 10 cm num cartaz lido a 1 m e 30 cm numa placa a 3 m.',
       sections: [
         {
           title: 'O que é a regra de 10 para 1?',
           paragraphs: [
-            'A câmera do celular lê bem um código QR quando a largura dele é cerca de um décimo da distância entre o celular e o código. O dobro da distância pede o dobro do tamanho.',
+            'A câmera do celular lê bem um QR code quando a largura dele é cerca de um décimo da distância entre o celular e o código. O dobro da distância pede o dobro do tamanho.',
           ],
           list: [
             'Cartão de visita ou etiqueta, lido na mão (20 cm): 2 cm.',
@@ -35,7 +35,7 @@ export const pt: GuidesContent = {
           ],
         },
         {
-          title: 'Quanta margem branca um código QR precisa?',
+          title: 'Quanta margem branca um QR code precisa?',
           paragraphs: [
             'Deixe uma margem vazia de pelo menos quatro pontos ao redor do código, numa cor clara. Sem ela, a câmera tem dificuldade para achar as bordas. O QRevermore adiciona por padrão: não corte no seu layout.',
           ],
@@ -47,13 +47,13 @@ export const pt: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Criar um código QR' },
+      cta: { type: 'url', label: 'Criar um QR code' },
     },
     colors: {
-      title: 'Cores de código QR que funcionam',
+      title: 'Cores de QR code que funcionam',
       description:
-        'Que cores usar num código QR: pontos escuros em fundo claro, contraste suficiente e cuidado com o logo. Como personalizar sem estragar a leitura.',
-      h1: 'Que cores um código QR pode ter?',
+        'Que cores usar num QR code: pontos escuros em fundo claro, contraste suficiente e cuidado com o logo. Como personalizar sem estragar a leitura.',
+      h1: 'Que cores um QR code pode ter?',
       intro:
         'Qualquer cor funciona desde que os pontos sejam bem mais escuros que o fundo. Busque um contraste de pelo menos 4,5 para 1, mantenha o fundo claro e teste o código antes de imprimir.',
       sections: [
@@ -86,30 +86,30 @@ export const pt: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'colored-qr-code', label: 'Personalizar um código QR' },
+      cta: { type: 'colored-qr-code', label: 'Personalizar um QR code' },
     },
     'static-vs-dynamic': {
-      title: 'Código QR estático ou dinâmico?',
+      title: 'QR code estático ou dinâmico?',
       description:
-        'O código QR estático guarda o conteúdo e nunca expira. O dinâmico passa por um serviço e pode parar de funcionar. A diferença e quando usar cada um.',
-      h1: 'Código QR estático ou dinâmico: qual a diferença?',
+        'O QR code estático guarda o conteúdo e nunca expira. O dinâmico passa por um serviço e pode parar de funcionar. A diferença e quando usar cada um.',
+      h1: 'QR code estático ou dinâmico: qual a diferença?',
       intro:
-        'Um código QR estático guarda o próprio conteúdo e funciona para sempre. Um dinâmico guarda um link curto para um serviço que redireciona: dá para mudar o destino, mas o código só funciona enquanto o serviço existir.',
+        'Um QR code estático guarda o próprio conteúdo e funciona para sempre. Um dinâmico guarda um link curto para um serviço que redireciona: dá para mudar o destino, mas o código só funciona enquanto o serviço existir.',
       sections: [
         {
-          title: 'O que é um código QR estático?',
+          title: 'O que é um QR code estático?',
           paragraphs: [
             'O link, o texto ou os dados do Wi-Fi ficam escritos no desenho. Nenhum servidor participa da leitura: nada pode expirar, ser pausado ou rastrear quem lê. Para mudar o conteúdo, cria-se um código novo.',
           ],
         },
         {
-          title: 'O que é um código QR dinâmico?',
+          title: 'O que é um QR code dinâmico?',
           paragraphs: [
-            'O código aponta para um endereço curto de um serviço de códigos QR, que encaminha para o seu link real. Dá para editar o destino depois de imprimir e contar as leituras. Mas se a assinatura acabar ou o serviço fechar, todos os códigos impressos param de funcionar.',
+            'O código aponta para um endereço curto de um serviço de QR codes, que encaminha para o seu link real. Dá para editar o destino depois de imprimir e contar as leituras. Mas se a assinatura acabar ou o serviço fechar, todos os códigos impressos param de funcionar.',
           ],
         },
         {
-          title: 'Por que alguns códigos QR “grátis” param de funcionar?',
+          title: 'Por que alguns QR codes “grátis” param de funcionar?',
           paragraphs: [
             'Muitos geradores criam códigos dinâmicos por padrão, grátis durante um teste. Quando o teste acaba, o redirecionamento é desligado ou mostra anúncio até você pagar. Restaurantes e lojas costumam descobrir isso depois de imprimir centenas de cópias.',
           ],
@@ -124,20 +124,20 @@ export const pt: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'url', label: 'Criar um código QR estático' },
+      cta: { type: 'url', label: 'Criar um QR code estático' },
     },
     'wifi-security': {
       title: 'QR do Wi-Fi: seguro com rede de convidados',
       description:
-        'Sim, o código QR do Wi-Fi é seguro se abrir uma rede de convidados: quem o lê pode ver a senha. Onde deixar, o que evitar e quando imprimir outro.',
-      h1: 'É seguro compartilhar o Wi-Fi com um código QR?',
+        'Sim, o QR code do Wi-Fi é seguro se abrir uma rede de convidados: quem o lê pode ver a senha. Onde deixar, o que evitar e quando imprimir outro.',
+      h1: 'É seguro compartilhar o Wi-Fi com um QR code?',
       intro:
         'Sim, se você compartilhar uma rede de convidados. O código guarda a senha sem proteção: quem ler ou fotografar pode entrar. Deixe-o onde só os convidados veem e imprima outro quando a senha mudar.',
       sections: [
         {
-          title: 'O que um código QR de Wi-Fi contém?',
+          title: 'O que um QR code de Wi-Fi contém?',
           paragraphs: [
-            'O nome da rede, o tipo de segurança e a senha, em texto simples. Qualquer leitor de código QR mostra esses dados: trate o código como a própria senha.',
+            'O nome da rede, o tipo de segurança e a senha, em texto simples. Qualquer leitor de QR code mostra esses dados: trate o código como a própria senha.',
           ],
         },
         {
@@ -163,7 +163,7 @@ export const pt: GuidesContent = {
           ],
         },
       ],
-      cta: { type: 'wifi', label: 'Criar um código QR de Wi-Fi' },
+      cta: { type: 'wifi', label: 'Criar um QR code de Wi-Fi' },
     },
     'qr-code-not-working': {
       title: 'Por que meu QR code parou de funcionar?',
@@ -211,7 +211,7 @@ export const pt: GuidesContent = {
       },
     },
     'restaurant-menu-qr-code': {
-      title: 'QR code para cardápio de restaurante',
+      title: 'Como fazer um QR code para o cardápio',
       description:
         'Coloque seu cardápio online, crie um QR code grátis que nunca expira, imprima num display de mesa e teste. Passo a passo, com tamanhos e dicas.',
       h1: 'Como criar um QR code para o cardápio do meu restaurante?',
