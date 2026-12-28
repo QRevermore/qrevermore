@@ -16,6 +16,8 @@ import {
   type SvgOptions,
 } from '@qrevermore/qr';
 
+import type { Locale } from '../../i18n/config.ts';
+
 export interface DesignLogo {
   /** PNG data URL made on the device (lib/generator/logo.ts). */
   src: string;
@@ -58,6 +60,8 @@ export interface Design {
    */
   frame: {
     text: string;
+    /** The same in another language, on its own line. */
+    second?: { lang: Locale; text: string };
     color: string | null;
     shape?: FrameShape;
     /** Trust frame only, and never saved: set from the link when the code is drawn. */
@@ -205,6 +209,7 @@ export function svgOptionsOf(design: Design, autoCaption = ''): SvgOptions {
     frame: design.frame
       ? {
           text: design.frame.text,
+          ...(design.frame.second ? { second: design.frame.second.text } : {}),
           ...(design.frame.color ? { color: design.frame.color } : {}),
           ...(design.frame.shape ? { shape: design.frame.shape } : {}),
           ...(design.frame.domain ? { domain: design.frame.domain } : {}),

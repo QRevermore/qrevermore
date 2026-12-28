@@ -433,6 +433,10 @@
         "suggestions": "Appel à l’action",
         "custom": "Votre propre texte",
         "text": "Texte du cadre",
+        "secondLanguage": "Deuxième langue",
+        "oneLanguage": "Aucune",
+        "secondText": "Texte en {language}",
+        "pairSmall": "Ces deux textes sont longs : ils seront très petits à côté du code. Raccourcissez le plus long.",
         "color": "Couleur du cadre",
         "cta": {
           "scanMe": "Scannez-moi",

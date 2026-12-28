@@ -14,11 +14,14 @@ export interface RoundLayout {
   width: number;
 }
 
-/** The smallest disc that holds a code of `size` modules and its quiet zone, corners included. */
-export function roundLayout(size: number, quiet: number, texts: boolean): RoundLayout {
+/**
+ * The smallest disc that holds a code of `size` modules and its quiet zone, corners included. The
+ * ring is thin without texts, and wider when it holds three: two languages and a caption.
+ */
+export function roundLayout(size: number, quiet: number, texts: 0 | 2 | 3): RoundLayout {
   const clear = Math.max(CLEAR, quiet);
   const inner = (size / 2 + clear) * Math.SQRT2;
-  const wanted = 2 * (inner + (texts ? Math.max(5, inner * 0.22) : 1.5));
+  const wanted = 2 * (inner + (texts ? Math.max(5, inner * (texts === 3 ? 0.36 : 0.22)) : 1.5));
   // Codes have an odd number of modules: with an odd width too, the code sits on whole modules, so
   // its edges fall on whole pixels in images. Off by half a pixel, small codes stop scanning.
   const width = 2 * Math.ceil((wanted - 1) / 2) + 1;

@@ -8,7 +8,7 @@ describe('round frame', () => {
   it('keeps the quiet zone blank, fills around it and stays inside the disc', () => {
     for (const size of [21, 25, 57, 105])
       for (const quiet of [2, 4, 8]) {
-        const layout = roundLayout(size, quiet, true);
+        const layout = roundLayout(size, quiet, 2);
         const clear = Math.max(4, quiet);
         let count = 0;
         for (let y = -size; y < 2 * size; y++)
@@ -30,7 +30,7 @@ describe('round frame', () => {
   });
 
   it('puts the code on whole modules, in the middle', () => {
-    for (const texts of [true, false])
+    for (const texts of [0, 2, 3] as const)
       for (const size of [21, 25, 29, 57, 105, 177]) {
         const { width, ring } = roundLayout(size, 4, texts);
         expect(Number.isInteger((width - size) / 2)).toBe(true);

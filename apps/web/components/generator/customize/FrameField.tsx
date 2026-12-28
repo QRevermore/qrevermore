@@ -6,34 +6,18 @@ import {
   type QrContentType,
   renderSvg,
 } from '@qrevermore/qr';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useId } from 'react';
 
+import { isLocale, LOCALES } from '@/i18n/config.ts';
+import { type Cta, CTAS, type FrameText } from '@/lib/generator/ctas.ts';
 import type { Design, DesignPatch } from '@/lib/generator/design.ts';
 import { useFrames } from '@/lib/generator/frames.ts';
+import { useFrameTexts } from '@/lib/generator/frameTexts.ts';
 
 import { Field, inputClass, TextField } from '../forms/Field.tsx';
 import { ChoiceGroup } from './ChoiceGroup.tsx';
 import { ColorField } from './ColorField.tsx';
-
-const CTAS = [
-  'scanMe',
-  'menu',
-  'wifi',
-  'contact',
-  'event',
-  'call',
-  'follow',
-  'review',
-  'pay',
-  'shop',
-  'listing',
-  'book',
-  'photos',
-  'write',
-  'answer',
-] as const;
-type Cta = (typeof CTAS)[number];
 
 /** The call to action that fits the content best, used when the frame is turned on. */
 const SUGGESTED: Partial<Record<QrContentType, Cta>> = {
@@ -87,7 +71,8 @@ interface FrameFieldProps {
 
 /**
  * A frame around the code, picked from small previews, with a short call to action picked from
- * suggestions or typed. The Trust frame shows the link's domain instead, for direct links only.
+ * suggestions or typed, in one language or two. The Trust frame shows the link's domain instead, for
+ * direct links only.
  */
 export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
   const t = useTranslations();
@@ -98,11 +83,22 @@ export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
   const direct = type === 'url' && (!code || !frames || frames.directDomain(code.payload) !== null);
   const shape: Shape = frame?.shape ?? 'card';
   const trust = shape === 'trust';
+  const locale = useLocale();
+  const translations = useFrameTexts(frame !== null);
+  const second = frame?.second;
   /** What the frame says until its text is changed. */
-  const textFor = (value: Shape) =>
-    value === 'trust'
-      ? t('generator.customize.frame.trustNote')
-      : cta(MADE_FOR[value] ?? SUGGESTED[type] ?? 'scanMe');
+  const saidBy = (value: Shape): FrameText =>
+    value === 'trust' ? 'trustNote' : (MADE_FOR[value] ?? SUGGESTED[type] ?? 'scanMe');
+  const say = (id: FrameText) =>
+    id === 'trustNote' ? t('generator.customize.frame.trustNote') : cta(id);
+  const textFor = (value: Shape) => say(saidBy(value));
+  /** A ready-made text in the language of the page, and in the second one when there is one. */
+  const both = (id: FrameText) => ({
+    text: say(id),
+    ...(second
+      ? { second: { ...second, text: translations?.[second.lang]?.[id] ?? second.text } }
+      : {}),
+  });
 
   function pick(value: Shape) {
     if (!frame) return;
@@ -110,7 +106,7 @@ export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
     const own = !trust && value !== 'trust' && frame.text !== textFor(shape);
     onChange({
       frame: {
-        text: own ? frame.text : textFor(value),
+        ...(own ? { text: frame.text, ...(second ? { second } : {}) } : both(saidBy(value))),
         color: frame.color,
         ...(value === 'card' ? {} : { shape: value }),
       },
@@ -119,6 +115,17 @@ export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
 
   const shapes: Shape[] = ['card', ...FRAME_SHAPES.filter((id) => id !== 'trust' || direct)];
   const current = CTAS.find((id) => frame?.text === cta(id)) ?? 'custom';
+
+  function pickLanguage(value: string) {
+    if (!frame) return;
+    const { second: _second, ...one } = frame;
+    if (!isLocale(value)) return onChange({ frame: one });
+    // A text typed by hand has no translation: its second line is typed too.
+    const id = trust ? 'trustNote' : current;
+    const text = id === 'custom' ? '' : (translations?.[value]?.[id] ?? '');
+    onChange({ frame: { ...one, second: { lang: value, text } } });
+  }
+  const language = LOCALES.find(({ code }) => code === second?.lang);
 
   return (
     <div className="flex flex-col gap-4">
@@ -175,7 +182,7 @@ export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
                     value={current}
                     onChange={(event) => {
                       const value = event.target.value as Cta | 'custom';
-                      if (value !== 'custom') onChange({ frame: { ...frame, text: cta(value) } });
+                      if (value !== 'custom') onChange({ frame: { ...frame, ...both(value) } });
                     }}
                     className={inputClass}
                   >
@@ -196,6 +203,40 @@ export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
               />
             </>
           )}
+          <Field label={t('generator.customize.frame.secondLanguage')}>
+            {({ id }) => (
+              <select
+                id={id}
+                value={second?.lang ?? ''}
+                disabled={!translations}
+                onChange={(event) => pickLanguage(event.target.value)}
+                className={inputClass}
+              >
+                <option value="">{t('generator.customize.frame.oneLanguage')}</option>
+                {/* A design made on a page in another language can have this one as its second. */}
+                {LOCALES.filter(({ code }) => code !== locale || code === second?.lang).map(
+                  ({ code, nativeName }) => (
+                    <option key={code} value={code} lang={code}>
+                      {nativeName}
+                    </option>
+                  ),
+                )}
+              </select>
+            )}
+          </Field>
+          {second && language && !trust && (
+            <TextField
+              label={t('generator.customize.frame.secondText', { language: language.nativeName })}
+              value={second.text}
+              onValue={(text) => onChange({ frame: { ...frame, second: { ...second, text } } })}
+              maxLength={MAX_FRAME_TEXT}
+              lang={language.code}
+              dir={language.dir}
+            />
+          )}
+          <p role="status" className="text-sm text-amber-800 empty:hidden dark:text-amber-300">
+            {!trust && frames?.pairIsSmall(design) && t('generator.customize.frame.pairSmall')}
+          </p>
           <ColorField
             label={t('generator.customize.frame.color')}
             value={frame.color ?? design.foreground}

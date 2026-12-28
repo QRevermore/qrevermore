@@ -3,7 +3,7 @@ import { SHARE_CACHE, SHARED_HASH, SHARED_IMAGE, sharedFragment } from './share.
 /**
  * Offline mode: the service worker that scripts/pages-build.ts writes to out/sw.js.
  *
- * - The site's JavaScript and CSS (hashed, immutable) are stored when the worker installs, so the
+ * - The site's JavaScript and CSS (hashed, immutable) and the frame texts are stored when the worker installs, so the
  *   tools work offline, lazy parts included (print kits, the reader, the robustness test).
  * - Pages are network first: a visited page, and the tool pages the site asks to keep (`warm`
  *   message), are stored and served when the network fails, else the home page of the language.
@@ -145,7 +145,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (request.method !== 'GET') return;
-  if (url.pathname.startsWith('/_next/static/')) event.respondWith(asset(request));
+  if (url.pathname.startsWith('/_next/static/') || PRECACHE.includes(url.pathname)) event.respondWith(asset(request));
   else if (request.mode === 'navigate') event.respondWith(page(request));
 });
 

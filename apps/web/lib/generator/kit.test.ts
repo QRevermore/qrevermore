@@ -42,6 +42,21 @@ describe('print kits', () => {
     expect(kitCodeWidth(plain.code, square)).toBe(30);
   });
 
+  it.each(['table-tent', 'sheet', 'stickers'] as const)('keeps both languages on the %s', (kit) => {
+    const second = { lang: 'ar', text: 'قائمة' } as const;
+    const design = { ...INITIAL_STATE.design, frame: { text: 'Menu', second, color: null } };
+    const { page } = kitScene(
+      { ...INITIAL_STATE, design },
+      matrix,
+      '',
+      { ...settings, kit },
+      words,
+    );
+    const svg = sceneToSvg(page);
+    expect(svg).toContain('>Menu<');
+    expect(svg).toContain('>قائمة<');
+  });
+
   it('keeps a background around the frames that are not filled, on square stickers', () => {
     const square = { ...settings, kit: 'stickers' as const, stickerShape: 'square' as const };
     const edge = (shape: 'stars' | 'bubble') => {

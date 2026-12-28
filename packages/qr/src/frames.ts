@@ -2,11 +2,17 @@ import { contrastRatio } from './color.ts';
 import {
   circle,
   circleReversed,
+  drawPair,
+  EM,
   type FrameDrawer,
   type FrameParts,
+  halves,
+  LINE,
   n,
+  pairLines,
   roundedRect,
   type SceneItem,
+  type TextBox,
   type UseFrameShape,
 } from './svg.ts';
 
@@ -55,49 +61,44 @@ function codeBox({ total, quiet, codeHeight, code }: FrameParts) {
   };
 }
 
-/** About 0.6 em per character in a bold sans. */
-const EM = 0.6;
-
-/** The text on two lines, split at the space that leaves them closest in length. */
-function halves(text: string): string[] {
-  const cuts = [...text.matchAll(/ /g)].map((match) => match.index);
-  if (!cuts.length) return [text];
-  const far = (cut: number) => Math.abs(cut - text.length / 2);
-  const cut = cuts.reduce((best, at) => (far(at) < far(best) ? at : best));
-  return [text.slice(0, cut), text.slice(cut + 1)];
-}
-
 const sizeFor = (lines: string[], width: number, height: number, max: number) =>
   Math.min(
     max,
-    height / (lines.length * 1.2),
+    height / (lines.length * LINE),
     width / (Math.max(1, ...lines.map((line) => [...line].length)) * EM),
   );
 
 /** Lines of text centered on (x, y), as large as the box allows. */
-function lines(
-  texts: string[],
-  box: { x: number; y: number; width: number; height: number; max: number },
-  fill: string,
-): SceneItem[] {
+function lines(texts: string[], box: TextBox, fill: string): SceneItem[] {
   const size = sizeFor(texts, box.width, box.height, box.max);
   return texts.map((text, i) => ({
     kind: 'text',
     x: box.x,
-    y: box.y + (i - (texts.length - 1) / 2) * size * 1.2,
+    y: box.y + (i - (texts.length - 1) / 2) * size * LINE,
     size,
     text,
     fill,
   }));
 }
 
-/** A call to action on one line, or on two when that makes it larger. */
-function callToAction(
-  text: string,
-  box: { x: number; y: number; width: number; height: number; max: number },
-  fill: string,
-): SceneItem[] {
+type Texts = Pick<FrameParts, 'text' | 'second'>;
+
+/**
+ * Height for the call to action: `single` in one language. In two, what they need to be as large as
+ * `width` allows, taking `share` of it.
+ */
+const heightFor = (
+  { text, second }: Texts,
+  single: number,
+  width: number,
+  max: number,
+  share = 0.8,
+) => (second ? Math.max(single, pairLines(text, second, width, max).height / share) : single);
+
+/** A call to action on one line, or on two when that makes it larger, then the second language. */
+function callToAction({ text, second }: Texts, box: TextBox, fill: string): SceneItem[] {
   if (!text) return [];
+  if (second) return drawPair(text, second, box, fill);
   const size = (texts: string[]) => sizeFor(texts, box.width, box.height, box.max);
   const two = halves(text);
   return lines(size(two) > size([text]) ? two : [text], box, fill);
@@ -142,7 +143,7 @@ const trust: FrameDrawer = (parts) => {
   const x = width / 2;
   const names = domainLines(domain);
   const nameHeight = total * 0.09 * names.length;
-  const noteHeight = text ? total * 0.17 : 0;
+  const noteHeight = text ? heightFor(parts, total * 0.17, width * 0.8, total * 0.06, 0.85) : 0;
   // The text starts in the lower part of the quiet zone, three modules away from the code.
   const top = border + box.height - 1;
   const seal = Math.max(2, total * 0.065);
@@ -165,7 +166,7 @@ const trust: FrameDrawer = (parts) => {
       ink,
     ),
     ...callToAction(
-      text,
+      parts,
       {
         x,
         y: top + nameHeight + noteHeight / 2,
@@ -198,7 +199,13 @@ const polaroid: FrameDrawer = (parts) => {
   const side = 3;
   const line = 0.5;
   const width = box.width + 2 * side;
-  const edge = Math.max(7, total * (text ? 0.28 : 0.2));
+  const edge = heightFor(
+    parts,
+    Math.max(7, total * (text ? 0.28 : 0.2)),
+    width * 0.86,
+    total * 0.105,
+    0.75,
+  );
   const height = side + box.height + edge;
   return {
     width,
@@ -213,7 +220,7 @@ const polaroid: FrameDrawer = (parts) => {
       path(roundedRect(side, side, box.width, box.height, 0), card),
       box.at(side, side),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: side + box.height + edge / 2,
@@ -246,7 +253,7 @@ const stars: FrameDrawer = (parts) => {
   const width = box.width + 2 * border;
   const row = Math.ceil(Math.max(6, total * 0.19));
   const r = row * 0.33;
-  const band = text ? Math.max(5, total * 0.2) : 0;
+  const band = text ? heightFor(parts, Math.max(5, total * 0.2), width * 0.88, total * 0.092) : 0;
   const y = row + box.height;
   return {
     width,
@@ -261,7 +268,7 @@ const stars: FrameDrawer = (parts) => {
       path(roundedRect(border, row, box.width, box.height, 1.5), card),
       box.at(border, row),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: y + band / 2,
@@ -282,7 +289,7 @@ const bubble: FrameDrawer = (parts) => {
   const box = codeBox(parts);
   const border = 2;
   const width = box.width + 2 * border;
-  const band = text ? Math.max(5, total * 0.2) : 0;
+  const band = text ? heightFor(parts, Math.max(5, total * 0.2), width * 0.84, total * 0.092) : 0;
   const body = border + box.height + (band || border);
   const tail = Math.max(4, total * 0.14);
   return {
@@ -297,7 +304,7 @@ const bubble: FrameDrawer = (parts) => {
       path(roundedRect(border, border, box.width, box.height, 3), card),
       box.at(border, border),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: border + box.height + band / 2,
@@ -327,7 +334,9 @@ const cup: FrameDrawer = (parts) => {
   // The lid, its rim and a thin gap: the cup starts on a whole module.
   const top = lid + 3;
   const y = top + border;
-  const band = text ? Math.max(5, total * 0.2) : 0;
+  const band = text
+    ? heightFor(parts, Math.max(5, total * 0.2), box.width * 0.92, total * 0.092, 0.85)
+    : 0;
   const bottom = y + box.height + band + border;
   const height = bottom - top;
   const r = 2;
@@ -351,7 +360,7 @@ const cup: FrameDrawer = (parts) => {
       path(roundedRect(x, y, box.width, box.height, 1.5), card),
       box.at(x, y),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: y + box.height + (band + border) / 2,
@@ -374,7 +383,14 @@ const ticket: FrameDrawer = (parts) => {
   const width = box.width + 2 * border;
   const notch = Math.max(1.5, total * 0.055);
   const tear = border + box.height + notch + 0.5;
-  const stub = notch + Math.max(4, total * (text ? 0.2 : 0.08));
+  const stub =
+    notch +
+    heightFor(
+      parts,
+      Math.max(4, total * (text ? 0.2 : 0.08)),
+      (width - 2 * notch) * 0.94,
+      total * 0.092,
+    );
   const height = tear + stub;
   const r = 2;
   const corner = (dx: number, dy: number) => `a${r} ${r} 0 0 1 ${dx} ${dy}`;
@@ -400,7 +416,7 @@ const ticket: FrameDrawer = (parts) => {
       path(roundedRect(border, border, box.width, box.height, 1), card),
       box.at(border, border),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: tear + stub / 2,
@@ -425,7 +441,7 @@ const tag: FrameDrawer = (parts) => {
   const cut = top + 1;
   const hole = Math.max(1.2, total * 0.04);
   const at = top * 0.48;
-  const band = text ? Math.max(5, total * 0.2) : 0;
+  const band = text ? heightFor(parts, Math.max(5, total * 0.2), width * 0.88, total * 0.092) : 0;
   const height = top + box.height + (band || border);
   const r = 2.5;
   return {
@@ -446,7 +462,7 @@ const tag: FrameDrawer = (parts) => {
       path(roundedRect(border, top, box.width, box.height, 1.5), card),
       box.at(border, top),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: top + box.height + band / 2,
@@ -468,7 +484,8 @@ const viewfinder: FrameDrawer = (parts) => {
   const edge = 2;
   const width = box.width + 2 * edge;
   const square = box.height + 2 * edge;
-  const label = text ? Math.max(5, total * 0.19) : 0;
+  const round = text ? Math.max(5, total * 0.19) : 0;
+  const label = heightFor(parts, round, width - round, total * 0.092, 0.84);
   const height = square + (label ? label + 1 : 0);
   const [arm, thick, r] = [total * 0.22, 1.5, 3];
   /** The corner at (x, y), its arms going towards (sx, sy). */
@@ -495,13 +512,13 @@ const viewfinder: FrameDrawer = (parts) => {
         color,
       ),
       box.at(edge, edge),
-      ...(label ? [path(roundedRect(0, height - label, width, label, label / 2), color)] : []),
+      ...(label ? [path(roundedRect(0, height - label, width, label, round / 2), color)] : []),
       ...callToAction(
-        text,
+        parts,
         {
           x: width / 2,
           y: height - label / 2,
-          width: width - label,
+          width: width - round,
           height: label * 0.84,
           max: total * 0.092,
         },

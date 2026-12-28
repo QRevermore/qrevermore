@@ -433,6 +433,10 @@
         "suggestions": "Oproep tot actie",
         "custom": "Je eigen tekst",
         "text": "Tekst van het kader",
+        "secondLanguage": "Tweede taal",
+        "oneLanguage": "Geen",
+        "secondText": "Tekst in het {language}",
+        "pairSmall": "Deze twee teksten zijn lang: ze worden heel klein naast de code. Maak de langste korter.",
         "color": "Kleur van het kader",
         "cta": {
           "scanMe": "Scan mij",

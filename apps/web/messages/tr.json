@@ -433,6 +433,10 @@
         "suggestions": "Çağrı metni",
         "custom": "Kendi metniniz",
         "text": "Çerçeve metni",
+        "secondLanguage": "İkinci dil",
+        "oneLanguage": "Yok",
+        "secondText": "Metin ({language})",
+        "pairSmall": "Bu iki metin uzun: kodun yanında çok küçük görünecek. Uzun olanı kısaltın.",
         "color": "Çerçeve rengi",
         "cta": {
           "scanMe": "Beni tara",

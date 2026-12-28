@@ -58,10 +58,20 @@ describe('testRobustness', () => {
     expect(Math.max(...widths)).toBeGreaterThan(800);
   });
 
-  it.each(USE_FRAME_SHAPES)('passes with the whole %s frame around the code', async (shape) => {
+  it.each([
+    ...USE_FRAME_SHAPES.map((shape) => [shape, 'one language'] as const),
+    ...([undefined, 'round', ...USE_FRAME_SHAPES] as const).map(
+      (shape) => [shape, 'two languages'] as const,
+    ),
+  ])('passes with the whole %s frame around the code, %s', async (shape, languages) => {
     registerFrames(USE_FRAMES);
     const matrix = encodeMatrix(PAYLOAD);
-    const frame = { shape, text: 'Share your photos', domain: 'qrevermore.com' };
+    const frame = {
+      ...(shape ? { shape } : {}),
+      text: 'Share your photos',
+      domain: 'qrevermore.com',
+      ...(languages === 'two languages' ? { second: 'شارك صورك' } : {}),
+    };
     const scene = drawQr(matrix, { frame });
     // As many pixels per module as without a frame.
     const width = Math.round((480 * scene.width) / (matrix.size + 8));

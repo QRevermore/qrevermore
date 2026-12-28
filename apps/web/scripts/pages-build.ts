@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../i18n/config.ts';
+import { FRAME_TEXTS_PATH } from '../lib/generator/ctas.ts';
 import { serviceWorkerSource } from '../lib/offline/sw.ts';
 import { pageHeaders } from '../lib/security.ts';
 
@@ -74,11 +75,12 @@ await writeFile(
   `/${DEFAULT_LOCALE} / 301\n/${DEFAULT_LOCALE}/* /:splat 301\n`,
 );
 
-// 5. Offline worker: the hashed JavaScript and CSS, named after their content.
+// 5. Offline worker: the hashed JavaScript and CSS, and the frame texts, named after their content.
 const statics = (await readdir(path.join(out, '_next', 'static'), { recursive: true }))
   .filter((f) => /\.(js|css)$/.test(f))
   .map((f) => `/_next/static/${f.split(path.sep).join('/')}`)
   .sort();
+statics.push(FRAME_TEXTS_PATH);
 const hash = createHash('sha256');
 for (const file of statics) hash.update(file).update(await readFile(path.join(out, file)));
 await writeFile(

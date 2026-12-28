@@ -58,8 +58,11 @@ export function shownDesign(
 ): Design {
   const shape = shapeOf(design);
   if (!shape || !design.frame) return design;
-  const { text, color } = design.frame;
-  if (shape !== 'trust') return frames ? design : { ...design, frame: { text, color } };
+  const { shape: _shape, ...plain } = design.frame;
+  if (shape !== 'trust') return frames ? design : { ...design, frame: plain };
   const domain = frames && code?.type === 'url' ? frames.directDomain(code.payload) : null;
-  return { ...design, frame: domain ? { ...design.frame, domain } : { text: '', color } };
+  return {
+    ...design,
+    frame: domain ? { ...design.frame, domain } : { text: '', color: plain.color },
+  };
 }
