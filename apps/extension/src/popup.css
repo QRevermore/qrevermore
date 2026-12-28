@@ -63,7 +63,8 @@ header {
 }
 
 header button,
-#clean {
+#clean,
+#fix {
   min-height: 32px;
   padding: 4px 10px;
   border: 1px solid transparent;
@@ -77,7 +78,8 @@ header button,
 }
 
 header button:hover,
-#clean {
+#clean,
+#fix {
   border-color: var(--line);
 }
 
@@ -90,7 +92,21 @@ header button[aria-pressed='true'] {
   justify-content: space-between;
 }
 
-#clean {
+#show-history {
+  padding: 4px 7px;
+}
+
+#show-history svg {
+  display: block;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#clean,
+#fix {
   min-height: 24px;
   padding: 1px 8px;
   font-size: 12px;
@@ -115,6 +131,16 @@ h1 {
 #code {
   border-radius: 12px;
   box-shadow: 0 0 0 1px rgb(120 113 108 / 0.3);
+}
+
+/* Room for the custom colors: browsers cut a popup at 600 px high. */
+#make:has(#colors:not([hidden])) .preview {
+  min-height: 108px;
+}
+
+#make:has(#colors:not([hidden])) #code {
+  width: 108px;
+  height: 108px;
 }
 
 #message {
@@ -158,7 +184,7 @@ fieldset {
 
 #presets {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 8px;
   margin-block-start: 6px;
 }
@@ -195,6 +221,148 @@ fieldset {
 #presets input:focus-visible + img {
   outline: 2px solid var(--text);
   outline-offset: 5px;
+}
+
+#colors {
+  margin-block-start: 8px;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.colors > div {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 2px 6px;
+}
+
+.colors label {
+  grid-column: 1 / -1;
+}
+
+.colors input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.colors input[type='color'] {
+  padding: 2px;
+  cursor: pointer;
+}
+
+.colors input[type='text'] {
+  padding-inline: 8px;
+  font:
+    13px ui-monospace,
+    monospace;
+}
+
+.colors input[aria-invalid] {
+  border-color: var(--danger);
+}
+
+#contrast {
+  flex: 1;
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+#contrast:empty {
+  margin: 0;
+}
+
+#fix {
+  margin-block-start: 6px;
+}
+
+#entries {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+#entries > li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+#entries img {
+  grid-row: 1 / 3;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+}
+
+#entries p {
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#entries div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#entries button {
+  min-height: 28px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#entries button:hover {
+  border-color: var(--text);
+}
+
+#history-status {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+#history-status:empty {
+  display: none;
+}
+
+#keep-row {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+  margin-block-end: 10px;
+  font-weight: 400;
+}
+
+#keep {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
 }
 
 .actions {
@@ -243,7 +411,7 @@ fieldset {
   cursor: default;
 }
 
-:is(button, a, textarea, .content):focus-visible {
+:is(button, a, textarea, input, .content):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -328,4 +496,8 @@ h2 {
   color: var(--muted);
   font-size: 12px;
   text-align: center;
+}
+
+#history .actions {
+  margin-block-end: 8px;
 }

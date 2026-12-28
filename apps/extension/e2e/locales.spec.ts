@@ -36,6 +36,27 @@ for (const [lang, folder] of Object.entries(FOLDERS)) {
       expect(size[0]).toBe(360);
       expect(size[1]).toBeLessThanOrEqual(600);
 
+      // Custom colors with their warning: every action stays in reach without scrolling.
+      await page.locator('#presets input').last().check();
+      await page.locator('#foreground').fill('#fde68a');
+      await expect(page.locator('#fix')).toBeVisible();
+      const custom = await html.evaluate((e) => [e.scrollWidth, document.body.offsetHeight]);
+      expect(custom[0]).toBe(360);
+      expect(custom[1]).toBeLessThanOrEqual(600);
+
+      // The history, with a long link.
+      await page.evaluate(() => {
+        const text = `https://example.com/${'long/'.repeat(30)}`;
+        const saved = Array.from({ length: 10 }, (_, i) => ({
+          text: `${text}${i}`,
+          look: { id: 'ocean' },
+        }));
+        localStorage.setItem('history', JSON.stringify(saved));
+      });
+      await page.locator('#show-history').click();
+      await expect(page.locator('#entries > li')).toHaveCount(10);
+      expect(await html.evaluate((e) => e.scrollWidth)).toBe(360);
+
       // The longest view: a scam with several signs.
       await page.evaluate((text) => {
         sessionStorage.setItem('kept', JSON.stringify([text]));

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { decodeDesign } from '../../../web/lib/generator/link.ts';
 import { designerLink } from './link.ts';
+import { customLook } from './look.ts';
 
 const CAMPAIGN = '?utm_source=extension&utm_medium=referral';
 
@@ -24,6 +25,20 @@ describe('designerLink', () => {
       dotStyle: preset.dotStyle,
       eyeStyle: preset.eyeStyle,
       eyeInnerStyle: preset.eyeStyle,
+    });
+  });
+
+  it('keeps custom colors on the shapes of their style', () => {
+    const look = customLook(PRESETS[3] as Preset, '#7c2d12', '#ffedd5');
+    const link = new URL(designerLink('de', look, { type: 'url', url: 'https://example.com' }));
+    expect(decodeDesign(link.hash)?.design).toMatchObject({
+      preset: null,
+      foreground: '#7c2d12',
+      background: '#ffedd5',
+      eyeColor: '#7c2d12',
+      eyeInnerColor: '#7c2d12',
+      dotStyle: look.dotStyle,
+      eyeStyle: look.eyeStyle,
     });
   });
 

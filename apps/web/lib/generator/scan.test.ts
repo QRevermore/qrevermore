@@ -4,7 +4,7 @@ import jsQR from 'jsqr';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_DESIGN, type Design, newLogo, updateDesign } from './design.ts';
-import { candidateFixes, checkScan, colorFix, colorIssue, darken, type Decoder } from './scan.ts';
+import { candidateFixes, checkScan, colorFix, colorIssue, type Decoder } from './scan.ts';
 
 /** The browser decoder, in Node: resvg draws the SVG on white, jsQR reads it. */
 const decode: Decoder = async (svg) => {
@@ -27,13 +27,6 @@ const LOGO = `data:image/png;base64,${new Resvg(
   .toString('base64')}`;
 
 const design = (patch: Partial<Design>): Design => ({ ...DEFAULT_DESIGN, preset: null, ...patch });
-
-describe('darken', () => {
-  it('reaches a safe contrast against the background', () => {
-    expect(darken('#cccccc', '#ffffff')).toMatch(/^#[0-9a-f]{6}$/);
-    expect(darken('#cccccc', '#ffffff')).not.toBe('#cccccc');
-  });
-});
 
 describe('colorIssue', () => {
   it('accepts the default design', () => {

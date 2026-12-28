@@ -46,3 +46,38 @@ export function scanContrast(
   const level: ContrastLevel = ratio >= 4.5 && !inverted ? 'good' : ratio >= 3 ? 'fair' : 'poor';
   return { ratio, level, inverted };
 }
+
+const toHex = (rgb: number[]) =>
+  `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+
+/** The color, mixed toward black until it reaches a safe contrast against `background`. */
+export function darken(color: string, background: string): string {
+  const rgb = parseHex(color);
+  if (!rgb) return '#000000';
+  for (let step = 1; step <= 20; step++) {
+    const candidate = toHex(rgb.map((c) => c * (1 - step * 0.05)));
+    if ((contrastRatio(candidate, background) ?? 0) >= 4.5) return candidate;
+  }
+  return '#000000';
+}
+
+/**
+ * The closest pair of colors that phones read well: the two exchanged when the dots are the light
+ * ones, darker dots when they are too pale, and a white background when no dots are dark enough.
+ */
+export function safeColors(
+  foreground: string,
+  background: string,
+): { foreground: string; background: string } {
+  const [dots, paper] = scanContrast(foreground, background).inverted
+    ? [background, foreground]
+    : [foreground, background];
+  for (const pair of [
+    { foreground: dots, background: paper },
+    { foreground: darken(dots, paper), background: paper },
+    { foreground: dots, background: '#ffffff' },
+  ]) {
+    if (scanContrast(pair.foreground, pair.background).level === 'good') return pair;
+  }
+  return { foreground: darken(dots, '#ffffff'), background: '#ffffff' };
+}

@@ -7,11 +7,13 @@ Machen Sie aus der geöffneten Seite mit einem Klick einen QR-Code. Zeigen Sie i
 • Tracker (utm, fbclid…) aus einem Link entfernen, für einen schlankeren Code.
 • Tastenkürzel: Alt+Umschalt+Q zum Erstellen, Alt+Umschalt+R zum Lesen.
 • Sechs gut scannbare Stile, von klassischem Schwarz bis Smaragd und Abendrot.
+• Eigene Farben, mit Kontrastprüfung und Korrektur per Klick.
+• Letzte Codes: Ihre letzten 10 Codes wieder öffnen oder erneut herunterladen.
 • Download als PNG (1024 px) und SVG, oder das Bild kopieren.
 • „In QRevermore öffnen“ führt zur kostenlosen Website: eigenes Logo, Farben, Rahmen, PDF und EPS für den Druck.
 
 PRIVAT
-Codes werden auf Ihrem Gerät erstellt und gelesen. Die Erweiterung hat kein Konto, keine Analyse und keinen Server. Sie erhält die Adresse eines Tabs, einen Link, einen Text oder ein Bild der sichtbaren Seite nur, wenn Sie es verlangen. Das Bild wird auf Ihrem Gerät gelesen und dann verworfen.
+Codes werden auf Ihrem Gerät erstellt und gelesen. Die Erweiterung hat kein Konto, keine Analyse und keinen Server. Sie erhält die Adresse eines Tabs, einen Link, einen Text oder ein Bild der sichtbaren Seite nur, wenn Sie es verlangen. Das Bild wird auf Ihrem Gerät gelesen und dann verworfen. Ihre letzten Codes bleiben auf Ihrem Gerät: Löschen Sie einen, alle oder schalten Sie den Verlauf aus. Aus privaten Fenstern wird nichts gespeichert.
 
 FÜR IMMER
 Die Codes sind statisch: Die Adresse steckt im Code selbst, ohne Weiterleitung. Sie laufen nicht ab, und später fallen keine Kosten an.
