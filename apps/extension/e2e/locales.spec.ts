@@ -44,6 +44,19 @@ for (const [lang, folder] of Object.entries(FOLDERS)) {
       expect(custom[0]).toBe(360);
       expect(custom[1]).toBeLessThanOrEqual(600);
 
+      // The same with wider letters, as with the fonts of other systems.
+      await page.evaluate(() => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync('* { letter-spacing: 0.1em !important; }');
+        document.adoptedStyleSheets = [sheet];
+      });
+      const wide = await html.evaluate((e) => [e.scrollWidth, document.body.offsetHeight]);
+      expect(wide[0]).toBe(360);
+      expect(wide[1]).toBeLessThanOrEqual(600);
+      await page.evaluate(() => {
+        document.adoptedStyleSheets = [];
+      });
+
       // The history, with a long link.
       await page.evaluate(() => {
         const text = `https://example.com/${'long/'.repeat(30)}`;
