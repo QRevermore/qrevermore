@@ -6,7 +6,7 @@ the short summary come from the package (`locales/*.json`).
 | Field             | Value                                                                         |
 | ----------------- | ----------------------------------------------------------------------------- |
 | Description       | `listing/<language>.txt` (Portuguese: use it for `pt-BR` and `pt-PT`)         |
-| Screenshots       | `screenshots/<language>-{page,read,menu}.png`                                 |
+| Screenshots       | `screenshots/<language>-{page,read,menu,history}.png`                         |
 | Small promo tile  | `screenshots/promo.png` (Chrome)                                              |
 | Store icon        | `dist/chrome/icons/128.png`                                                   |
 | Category          | Tools (Chrome), Productivity (Edge), Other (Firefox): the closest one offered |
@@ -28,8 +28,9 @@ extension, with the texts of `captions.json`.
   codes on this page" to the right-click menu.
 - **Remote code**: none. The extension's content security policy blocks it.
 - **Data usage**: tick "Web history" and "Website content". Google counts the address of a tab and a
-  picture of a page as user data even when they stay on the device, as they do here: nothing is sent, and only the last style chosen is kept, in
-  the extension's local storage. Then tick the three certifications.
+  picture of a page as user data even when they stay on the device, as they do here: nothing is sent. The last style or colors and the last 10 codes
+  downloaded or copied are kept in the extension's own local storage, never from a private window, and
+  the person can delete them or turn the history off. Then tick the three certifications.
 - **Limited Use**: the privacy policy carries the sentence Google asks for.
 
 ## Publishing

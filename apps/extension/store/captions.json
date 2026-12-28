@@ -9,6 +9,10 @@
       "See what it holds before you open it, with a warning when it looks like a scam or can expire."
     ],
     "menu": ["Links and selected text too", "Right-click, and the code opens in its own window."],
+    "history": [
+      "Your colors, and your last codes",
+      "A contrast check with a one-click fix. Find a code again, or turn the history off."
+    ],
     "note": "Made on your device. No account, no tracking, no expiry."
   },
   "fr": {
@@ -23,6 +27,10 @@
     "menu": [
       "Les liens et les textes sélectionnés aussi",
       "Un clic droit, et le code s’ouvre dans sa propre fenêtre."
+    ],
+    "history": [
+      "Vos couleurs et vos derniers codes",
+      "Un contrôle du contraste corrigé en un clic. Retrouvez un code, ou désactivez l’historique."
     ],
     "note": "Créé sur votre appareil. Sans compte, sans pistage, sans expiration."
   },
@@ -39,6 +47,10 @@
       "También enlaces y texto seleccionado",
       "Haz clic derecho y el código se abre en su propia ventana."
     ],
+    "history": [
+      "Tus colores y tus últimos códigos",
+      "Control del contraste con corrección en un clic. Recupera un código o desactiva el historial."
+    ],
     "note": "Hecho en tu dispositivo. Sin cuenta, sin rastreo, sin caducidad."
   },
   "de": {
@@ -53,6 +65,10 @@
     "menu": [
       "Auch für Links und markierten Text",
       "Rechtsklick, und der Code öffnet sich in einem eigenen Fenster."
+    ],
+    "history": [
+      "Ihre Farben und Ihre letzten Codes",
+      "Kontrastprüfung mit Korrektur per Klick. Codes wiederfinden oder den Verlauf ausschalten."
     ],
     "note": "Auf Ihrem Gerät erstellt. Ohne Konto, ohne Tracking, ohne Ablaufdatum."
   },
@@ -69,6 +85,10 @@
       "Links e textos selecionados também",
       "Clique com o botão direito e o código abre na própria janela."
     ],
+    "history": [
+      "Suas cores e seus últimos códigos",
+      "Verificação de contraste com correção em um clique. Reencontre um código ou desligue o histórico."
+    ],
     "note": "Feito no seu dispositivo. Sem conta, sem rastreio, sem validade."
   },
   "it": {
@@ -83,6 +103,10 @@
     "menu": [
       "Anche per link e testi selezionati",
       "Clic destro, e il codice si apre nella sua finestra."
+    ],
+    "history": [
+      "I tuoi colori e i tuoi ultimi codici",
+      "Controllo del contrasto con correzione in un clic. Ritrova un codice o disattiva la cronologia."
     ],
     "note": "Creato sul tuo dispositivo. Senza account, senza tracciamento, senza scadenza."
   },
@@ -99,6 +123,10 @@
       "Ook voor links en geselecteerde tekst",
       "Klik met rechts, en de code opent in een eigen venster."
     ],
+    "history": [
+      "Je kleuren en je laatste codes",
+      "Contrastcontrole met verbetering in één klik. Vind een code terug of zet de geschiedenis uit."
+    ],
     "note": "Gemaakt op je apparaat. Geen account, geen tracking, verloopt nooit."
   },
   "tr": {
@@ -114,6 +142,10 @@
       "Bağlantılar ve seçili metinler için de",
       "Sağ tıklayın, kod kendi penceresinde açılsın."
     ],
+    "history": [
+      "Renkleriniz ve son kodlarınız",
+      "Kontrast denetimi ve tek tıkla düzeltme. Bir kodu yeniden bulun veya geçmişi kapatın."
+    ],
     "note": "Cihazınızda oluşturulur. Hesap yok, izleme yok, süre sınırı yok."
   },
   "ar": {
@@ -126,6 +158,10 @@
       "اطّلع على محتواها قبل فتحها، مع تنبيه إذا بدت احتيالية أو قابلة للانتهاء."
     ],
     "menu": ["وللروابط والنصوص المحددة أيضًا", "انقر بالزر الأيمن، فيُفتح الرمز في نافذة خاصة به."],
+    "history": [
+      "ألوانك ورموزك الأخيرة",
+      "فحص التباين مع تصحيح بنقرة واحدة. استرجع رمزًا أو أوقف السجل."
+    ],
     "note": "يُنشأ على جهازك. بلا حساب ولا تتبّع ولا انتهاء صلاحية."
   }
 }

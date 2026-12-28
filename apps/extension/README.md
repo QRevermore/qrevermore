@@ -27,6 +27,8 @@ The build also writes one ZIP per browser in `dist/`, for the stores ([how to pu
 | `src/popup.*`       | The popup, also shown in a window for the right-click menu                        |
 | `src/background.ts` | The right-click menu; hands its link or text to the window from memory            |
 | `src/reader.ts`     | The result of a code read, with the warnings of the site's reader                 |
+| `src/recent.ts`     | The last codes made: open or download again, delete, turn off                     |
+| `src/lib/store.ts`  | What is remembered, in local storage; saves nothing from a private window         |
 | `src/lib/decode.ts` | Finds every QR code in a picture                                                  |
 | `src/lib/link.ts`   | "Open in QRevermore": a design link the website reads (checked by `link.test.ts`) |
 | `locales/*.json`    | Texts in the nine languages; the build turns them into `_locales`                 |

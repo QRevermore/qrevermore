@@ -1,8 +1,7 @@
 import {
-  contrastRatio,
+  darken,
   drawQr,
   MIN_LOGO_SIZE,
-  parseHex,
   type QrMatrix,
   renderSvg,
   scanContrast,
@@ -41,23 +40,6 @@ const CHECK_SIZE = 400;
 /** Pixels per module inside a frame: the code is only a part of the picture. */
 const ROUND_SCALE = 5;
 const FRAME_SCALE = 6;
-
-/** Minimum contrast between dots and background that the check considers safe. */
-const SAFE_CONTRAST = 4.5;
-
-const toHex = (rgb: number[]) =>
-  `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
-
-/** The color, mixed toward black until it reaches a safe contrast against `background`. */
-export function darken(color: string, background: string): string {
-  const rgb = parseHex(color);
-  if (!rgb) return '#000000';
-  for (let step = 1; step <= 20; step++) {
-    const candidate = toHex(rgb.map((c) => c * (1 - step * 0.05)));
-    if ((contrastRatio(candidate, background) ?? 0) >= SAFE_CONTRAST) return candidate;
-  }
-  return '#000000';
-}
 
 /** The background the code is seen on: white when it is transparent. */
 const backgroundOf = (design: Design) => (design.transparent ? '#ffffff' : design.background);

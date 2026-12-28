@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes the pictures of the store listings: store/screenshots/<language>-{page,read,menu}.png
+ * Writes the pictures of the store listings: store/screenshots/<language>-{page,read,menu,history}.png
  * (1280 × 800) and promo.png (440 × 280). Run it after a change of the popup's look:
  *   pnpm --filter @qrevermore/extension build
  *   pnpm --filter @qrevermore/extension store-screenshots
@@ -19,6 +19,7 @@ interface Captions {
   page: Caption;
   read: Caption;
   menu: Caption;
+  history: Caption;
   note: string;
 }
 
@@ -33,6 +34,7 @@ const SHOTS = [
   { name: 'page', colorScheme: 'light', style: 'emerald' },
   { name: 'read', colorScheme: 'light', style: 'emerald' },
   { name: 'menu', colorScheme: 'dark', style: 'sunset' },
+  { name: 'history', colorScheme: 'light', style: 'emerald' },
 ] as const;
 
 const html = (lang: string, dir: string, body: string) => `<!doctype html>
@@ -70,6 +72,29 @@ async function shoot(lang: string, texts: Captions) {
       }, codes);
       await popup.goto(new URL('popup.html?read=kept', worker.url()).href);
       await popup.locator('.box.danger').waitFor();
+    } else if (name === 'history') {
+      const look = (
+        foreground: string,
+        background: string,
+        dotStyle: string,
+        eyeStyle: string,
+      ) => ({
+        ...{ id: 'custom', foreground, background, dotStyle, eyeStyle },
+      });
+      const codes = [
+        { text: 'https://qrevermore.com/', look: look('#7c2d12', '#ffedd5', 'rounded', 'rounded') },
+        {
+          text: 'https://qrevermore.com/guides',
+          look: look('#1e3a8a', '#e0f2fe', 'dots', 'circle'),
+        },
+        { text: 'https://example.com/menu', look: { id: 'emerald' } },
+        { text: 'https://example.com/tickets', look: { id: 'plum' } },
+      ];
+      await popup.evaluate((saved) => {
+        localStorage.setItem('history', JSON.stringify(saved));
+      }, codes);
+      await popup.locator('#show-history').click();
+      await popup.locator('#entries > li').first().waitFor();
     } else {
       await popup.locator('textarea').fill('https://qrevermore.com/');
       await popup.locator('textarea').blur();

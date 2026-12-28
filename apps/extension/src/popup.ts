@@ -1,26 +1,33 @@
 import {
-  DEFAULT_PRESET,
-  encodeMatrix,
   isQrError,
   type Preset,
   PRESETS,
   qrFileName,
-  renderSvg,
+  safeColors,
+  scanContrast,
   svgToPng,
 } from '@qrevermore/qr';
 import { stripTracking } from '@qrevermore/qr/tracking';
 
 import { type ExtensionContent, readContent, webAddress } from './lib/content.ts';
 import { blobOf, decodeImage } from './lib/decode.ts';
+import { draw, PNG_WIDTH, save, show } from './lib/draw.ts';
+import { add, type Entry } from './lib/history.ts';
 import { designerLink, readerLink } from './lib/link.ts';
+import {
+  CHOICES,
+  CUSTOM,
+  customLook,
+  readColor,
+  savedCustom,
+  savedLook,
+  saveLook,
+} from './lib/look.ts';
 import { isRtl, type MessageKey, t } from './lib/messages.ts';
 import type { TakeMessage } from './lib/pending.ts';
+import { createStore } from './lib/store.ts';
 import { card } from './reader.ts';
-
-/** The styles of the site that stay clearly different at thumbnail size. */
-const CHOICES = ['soft', 'classic', 'emerald', 'ocean', 'plum', 'sunset'] as const;
-const PRESET_KEY = 'preset';
-const PNG_WIDTH = 1024;
+import { recentCodes } from './recent.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const code = $<HTMLImageElement>('code');
@@ -36,25 +43,14 @@ const buttons = { png: $('png'), svg: $('svg'), copy: $('copy') } as Record<
 >;
 
 const lang = t('lang');
-let preset: Preset =
-  PRESETS.find((p) => p.id === localStorage.getItem(PRESET_KEY)) ?? DEFAULT_PRESET;
-let current: { svg: string; content: ExtensionContent } | null = null;
-
-const draw = (payload: string, look: Preset, quietZone?: number) =>
-  renderSvg(encodeMatrix(payload), {
-    foreground: look.foreground,
-    background: look.background,
-    eyeColor: look.eyeColor,
-    dotStyle: look.dotStyle,
-    eyeStyle: look.eyeStyle,
-    ...(quietZone === undefined ? {} : { quietZone }),
-  });
-
-/** Shows an SVG from memory, and frees the one it replaces. */
-function show(image: HTMLImageElement, svg: string) {
-  if (image.src.startsWith('blob:')) URL.revokeObjectURL(image.src);
-  image.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-}
+const query = new URLSearchParams(location.search);
+/** A right click in a private window can open an ordinary one: the background says so. */
+const store = createStore(
+  localStorage,
+  chrome.extension.inIncognitoContext || query.has('private'),
+);
+let look = savedLook(store);
+let current: (Entry & { svg: string; content: ExtensionContent }) | null = null;
 
 function errorKey(error: unknown): MessageKey {
   if (isQrError(error) && error.code === 'CONTENT_TOO_LONG') return 'tooLong';
@@ -67,7 +63,7 @@ function update() {
   let problem: MessageKey | null = null;
   try {
     const { content, payload } = readContent(field.value);
-    current = { svg: draw(payload, preset), content };
+    current = { svg: draw(payload, look), content, text: field.value.trim(), look };
     show(code, current.svg);
     const value = payload.length > 80 ? `${payload.slice(0, 80)}…` : payload;
     code.alt = t(content.type === 'url' ? 'altLink' : 'altText').replace('{value}', () => value);
@@ -78,40 +74,113 @@ function update() {
   code.hidden = !current;
   message.textContent = problem ? t(problem) : '';
   for (const button of Object.values(buttons)) button.disabled = !current;
-  open.href = designerLink(lang, preset, current?.content ?? null);
+  open.href = designerLink(lang, look, current?.content ?? null);
   clean.hidden = current?.content.type !== 'url' || stripTracking(field.value) === null;
+}
+
+/** Uses a style, and remembers it. */
+function choose(next: Preset) {
+  look = next;
+  saveLook(store, look);
+  showColors();
+  update();
+}
+
+/** One more style in the row. `pick` gives the look at the time of the click. */
+function addChoice(
+  id: (typeof CHOICES)[number] | typeof CUSTOM,
+  sample: Preset,
+  pick: () => Preset,
+) {
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = 'preset';
+  input.value = id;
+  input.addEventListener('change', () => choose(pick()));
+  const image = document.createElement('img');
+  image.alt = t(`preset_${id}`);
+  show(image, draw('QR', sample, 2));
+  const label = document.createElement('label');
+  label.title = image.alt;
+  label.append(input, image);
+  $('presets').append(label);
 }
 
 function addPresets() {
   for (const id of CHOICES) {
     const choice = PRESETS.find((p) => p.id === id);
-    if (!choice) continue;
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'preset';
-    input.checked = id === preset.id;
-    input.addEventListener('change', () => {
-      preset = choice;
-      localStorage.setItem(PRESET_KEY, id);
-      update();
-    });
-    const image = document.createElement('img');
-    image.alt = t(`preset_${id}`);
-    show(image, draw('QR', choice, 2));
-    const label = document.createElement('label');
-    label.title = image.alt;
-    label.append(input, image);
-    $('presets').append(label);
+    if (choice) addChoice(id, choice, () => choice);
   }
+  // The person's colors, on the shapes of the style they come from.
+  addChoice(CUSTOM, savedCustom(store) ?? look, () => {
+    const { foreground, background } = savedCustom(store) ?? look;
+    return customLook(look, foreground, background);
+  });
+  showColors();
 }
 
-function save(blob: Blob, name: string) {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+const colors = {
+  foreground: {
+    text: $<HTMLInputElement>('foreground'),
+    picker: $<HTMLInputElement>('pick-foreground'),
+  },
+  background: {
+    text: $<HTMLInputElement>('background'),
+    picker: $<HTMLInputElement>('pick-background'),
+  },
+};
+
+/** The choice in the row, then the two colors and what phones think of them. */
+function showColors() {
+  const isCustom = look.id === CUSTOM;
+  for (const input of $('presets').querySelectorAll('input')) {
+    input.checked = input.value === look.id;
+    const image = input.nextElementSibling;
+    if (isCustom && input.checked) show(image as HTMLImageElement, draw('QR', look, 2));
+  }
+  $('colors').hidden = !isCustom;
+  for (const key of ['foreground', 'background'] as const) {
+    const { text, picker } = colors[key];
+    picker.value = look[key];
+    // Not under the cursor: "#0a7" must not become "#00aa77" while it is typed.
+    if (document.activeElement !== text) {
+      text.value = look[key];
+      text.removeAttribute('aria-invalid');
+    }
+  }
+  const { level, inverted } = scanContrast(look.foreground, look.background);
+  const isSafe = level === 'good';
+  $('contrast').textContent = !isCustom || isSafe ? '' : t(inverted ? 'inverted' : 'lowContrast');
+  $('fix').hidden = isSafe;
 }
+
+for (const key of ['foreground', 'background'] as const) {
+  const { text, picker } = colors[key];
+  const change = (value: string) =>
+    choose(
+      customLook(
+        look,
+        key === 'foreground' ? value : look.foreground,
+        key === 'background' ? value : look.background,
+      ),
+    );
+  const name = t(key === 'foreground' ? 'dots' : 'background');
+  picker.setAttribute('aria-label', `${name}: ${t('pickColor')}`);
+  picker.addEventListener('input', () => change(picker.value));
+  text.addEventListener('input', () => {
+    const color = readColor(text.value);
+    if (color) text.removeAttribute('aria-invalid');
+    else text.setAttribute('aria-invalid', 'true');
+    if (color) change(color);
+  });
+  // Leaving the field shows the color in use, typed well or not.
+  text.addEventListener('blur', showColors);
+}
+$('fix').addEventListener('click', () => {
+  const { foreground, background } = safeColors(look.foreground, look.background);
+  choose(customLook(look, foreground, background));
+  colors.foreground.text.focus();
+});
 
 /** Runs an action on the code shown and says how it went. */
 function onClick(
@@ -123,8 +192,13 @@ function onClick(
   button.addEventListener('click', () => {
     if (!current) return;
     status.textContent = '';
+    const { text, look } = current;
     action(current).then(
-      () => (status.textContent = t(done)),
+      () => {
+        status.textContent = t(done);
+        // Only a code that was used is worth finding again.
+        add(store, { text, look });
+      },
       () => (status.textContent = t(failed)),
     );
   });
@@ -152,10 +226,11 @@ onClick(
   'copyError',
 );
 
-const views = { make: $('make'), read: $('read') };
+const views = { make: $('make'), read: $('read'), history: $('history') };
+const VIEWS = ['make', 'read', 'history'] as const;
 
 function showView(name: keyof typeof views) {
-  for (const key of ['make', 'read'] as const) {
+  for (const key of VIEWS) {
     views[key].hidden = key !== name;
     $(`show-${key}`).setAttribute('aria-pressed', String(key === name));
   }
@@ -236,7 +311,23 @@ for (const element of document.querySelectorAll<HTMLElement>('[data-i18n]')) {
   element.textContent = t(element.dataset.i18n as MessageKey);
 }
 $<HTMLAnchorElement>('site-reader').href = readerLink(lang);
+for (const element of document.querySelectorAll<HTMLElement>('[data-i18n-label]')) {
+  const text = t(element.dataset.i18nLabel as MessageKey);
+  element.setAttribute('aria-label', text);
+  element.title = text;
+}
 addPresets();
+const recent = recentCodes(store, (entry) => {
+  choose(entry.look);
+  field.value = entry.text;
+  update();
+  showView('make');
+  field.focus();
+});
+$('show-history').addEventListener('click', () => {
+  recent.render();
+  showView('history');
+});
 field.addEventListener('input', update);
 clean.addEventListener('click', () => {
   field.value = stripTracking(field.value) ?? field.value;
@@ -257,7 +348,6 @@ document.addEventListener('paste', (event) => {
   void read(() => Promise.resolve(image), 'notFound');
 });
 
-const query = new URLSearchParams(location.search);
 const given = { code: query.get('code'), read: query.get('read') };
 const inWindow = Boolean(given.code ?? given.read);
 if (inWindow) $('again').hidden = true;

@@ -7,11 +7,13 @@ Convierte la página abierta en un código QR con un clic. Enséñaselo a alguie
 • Quitar los rastreadores (utm, fbclid…) de un enlace, para un código más ligero.
 • Atajos: Alt+Mayús+Q para crear, Alt+Mayús+R para leer.
 • Seis estilos fáciles de escanear, del negro clásico al esmeralda y al atardecer.
+• Tus propios colores, con control del contraste y corrección en un clic.
+• Códigos recientes: vuelve a abrir o a descargar tus últimos 10 códigos.
 • Descarga en PNG (1024 px) y SVG, o copia la imagen.
 • «Abrir en QRevermore» continúa en el sitio web gratuito: tu logo, tus colores, un marco, PDF y EPS para imprimir.
 
 PRIVADO
-Los códigos se crean y se leen en tu dispositivo. La extensión no tiene cuenta, ni analíticas, ni servidor. Solo recibe la dirección de una pestaña, un enlace, un texto o una imagen de la página visible cuando lo pides. La imagen se lee en tu dispositivo y después se olvida.
+Los códigos se crean y se leen en tu dispositivo. La extensión no tiene cuenta, ni analíticas, ni servidor. Solo recibe la dirección de una pestaña, un enlace, un texto o una imagen de la página visible cuando lo pides. La imagen se lee en tu dispositivo y después se olvida. Tus últimos códigos se quedan en tu dispositivo: elimina uno, bórralos todos o desactiva el historial. No se guarda nada de una ventana privada.
 
 PARA SIEMPRE
 Los códigos son estáticos: la dirección está dentro del código, sin redirección. No caducan y no hay nada que pagar después.

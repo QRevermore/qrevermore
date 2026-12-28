@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
   the year. Each has its colors, its call to action and a new frame: Hearts, Lantern, Crescent, Gift.
 - Frames in two languages: a second language under the call to action, filled in from our nine
   translations or typed, in every frame and every format.
+- Browser extension: custom dot and background colors with a contrast check and a one-click fix, and the
+  last 10 codes made, to open or download again. The history stays on the device, can be erased or turned
+  off, and keeps nothing from private windows. No new permission.
 
 ### Changed
 

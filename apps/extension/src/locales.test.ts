@@ -31,7 +31,9 @@ describe('texts of the extension', () => {
   it('are all used, and the page asks for no other', () => {
     const html = file('popup.html');
     const code =
-      ['popup.ts', 'reader.ts', 'background.ts', 'manifest.ts'].map(file).join('\n') + html;
+      ['popup.ts', 'reader.ts', 'recent.ts', 'background.ts', 'manifest.ts', 'lib/look.ts']
+        .map(file)
+        .join('\n') + html;
     for (const key of Object.keys(en)) {
       // `kind_` and `sign_` texts are named after the results of the reader (checked below).
       if (/^(kind|sign)_/.test(key)) continue;

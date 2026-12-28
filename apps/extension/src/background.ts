@@ -5,20 +5,23 @@ const MENU = { link: 'link', selection: 'selection', read: 'read' } as const;
 
 const pending = new PendingContent();
 
-const openWindow = (kind: 'code' | 'read', value: string) =>
+/** `tab` is where the click was: from a private window, nothing is kept. */
+const openWindow = (kind: 'code' | 'read', value: string, tab?: chrome.tabs.Tab) =>
   chrome.windows.create({
-    url: chrome.runtime.getURL(`popup.html?${kind}=${pending.add(value)}`),
+    url: chrome.runtime.getURL(
+      `popup.html?${kind}=${pending.add(value)}${tab?.incognito ? '&private' : ''}`,
+    ),
     type: 'popup',
     width: 400,
     height: 680,
   });
 
 /** Reads the codes on screen. The picture is empty where the browser doesn't allow one. */
-async function readPage(windowId: number | undefined) {
+async function readPage(tab: chrome.tabs.Tab | undefined) {
   const picture = await chrome.tabs
-    .captureVisibleTab(windowId ?? chrome.windows.WINDOW_ID_CURRENT, { format: 'png' })
+    .captureVisibleTab(tab?.windowId ?? chrome.windows.WINDOW_ID_CURRENT, { format: 'png' })
     .catch(() => '');
-  await openWindow('read', picture);
+  await openWindow('read', picture, tab);
 }
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -40,15 +43,15 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === MENU.read) {
-    void readPage(tab?.windowId);
+    void readPage(tab);
     return;
   }
   const value = info.menuItemId === MENU.link ? info.linkUrl : info.selectionText;
-  if (value) void openWindow('code', value);
+  if (value) void openWindow('code', value, tab);
 });
 
 chrome.commands.onCommand.addListener((command, tab) => {
-  if (command === MENU.read) void readPage(tab?.windowId);
+  if (command === MENU.read) void readPage(tab);
 });
 
 chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {

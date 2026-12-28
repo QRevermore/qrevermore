@@ -71,7 +71,7 @@ export const LEGAL = {
   /** Free server jobs per day and connection (API FREE_DAILY_QUOTA). */
   freeDailyJobs: 20,
   /** Last change to the legal pages, ISO date. */
-  updated: '2026-12-20',
+  updated: '2026-12-28',
 } as const;
 
 /** Paths of the values still PENDING ("processors[2].name"…), for the launch checklist. */

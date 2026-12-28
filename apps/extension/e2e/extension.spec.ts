@@ -97,6 +97,7 @@ test('styles, downloads, copy and the link to the site', async ({ context, exten
   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeDisabled();
 
   await page.getByLabel('Link or text').fill('https://example.com/a');
+  await expect(page.getByRole('radio')).toHaveCount(7);
   for (const style of await page.getByRole('radio').all()) {
     await style.check();
     expect(await scan(page)).toBe('https://example.com/a');
@@ -139,6 +140,163 @@ test('styles, downloads, copy and the link to the site', async ({ context, exten
 
   expect(errors).toEqual([]);
   expect(requests.filter((url) => !/^(chrome-extension|blob):/.test(url))).toEqual([]);
+});
+
+test('custom colors: contrast check, one-click fix, remembered, and kept on the site', async ({
+  context,
+  extension,
+}) => {
+  const page = await context.newPage();
+  await page.goto(extension('popup.html'));
+  await page.getByLabel('Link or text').fill('https://example.com/a');
+  await expect(page.locator('#colors')).toBeHidden();
+  await page.getByRole('radio', { name: 'Plum' }).check();
+  // With the keyboard: the next style is reached with an arrow.
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'My colors' })).toBeChecked();
+
+  const dots = page.getByRole('textbox', { name: 'Dots', exact: true });
+  const background = page.getByRole('textbox', { name: 'Background', exact: true });
+  await dots.fill('#1e3a8a');
+  await background.fill('#fef9c3');
+  expect(await scan(page)).toBe('https://example.com/a');
+
+  await dots.fill('nope');
+  await expect(dots).toHaveAttribute('aria-invalid', 'true');
+  await background.focus();
+  await expect(dots).toHaveValue('#1e3a8a');
+
+  await dots.fill('#fde68a');
+  await expect(page.getByText('These colors are too close')).toBeVisible();
+  await page.getByRole('button', { name: 'Fix the colors' }).click();
+  await expect(page.getByText('These colors are too close')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Fix the colors' })).toBeHidden();
+  expect(await scan(page)).toBe('https://example.com/a');
+
+  await dots.fill('#ffffff');
+  await background.fill('#1e3a8a');
+  await expect(page.getByText('The dots are lighter than the background')).toBeVisible();
+  await page.getByRole('button', { name: 'Fix the colors' }).click();
+  await expect(background).toHaveValue('#ffffff');
+  await page.keyboard.press('Tab');
+  await expect(dots).toHaveValue('#1e3a8a');
+
+  const href = await page.getByRole('link', { name: 'Open in QRevermore' }).getAttribute('href');
+  const shared = JSON.parse(Buffer.from(href?.split('#d=')[1] ?? '', 'base64url').toString()) as {
+    d: object;
+  };
+  expect(shared.d).toMatchObject({ foreground: '#1e3a8a', background: '#ffffff' });
+
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'My colors' })).toBeChecked();
+  await expect(dots).toHaveValue('#1e3a8a');
+  await page.getByRole('radio', { name: 'Classic' }).check();
+  await expect(page.locator('#colors')).toBeHidden();
+  await page.getByRole('radio', { name: 'My colors' }).check();
+  await expect(background).toHaveValue('#ffffff');
+});
+
+test('recent codes: open again, download again, delete, erase, turn off', async ({
+  context,
+  extension,
+}) => {
+  const page = await context.newPage();
+  await page.goto(extension('popup.html'));
+  const recent = page.getByRole('button', { name: 'Recent codes' });
+  const create = page.getByRole('button', { name: 'Create' });
+  const items = page.locator('#entries > li');
+  const make = async (text: string) => {
+    await create.click();
+    await page.getByLabel('Link or text').fill(text);
+    const file = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download SVG' }).click();
+    await file;
+    await expect(page.getByText('Downloaded')).toBeVisible();
+  };
+
+  await recent.click();
+  await expect(page.getByText('The codes you download or copy will appear here.')).toBeVisible();
+  // Typed but never used: not kept.
+  await create.click();
+  await page.getByLabel('Link or text').fill('https://example.com/typed');
+
+  await page.getByRole('radio', { name: 'Ocean' }).check();
+  await make('https://example.com/one');
+  await page.getByRole('radio', { name: 'My colors' }).check();
+  await page.getByRole('textbox', { name: 'Dots', exact: true }).fill('#7c2d12');
+  await make('https://example.com/two');
+  await page.getByRole('radio', { name: 'Classic' }).check();
+  await make('Three');
+
+  await page.reload();
+  await recent.click();
+  await expect(items).toHaveCount(3);
+  await expect(items.locator('p')).toHaveText([
+    'Three',
+    'https://example.com/two',
+    'https://example.com/one',
+  ]);
+
+  await page.getByRole('button', { name: 'Open: https://example.com/two' }).click();
+  await expect(page.getByLabel('Link or text')).toHaveValue('https://example.com/two');
+  await expect(page.getByLabel('Link or text')).toBeFocused();
+  await expect(page.getByRole('radio', { name: 'My colors' })).toBeChecked();
+  await expect(page.getByRole('textbox', { name: 'Dots', exact: true })).toHaveValue('#7c2d12');
+  expect(await scan(page)).toBe('https://example.com/two');
+
+  await recent.click();
+  const png = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download: https://example.com/one' }).click();
+  expect((await png).suggestedFilename()).toBe('qrevermore-url-example-com.png');
+
+  await page.getByRole('button', { name: 'Delete: https://example.com/two' }).click();
+  await expect(items).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Delete: https://example.com/one' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Erase all' }).click();
+  await expect(items).toHaveCount(0);
+
+  await make('Four');
+  await recent.click();
+  await expect(items).toHaveCount(1);
+  await page.getByRole('checkbox', { name: /Keep my last 10 codes/ }).uncheck();
+  await expect(items).toHaveCount(0);
+  await expect(page.getByText('The history is off')).toBeVisible();
+  await make('Five');
+  await page.reload();
+  await recent.click();
+  await expect(items).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('history'))).toBeNull();
+});
+
+test('nothing is kept of a code from a private window', async ({ context, worker, extension }) => {
+  const opened = context.waitForEvent('page');
+  await worker.evaluate(() => {
+    const clicked = chrome.contextMenus.onClicked as unknown as {
+      dispatch: (info: object, tab: object) => void;
+    };
+    clicked.dispatch(
+      { menuItemId: 'link', linkUrl: 'https://example.com/secret' },
+      { incognito: true },
+    );
+  });
+  const page = await opened;
+  expect(await scan(page)).toBe('https://example.com/secret');
+  await page.getByRole('radio', { name: 'My colors' }).check();
+  const file = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PNG' }).click();
+  await file;
+  await expect(page.getByText('Downloaded')).toBeVisible();
+  await page.getByRole('button', { name: 'Recent codes' }).click();
+  await expect(page.getByText('Private window: no code is kept.')).toBeVisible();
+  await expect(page.getByRole('checkbox')).toBeHidden();
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+
+  const ordinary = await context.newPage();
+  await ordinary.goto(extension('popup.html'));
+  await ordinary.getByRole('button', { name: 'Recent codes' }).click();
+  await expect(ordinary.locator('#entries > li')).toHaveCount(0);
 });
 
 /** A picture of a page with these codes, as a `data:` address. */
@@ -193,6 +351,11 @@ test('reads every code of the page from the right-click menu', async ({ context,
   // Kept for a reload, without the picture.
   await page.reload();
   await expect(page.getByText('QR codes found: 3')).toBeVisible();
+
+  // Reading a code doesn't put it in the history.
+  await page.getByRole('button', { name: 'Recent codes' }).click();
+  await expect(page.locator('#entries > li')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Read', exact: true }).click();
 
   await card('example.com/menu').getByRole('button', { name: 'Make a static code' }).click();
   expect(await scan(page)).toBe('https://example.com/menu');
@@ -260,6 +423,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goto(extension('popup.html'));
     await page.getByLabel('Link or text').fill('https://example.com');
     await page.locator('#code').waitFor();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    // Custom colors with their warning, then the history.
+    await page.getByRole('radio', { name: 'My colors' }).check();
+    const file = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download SVG' }).click();
+    await file;
+    await page.getByRole('textbox', { name: 'Dots', exact: true }).fill('#fde68a');
+    await page.getByRole('button', { name: 'Fix the colors' }).waitFor();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    await page.getByRole('button', { name: 'Recent codes' }).click();
+    await expect(page.locator('#entries > li')).toHaveCount(1);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
     await page.evaluate(

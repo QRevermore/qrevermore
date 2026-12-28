@@ -7,11 +7,13 @@ Turn the page you are on into a QR code with one click. Show it to someone, send
 • Remove trackers (utm, fbclid…) from a link, for a lighter code.
 • Shortcuts: Alt+Shift+Q to create, Alt+Shift+R to read.
 • Six styles that scan well, from classic black to emerald and sunset.
+• Your own colors, with a contrast check and a one-click fix.
+• Recent codes: open again or download again the last 10 codes you made.
 • PNG (1024 px) and SVG downloads, or copy the image.
 • "Open in QRevermore" continues on the free website: your logo, colors, a frame, PDF and EPS for print.
 
 PRIVATE
-Codes are made and read on your device. The extension has no account, no analytics and no server. It only gets the address of a tab, a link, a text or a picture of the visible page when you ask. The picture is read on your device, then forgotten.
+Codes are made and read on your device. The extension has no account, no analytics and no server. It only gets the address of a tab, a link, a text or a picture of the visible page when you ask. The picture is read on your device, then forgotten. The last codes you made stay on your device: delete one, erase them all or turn the history off. Nothing is kept from a private window.
 
 WORKS FOREVER
 The codes are static: the address is inside the code, with no redirect in between. They don't expire and there is nothing to pay later.

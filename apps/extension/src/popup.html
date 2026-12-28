@@ -13,6 +13,11 @@
         <h1><img src="icons/48.png" alt="" width="24" height="24" />QRevermore</h1>
         <button type="button" id="show-make" aria-pressed="true" data-i18n="make"></button>
         <button type="button" id="show-read" aria-pressed="false" data-i18n="read"></button>
+        <button type="button" id="show-history" aria-pressed="false" data-i18n-label="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2" />
+          </svg>
+        </button>
       </header>
 
       <div id="make">
@@ -30,6 +35,24 @@
         <fieldset>
           <legend data-i18n="style"></legend>
           <div id="presets"></div>
+          <div id="colors" hidden>
+            <div class="colors">
+              <div>
+                <label for="foreground" data-i18n="dots"></label>
+                <input type="color" id="pick-foreground" />
+                <input type="text" id="foreground" maxlength="7" dir="ltr" spellcheck="false" />
+              </div>
+              <div>
+                <label for="background" data-i18n="background"></label>
+                <input type="color" id="pick-background" />
+                <input type="text" id="background" maxlength="7" dir="ltr" spellcheck="false" />
+              </div>
+            </div>
+            <div class="row">
+              <p id="contrast" role="status"></p>
+              <button type="button" id="fix" data-i18n="fixColors" hidden></button>
+            </div>
+          </div>
         </fieldset>
 
         <div class="actions">
@@ -49,6 +72,18 @@
           <a id="site-reader" target="_blank" rel="noopener noreferrer" data-i18n="siteReader"></a>
         </div>
         <p class="note" data-i18n="pasteHint"></p>
+      </div>
+
+      <div id="history" hidden>
+        <h2 data-i18n="history"></h2>
+        <p id="history-status" role="status"></p>
+        <ul id="entries"></ul>
+        <label id="keep-row"
+          ><input type="checkbox" id="keep" /><span data-i18n="keep"></span
+        ></label>
+        <div class="actions">
+          <button type="button" id="erase" data-i18n="erase" hidden></button>
+        </div>
       </div>
       <p class="note" data-i18n="local"></p>
     </main>

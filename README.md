@@ -44,7 +44,7 @@ Italian, Dutch, Turkish and Arabic.
   consent.
 - **Browser extension** for Chrome, Edge and Firefox ([`apps/extension`](apps/extension/README.md)):
   a code for the open tab, a link or a selected text, and the codes of a page read in one click, with
-  the same warnings. [Install it from the Chrome Web Store](https://chromewebstore.google.com/detail/qrevermore-make-and-read/amnldjpemdodmlljlmblgfmajpklehgc) (Chrome, Edge, Brave, Opera);
+  the same warnings, custom colors and a history kept on the device. [Install it from the Chrome Web Store](https://chromewebstore.google.com/detail/qrevermore-make-and-read/amnldjpemdodmlljlmblgfmajpklehgc) (Chrome, Edge, Brave, Opera);
   Firefox comes later.
 - **MCP server** ([`packages/mcp`](packages/mcp/README.md)): AI assistants can make and read codes on
   your computer, with the same checks.

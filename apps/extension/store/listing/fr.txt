@@ -7,11 +7,13 @@ Transformez la page ouverte en QR code d’un clic. Montrez-le à quelqu’un, e
 • Retirer les traceurs (utm, fbclid…) d’un lien, pour un code plus léger.
 • Raccourcis : Alt+Maj+Q pour créer, Alt+Maj+R pour lire.
 • Six styles faciles à scanner, du noir classique à l’émeraude et au couchant.
+• Vos propres couleurs, avec un contrôle du contraste et une correction en un clic.
+• Codes récents : rouvrez ou retéléchargez vos 10 derniers codes.
 • Téléchargement en PNG (1024 px) et en SVG, ou copie de l’image.
 • « Ouvrir dans QRevermore » continue sur le site gratuit : votre logo, vos couleurs, un cadre, PDF et EPS pour l’impression.
 
 PRIVÉ
-Les codes sont créés et lus sur votre appareil. L’extension n’a ni compte, ni mesure d’audience, ni serveur. Elle ne reçoit l’adresse d’un onglet, un lien, un texte ou une image de la page visible que lorsque vous le demandez. L’image est lue sur votre appareil, puis oubliée.
+Les codes sont créés et lus sur votre appareil. L’extension n’a ni compte, ni mesure d’audience, ni serveur. Elle ne reçoit l’adresse d’un onglet, un lien, un texte ou une image de la page visible que lorsque vous le demandez. L’image est lue sur votre appareil, puis oubliée. Vos derniers codes restent sur votre appareil : supprimez-en un, effacez tout ou désactivez l’historique. Rien n’est gardé d’une fenêtre privée.
 
 POUR TOUJOURS
 Les codes sont statiques : l’adresse est dans le code, sans redirection. Ils n’expirent pas et il n’y a rien à payer plus tard.

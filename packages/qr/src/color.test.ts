@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { contrastRatio, parseHex, scanContrast } from './color.ts';
+import { contrastRatio, darken, parseHex, safeColors, scanContrast } from './color.ts';
 
 describe('parseHex', () => {
   it.each([
@@ -43,5 +43,37 @@ describe('scanContrast', () => {
 
   it('treats invalid colors as poor', () => {
     expect(scanContrast('x', '#fff')).toEqual({ ratio: 1, level: 'poor', inverted: false });
+  });
+});
+
+describe('darken', () => {
+  it('reaches a safe contrast against the background', () => {
+    expect(darken('#cccccc', '#ffffff')).toMatch(/^#[0-9a-f]{6}$/);
+    expect(darken('#cccccc', '#ffffff')).not.toBe('#cccccc');
+  });
+});
+
+describe('safeColors', () => {
+  it.each([
+    ['#cccccc', '#ffffff', 'dots too pale'],
+    ['#ffffff', '#111827', 'light dots on a dark background'],
+    ['#888888', '#777777', 'two grays'],
+    ['#000000', '#333333', 'two dark colors'],
+    ['#ff0000', '#ff0000', 'the same color twice'],
+    ['#ffff00', '#ffffff', 'yellow on white'],
+  ])('makes %s on %s safe (%s)', (foreground, background) => {
+    const fixed = safeColors(foreground, background);
+    expect(scanContrast(fixed.foreground, fixed.background).level).toBe('good');
+  });
+
+  it('exchanges the two colors, or leaves them, when that is enough', () => {
+    expect(safeColors('#ffffff', '#111827')).toEqual({
+      foreground: '#111827',
+      background: '#ffffff',
+    });
+    expect(safeColors('#111827', '#fef3c7')).toEqual({
+      foreground: '#111827',
+      background: '#fef3c7',
+    });
   });
 });
