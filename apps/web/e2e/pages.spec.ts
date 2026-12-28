@@ -35,7 +35,7 @@ test.describe('type pages without JavaScript', () => {
 
   test('type pages are written in their language', async ({ page }) => {
     await page.goto('/fr/event');
-    await expect(page).toHaveTitle('QR code gratuit pour ajouter un événement | QRevermore');
+    await expect(page).toHaveTitle('QR code pour un événement, gratuit | QRevermore');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await page.goto('/ar/whatsapp');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
@@ -216,4 +216,58 @@ test('the comparison sources and dates every fact about another product', async 
   ).toBeVisible();
   // No pictures of other products.
   await expect(page.getByRole('article').getByRole('img')).toHaveCount(0);
+});
+
+test('the four fuller pages show their picture, and its link prepares the generator', async ({
+  page,
+}) => {
+  await page.goto('/fr/review');
+  const picture = page.getByRole('img', { name: /cinq étoiles/ });
+  await picture.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  // The three steps to the review link, in order.
+  await expect(
+    page.getByRole('region', { name: 'Comment trouver mon lien d’avis Google ?' }).locator('ol li'),
+  ).toHaveCount(3);
+  await page.locator('[data-generator][data-interactive]').waitFor();
+  await page.getByRole('link', { name: /Partir de ce modèle/ }).click();
+  await expect(page).toHaveURL(/\/fr\/review$/);
+  await expect(page.getByRole('radio', { name: 'Avis Google' })).toBeChecked();
+  await page
+    .getByRole('textbox', { name: 'Identifiant de lieu ou lien d’avis' })
+    .fill('https://g.page/r/CbZ1abcdEFGH123/review');
+  await expect(page.getByTestId('scan-badge')).toHaveText('Vérifié : il se scanne.', {
+    timeout: 10_000,
+  });
+});
+
+test('the structured questions are the visible ones', async ({ page }) => {
+  for (const path of ['/whatsapp', '/de/vcard', '/ar/review', '/pt/event']) {
+    await page.goto(path);
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const faq = blocks
+      .flatMap((json) => JSON.parse(json) as Array<Record<string, unknown>>)
+      .find((block) => block['@type'] === 'FAQPage') as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faq.mainEntity, path).toHaveLength(5);
+    await expect(page.locator('#faq dt'), path).toHaveText(faq.mainEntity.map(({ name }) => name));
+    await expect(page.locator('#faq dd'), path).toHaveText(
+      faq.mainEntity.map(({ acceptedAnswer }) => acceptedAnswer.text),
+    );
+  }
+});
+
+test('the pictures of the fuller pages do not move the text', async ({ page }) => {
+  await page.goto('/event');
+  const heading = page.getByRole('heading', { level: 2, name: 'Which type should I choose?' });
+  const image = page.getByRole('img', { name: /ticket-shaped/ });
+  const before = await image.evaluate((img) => [img.clientWidth, img.clientHeight]);
+  await heading.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  expect(await image.evaluate((img) => [img.clientWidth, img.clientHeight])).toEqual(before);
 });

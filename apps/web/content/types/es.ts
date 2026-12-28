@@ -368,14 +368,14 @@ export const es: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Código QR gratis para añadir un evento',
+      title: 'Código QR para un evento, gratis',
       description:
-        'Crea un código QR que añade tu evento al calendario del móvil: título, fecha, hora, lugar. Para carteles, invitaciones y entradas. Gratis.',
-      h1: 'Código QR de evento de calendario',
+        'Crea el código QR de tu evento: la fecha en el calendario, las entradas, el programa o las fotos de los invitados. Para carteles. Gratis.',
+      h1: 'Código QR para un evento',
       name: 'Código QR de evento',
       card: 'Añade tu evento a un calendario.',
       intro:
-        'Un código QR de evento ofrece añadir tu evento al calendario de quien lo escanea, con su fecha, hora, lugar y detalles. Nadie se olvida de la fecha.',
+        'Con este formulario, quien escanea añade el evento a su calendario, con la fecha, la hora, el lugar y los detalles. Para las entradas, el programa o un álbum de fotos, usa el tipo Enlace: más abajo te decimos cuál elegir.',
       how: {
         title: '¿Cómo creo un código QR para un evento?',
         steps: [
@@ -475,7 +475,7 @@ export const es: TypePagesContent = {
       faq: [
         {
           q: '¿Dónde encuentro mi ID de lugar?',
-          a: 'Busca tu negocio en el Place ID Finder de Google: el ID empieza por ChIJ. También puedes usar el enlace «Pedir reseñas» de tu Perfil de Empresa en Google.',
+          a: 'Busca tu negocio en el Place ID Finder de Google: el ID empieza por ChIJ. También puedes pegar el enlace de reseñas de tu Perfil de Empresa: los pasos están en esta página.',
         },
         {
           q: '¿Puede dejar de funcionar el código de reseñas?',

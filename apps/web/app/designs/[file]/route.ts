@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 import { DEFAULT_DESIGN, svgOptionsOf, updateDesign } from '@/lib/generator/design.ts';
-import { GALLERY_IDS, NEEDS, needPatch } from '@/lib/generator/needs.ts';
+import { ALL_NEED_IDS, NEEDS, needPatch } from '@/lib/generator/needs.ts';
 import { absoluteUrl } from '@/lib/seo/jsonld.ts';
 
 export const dynamic = 'force-static';
@@ -12,16 +12,16 @@ export const dynamicParams = false;
 
 registerFrames(USE_FRAMES);
 
-/** `/designs/fr-menu.svg`…: the home gallery's codes, drawn at build time. */
+/** `/designs/fr-menu.svg`…: the codes of the home gallery and the type pages, drawn at build time. */
 export function generateStaticParams() {
   return LOCALE_CODES.flatMap((locale) =>
-    GALLERY_IDS.map((id) => ({ file: `${locale}-${id}.svg` })),
+    ALL_NEED_IDS.map((id) => ({ file: `${locale}-${id}.svg` })),
   );
 }
 
 export async function GET(_request: Request, { params }: RouteContext<'/designs/[file]'>) {
   const [locale, name] = (await params).file.replace(/\.svg$/, '').split('-') as [Locale, string];
-  const id = GALLERY_IDS.find((need) => need === name);
+  const id = ALL_NEED_IDS.find((need) => need === name);
   if (!id) return new Response(null, { status: 404 });
   const need = NEEDS[id];
   const t = await getTranslations({ locale });

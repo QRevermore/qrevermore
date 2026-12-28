@@ -8,14 +8,14 @@ import { isTool } from '@/content/tools/index.ts';
 
 import { DEFAULT_DESIGN, svgOptionsOf, updateDesign } from './design.ts';
 import { kitsFor } from './kit.ts';
-import { GALLERY_IDS, NEED_PREFIX, needFromHash, NEEDS, needPatch, SEASON_IDS } from './needs.ts';
+import { ALL_NEED_IDS, NEED_PREFIX, needFromHash, NEEDS, needPatch, SEASON_IDS } from './needs.ts';
 import { type RobustnessEnv, score, testRobustness, testScene } from './robustness.ts';
 import { checkScan, colorIssue } from './scan.ts';
 
 registerFrames(USE_FRAMES);
 
 it('finds the need named in a fragment', () => {
-  for (const id of GALLERY_IDS) expect(needFromHash(`${NEED_PREFIX}${id}`)).toBe(id);
+  for (const id of ALL_NEED_IDS) expect(needFromHash(`${NEED_PREFIX}${id}`)).toBe(id);
   for (const hash of ['', '#need=', '#need=nope', '#template=event'])
     expect(needFromHash(hash), hash).toBeUndefined();
 });
@@ -32,7 +32,7 @@ const env: RobustnessEnv = {
   decode: (r) => jsQR(r.data, r.width, r.height)?.data ?? null,
 };
 
-describe.each(GALLERY_IDS)('%s', (id) => {
+describe.each(ALL_NEED_IDS)('%s', (id) => {
   const need = NEEDS[id];
 
   it('offers a kit and a page that go with its type', () => {

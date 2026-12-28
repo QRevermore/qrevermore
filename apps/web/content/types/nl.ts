@@ -368,14 +368,14 @@ export const nl: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Gratis QR-code voor een agenda-evenement',
+      title: 'QR-code voor een evenement, gratis',
       description:
-        'Maak een QR-code die je evenement in de agenda zet: titel, datum, tijd, plaats. Voor posters, uitnodigingen en tickets. Gratis en privé.',
+        'Maak de QR-code voor je evenement: datum in de agenda, tickets, programma of foto’s van gasten. Voor posters en uitnodigingen. Gratis.',
       h1: 'QR-code voor een evenement',
       name: 'Evenement-QR-code',
       card: 'Zet je evenement in een agenda.',
       intro:
-        'Een evenement-QR-code biedt aan je evenement in de agenda te zetten van wie hem scant, met datum, tijd, plaats en details. Niemand vergeet de datum.',
+        'Met dit formulier zet wie scant het evenement in de agenda, met datum, tijd, plaats en details. Voor tickets, het programma of een fotoalbum kies je het type Link: hieronder lees je wanneer.',
       how: {
         title: 'Hoe maak ik een QR-code voor een evenement?',
         steps: [
@@ -475,7 +475,7 @@ export const nl: TypePagesContent = {
       faq: [
         {
           q: 'Waar vind ik mijn Place ID?',
-          a: 'Zoek je bedrijf in de Place ID Finder van Google: de ID begint met ChIJ. Je kunt ook de link ‘Vragen om reviews’ uit je Google-bedrijfsprofiel gebruiken.',
+          a: 'Zoek je bedrijf in de Place ID Finder van Google: de ID begint met ChIJ. Je kunt ook de reviewlink uit je bedrijfsprofiel plakken: de stappen staan op deze pagina.',
         },
         {
           q: 'Stopt de reviewcode ooit met werken?',

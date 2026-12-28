@@ -368,14 +368,14 @@ export const it: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Codice QR gratis per un evento in calendario',
+      title: 'Codice QR per un evento, gratis',
       description:
-        'Crea un codice QR che aggiunge il tuo evento al calendario: titolo, data, ora, luogo. Per manifesti, inviti e biglietti. Gratis e privato.',
+        'Crea il codice QR del tuo evento: data in calendario, biglietti, programma o foto degli invitati. Per manifesti e inviti. Gratis e privato.',
       h1: 'Codice QR per un evento',
       name: 'Codice QR evento',
       card: 'Aggiungi il tuo evento a un calendario.',
       intro:
-        'Un codice QR evento propone di aggiungere il tuo evento al calendario di chi lo scansiona, con data, ora, luogo e dettagli. Nessuno dimentica la data.',
+        'Con questo modulo, chi scansiona aggiunge l’evento al calendario, con data, ora, luogo e dettagli. Per i biglietti, il programma o un album di foto usa il tipo Link: più sotto trovi quale scegliere.',
       how: {
         title: 'Come si crea un codice QR per un evento?',
         steps: [
@@ -475,7 +475,7 @@ export const it: TypePagesContent = {
       faq: [
         {
           q: 'Dove trovo il mio Place ID?',
-          a: 'Cerca la tua attività nel Place ID Finder di Google: l’ID inizia con ChIJ. Puoi anche usare il link “Chiedi recensioni” del tuo Profilo dell’attività su Google.',
+          a: 'Cerca la tua attività nel Place ID Finder di Google: l’ID inizia con ChIJ. Puoi anche incollare il link per le recensioni del profilo della tua attività: i passaggi sono in questa pagina.',
         },
         {
           q: 'Il codice per le recensioni smetterà di funzionare?',

@@ -368,14 +368,14 @@ export const en: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Free QR code to add an event to a calendar',
+      title: 'Free QR code for an event',
       description:
-        'Make a QR code that adds your event to the phone’s calendar: title, date, time, place. For posters, invitations and tickets. Free and private.',
-      h1: 'Calendar event QR code',
+        'Make a QR code for your event: the date in the calendar, tickets, program or guest photos. For posters and invitations. Free, no sign-up.',
+      h1: 'QR code for an event',
       name: 'Event QR code',
       card: 'Add your event to a calendar.',
       intro:
-        'An event QR code offers to add your event to the calendar of whoever scans it, with its date, time, place and details. Nobody forgets the date.',
+        'With this form, people who scan your code add the event to their calendar, with its date, time, place and details. For tickets, the program or a photo album, pick the Link type: see which one below.',
       how: {
         title: 'How do I make a QR code for an event?',
         steps: [
@@ -475,7 +475,7 @@ export const en: TypePagesContent = {
       faq: [
         {
           q: 'Where do I find my Place ID?',
-          a: 'Search for your business in Google’s Place ID Finder: the ID starts with ChIJ. You can also use the “Ask for reviews” link from your Google Business Profile.',
+          a: 'Search for your business in Google’s Place ID Finder: the ID starts with ChIJ. You can also paste the review link from your Google Business Profile: the steps are on this page.',
         },
         {
           q: 'Will the review code stop working?',
