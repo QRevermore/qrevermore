@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
 - Four more frames made for one use: Cup for cafés and menus, Ticket for events, Tag for shops and
   offers, Viewfinder for posters and shop windows. The home gallery uses them for the menu, events,
   forms and social media.
+- Designs for special days in the home gallery, all year: Valentine's Day, Ramadan, Eid and the end of
+  the year. Each has its colors, its call to action and a new frame: Hearts, Lantern, Crescent, Gift.
 - Frames in two languages: a second language under the call to action, filled in from our nine
   translations or typed, in every frame and every format.
 

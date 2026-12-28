@@ -87,8 +87,13 @@
         "event": "Evento",
         "wifi": "Wifi para invitados",
         "form": "Formulario o encuesta",
-        "social": "Redes sociales"
-      }
+        "social": "Redes sociales",
+        "valentine": "San Valentín",
+        "ramadan": "Ramadán",
+        "eid": "Eid",
+        "holidays": "Navidad y Año Nuevo"
+      },
+      "seasons": "Para días especiales"
     },
     "how": {
       "title": "¿Cómo funciona?",
@@ -425,7 +430,11 @@
           "cup": "Vaso",
           "ticket": "Entrada",
           "tag": "Etiqueta",
-          "viewfinder": "Visor"
+          "viewfinder": "Visor",
+          "hearts": "Corazones",
+          "lantern": "Farol",
+          "crescent": "Luna creciente",
+          "gift": "Regalo"
         },
         "trustNote": "Enlace directo, sin redirección",
         "trustAbout": "Muestra la dirección real de tu enlace, para saber adónde lleva el código antes de escanearlo.",
@@ -453,7 +462,11 @@
           "book": "Escanea para reservar",
           "photos": "Comparte tus fotos",
           "write": "Escríbenos",
-          "answer": "Escanea para responder"
+          "answer": "Escanea para responder",
+          "love": "Escanea: es un mensaje de amor",
+          "iftar": "Comparte el iftar con nosotros",
+          "eid": "Escanea tu tarjeta de Eid",
+          "gift": "Escanea y abre tu regalo"
         }
       },
       "templates": {

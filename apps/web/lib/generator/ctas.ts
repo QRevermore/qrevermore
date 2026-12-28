@@ -15,6 +15,10 @@ export const CTAS = [
   'photos',
   'write',
   'answer',
+  'love',
+  'iftar',
+  'eid',
+  'gift',
 ] as const;
 export type Cta = (typeof CTAS)[number];
 

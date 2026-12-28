@@ -87,8 +87,13 @@
         "event": "Veranstaltung",
         "wifi": "Gäste-WLAN",
         "form": "Formular oder Umfrage",
-        "social": "Soziale Medien"
-      }
+        "social": "Soziale Medien",
+        "valentine": "Valentinstag",
+        "ramadan": "Ramadan",
+        "eid": "Eid",
+        "holidays": "Weihnachten und Neujahr"
+      },
+      "seasons": "Für besondere Tage"
     },
     "how": {
       "title": "Wie funktioniert es?",
@@ -425,7 +430,11 @@
           "cup": "Becher",
           "ticket": "Ticket",
           "tag": "Preisschild",
-          "viewfinder": "Sucher"
+          "viewfinder": "Sucher",
+          "hearts": "Herzen",
+          "lantern": "Laterne",
+          "crescent": "Halbmond",
+          "gift": "Geschenk"
         },
         "trustNote": "Direkter Link ohne Weiterleitung",
         "trustAbout": "Zeigt die echte Adresse Ihres Links: So weiß man vor dem Scannen, wohin der Code führt.",
@@ -453,7 +462,11 @@
           "book": "Zum Buchen scannen",
           "photos": "Teilen Sie Ihre Fotos",
           "write": "Schreiben Sie uns",
-          "answer": "Scannen und antworten"
+          "answer": "Scannen und antworten",
+          "love": "Scannen für liebe Grüße",
+          "iftar": "Iftar gemeinsam mit uns",
+          "eid": "Scannen für Ihren Eid-Gruß",
+          "gift": "Scannen und Geschenk öffnen"
         }
       },
       "templates": {

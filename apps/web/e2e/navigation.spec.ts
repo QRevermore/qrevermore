@@ -64,7 +64,7 @@ test('a need opens the generator ready to fill in', async ({ page }) => {
   await page.goto('/fr');
   await page.locator('[data-generator][data-interactive]').waitFor();
   const gallery = page.getByRole('region', { name: 'Que voulez-vous créer ?' });
-  await expect(gallery.getByRole('listitem')).toHaveCount(8);
+  await expect(gallery.getByRole('listitem')).toHaveCount(12);
   const svg = async () =>
     decodeURIComponent((await page.getByTestId('qr-example').getAttribute('src')) ?? '');
   for (const [need, type, field, cta] of [
@@ -77,6 +77,8 @@ test('a need opens the generator ready to fill in', async ({ page }) => {
     ['Wi-Fi des invités', 'Wi-Fi', 'Nom du réseau', 'Scannez pour le Wi-Fi'],
     ['Menu de restaurant', 'Lien', 'Site web ou lien', 'Scannez pour le menu'],
     ['Événement', 'Événement', 'Nom de l’événement', 'Scannez pour l’événement'],
+    ['Ramadan', 'Lien', 'Site web ou lien', 'Partagez l’iftar avec nous'],
+    ['Fêtes de fin d’année', 'Lien', 'Site web ou lien', 'Scannez pour ouvrir le cadeau'],
     ['Photos de mariage', 'Lien', 'Site web ou lien', 'Partagez vos photos'],
   ] as const) {
     await gallery.getByRole('link', { name: need, exact: true }).click();
@@ -119,7 +121,7 @@ test('the gallery shows an example of each need in every language', async ({ pag
   for (const { code } of LOCALES) {
     await page.goto(code === 'en' ? '/' : `/${code}`);
     const images = page.locator('section[aria-labelledby="needs"] img');
-    await expect(images).toHaveCount(8);
+    await expect(images).toHaveCount(12);
     for (const src of await images.evaluateAll((all) => all.map((i) => i.getAttribute('src')))) {
       const res = await request.get(src ?? '');
       expect(res.status(), src ?? '').toBe(200);

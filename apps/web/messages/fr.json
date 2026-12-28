@@ -87,8 +87,13 @@
         "event": "Événement",
         "wifi": "Wi-Fi des invités",
         "form": "Formulaire ou sondage",
-        "social": "Réseaux sociaux"
-      }
+        "social": "Réseaux sociaux",
+        "valentine": "Saint-Valentin",
+        "ramadan": "Ramadan",
+        "eid": "Aïd",
+        "holidays": "Fêtes de fin d’année"
+      },
+      "seasons": "Pour les jours de fête"
     },
     "how": {
       "title": "Comment ça marche ?",
@@ -425,7 +430,11 @@
           "cup": "Gobelet",
           "ticket": "Ticket",
           "tag": "Étiquette",
-          "viewfinder": "Viseur"
+          "viewfinder": "Viseur",
+          "hearts": "Cœurs",
+          "lantern": "Lanterne",
+          "crescent": "Croissant",
+          "gift": "Cadeau"
         },
         "trustNote": "Lien direct, sans redirection",
         "trustAbout": "Montre l’adresse réelle de votre lien : on sait où mène le code avant de le scanner.",
@@ -453,7 +462,11 @@
           "book": "Scannez pour réserver",
           "photos": "Partagez vos photos",
           "write": "Écrivez-nous",
-          "answer": "Scannez pour répondre"
+          "answer": "Scannez pour répondre",
+          "love": "Un mot doux vous attend",
+          "iftar": "Partagez l’iftar avec nous",
+          "eid": "Scannez votre carte de l’Aïd",
+          "gift": "Scannez pour ouvrir le cadeau"
         }
       },
       "templates": {

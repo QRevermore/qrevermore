@@ -343,8 +343,8 @@ test('frames made for one use: small previews, and Trust only for direct links',
   await openCustomize(page, 'Frame');
   await page.getByRole('checkbox', { name: 'Add a frame with a call to action' }).check();
   const frames = page.getByRole('group', { name: 'Shape' });
-  await expect(frames.getByRole('radio')).toHaveCount(10);
-  await expect(frames.locator('img')).toHaveCount(10);
+  await expect(frames.getByRole('radio')).toHaveCount(14);
+  await expect(frames.locator('img')).toHaveCount(14);
   const text = page.getByRole('textbox', { name: 'Frame text' });
   const svg = async () =>
     decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
