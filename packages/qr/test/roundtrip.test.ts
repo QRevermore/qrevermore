@@ -15,6 +15,11 @@ import {
 } from '../src/index.ts';
 import { CONTENTS, LOGO, scan } from './helpers.ts';
 
+/** One test per content: a round trip takes up to a second on a slow runner, for 5 s per test. */
+const MAIN_CONTENTS = (['url', 'wifi', 'vcard'] as const).map(
+  (name) => [name, CONTENTS[name] as QrContent] as const,
+);
+
 const STYLES: Record<string, SvgOptions & { errorCorrection?: ErrorCorrection }> = {
   default: {},
   'brand colors, H, quiet zone 2': {
@@ -56,8 +61,9 @@ describe('round frame', () => {
     expect(scan(svg, 1024)).toBe(payload);
   });
 
-  it.each(DOT_STYLES)('scans with %s dots and every eye', (dotStyle) => {
-    for (const eyeStyle of EYE_STYLES) {
+  it.each(DOT_STYLES.flatMap((dotStyle) => EYE_STYLES.map((eye) => [dotStyle, eye] as const)))(
+    'scans with %s dots and %s eyes',
+    (dotStyle, eyeStyle) => {
       const { payload, svg } = createQrSvg(CONTENTS.url as QrContent, {
         dotStyle,
         eyeStyle,
@@ -65,14 +71,14 @@ describe('round frame', () => {
         frame: { text: '', shape: 'round' },
         caption: 'qrevermore.com',
       });
-      expect(scan(svg, 1024), eyeStyle).toBe(payload);
-    }
-  });
+      expect(scan(svg, 1024)).toBe(payload);
+    },
+  );
 });
 
-it('scans at every download size', () => {
+it.each([512, 1024, 2048])('scans at the download size %i', (size) => {
   const { payload, svg } = createQrSvg(CONTENTS.vcard as QrContent);
-  for (const size of [512, 1024, 2048]) expect(scan(svg, size)).toBe(payload);
+  expect(scan(svg, size)).toBe(payload);
 });
 
 const LOGOS: Record<string, SvgOptions['logo']> = {
@@ -83,16 +89,16 @@ const LOGOS: Record<string, SvgOptions['logo']> = {
 };
 
 describe.each(PRESETS.map((p) => [p.id, p] as const))('preset %s', (_, preset) => {
-  it.each(Object.entries(LOGOS))('scans with %s', (name, logo) => {
-    for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
+  describe.each(Object.entries(LOGOS))('with %s', (_, logo) => {
+    it.each(MAIN_CONTENTS)('scans with %s content', (_, content) => {
       const { payload, svg } = createQrSvg(content, {
         ...preset,
         logo,
         // What the generator does: error correction H as soon as there is a logo.
         errorCorrection: logo ? 'H' : 'M',
       });
-      expect(scan(svg, 1024), `${name}, ${content.type}`).toBe(payload);
-    }
+      expect(scan(svg, 1024)).toBe(payload);
+    });
   });
 });
 
@@ -195,20 +201,24 @@ describe('caption', () => {
 });
 
 describe.each(TEMPLATES.map((t) => [t.id, t] as const))('template %s', (_, template) => {
-  it('is dark on light and scans in its frame, with and without a logo', () => {
+  it('is dark on light', () => {
     expect(scanContrast(template.foreground, template.background).level).toBe('good');
     expect(scanContrast(template.eyeColor, template.background).level).toBe('good');
-    for (const content of [CONTENTS.url, CONTENTS.wifi, CONTENTS.vcard] as QrContent[]) {
-      for (const logo of [null, { src: LOGO, plate: true }]) {
-        const { payload, svg } = createQrSvg(content, {
-          ...template,
-          logo,
-          frame: { text: 'Scan for the menu', color: template.eyeColor },
-          errorCorrection: logo ? 'H' : 'M',
-        });
-        expect(scan(svg, 1024), `${content.type}, logo ${Boolean(logo)}`).toBe(payload);
-      }
-    }
+  });
+
+  describe.each([
+    ['without a logo', null],
+    ['with a logo', { src: LOGO, plate: true }],
+  ] as const)('in its frame, %s', (_, logo) => {
+    it.each(MAIN_CONTENTS)('scans with %s content', (_, content) => {
+      const { payload, svg } = createQrSvg(content, {
+        ...template,
+        logo,
+        frame: { text: 'Scan for the menu', color: template.eyeColor },
+        errorCorrection: logo ? 'H' : 'M',
+      });
+      expect(scan(svg, 1024)).toBe(payload);
+    });
   });
 });
 
