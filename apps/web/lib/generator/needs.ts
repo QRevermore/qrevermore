@@ -29,7 +29,9 @@ export const NEED_IDS = [
 /** Special days, in a group of their own. They are there all year: nothing depends on the date. */
 export const SEASON_IDS = ['valentine', 'ramadan', 'eid', 'holidays'] as const;
 export const GALLERY_IDS = [...NEED_IDS, ...SEASON_IDS] as const;
-export type NeedId = (typeof GALLERY_IDS)[number];
+/** Every need: the gallery's, and those that only a page of their own offers. */
+export const ALL_NEED_IDS = [...GALLERY_IDS, 'contact'] as const;
+export type NeedId = (typeof ALL_NEED_IDS)[number];
 
 /** What someone wants to make, with everything set but the content. */
 export interface Need {
@@ -90,6 +92,7 @@ export const NEEDS: Readonly<Record<NeedId, Need>> = {
     kit: 'stickers',
     page: '/social',
   },
+  contact: { type: 'vcard', look: 'ocean', cta: 'contact', kit: 'business-card', page: '/vcard' },
   valentine: {
     type: 'url',
     look: {
@@ -147,7 +150,7 @@ export const NEEDS: Readonly<Record<NeedId, Need>> = {
 /** The need a fragment names, if any. */
 export const needFromHash = (hash: string): NeedId | undefined =>
   hash.startsWith(NEED_PREFIX)
-    ? GALLERY_IDS.find((id) => id === hash.slice(NEED_PREFIX.length))
+    ? ALL_NEED_IDS.find((id) => id === hash.slice(NEED_PREFIX.length))
     : undefined;
 
 const lookOf = ({ look }: Need): Omit<Preset, 'id'> => {

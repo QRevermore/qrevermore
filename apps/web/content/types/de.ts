@@ -368,14 +368,14 @@ export const de: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Kostenloser QR-Code für Kalendertermine',
+      title: 'QR-Code für Veranstaltungen, kostenlos',
       description:
-        'Erstellen Sie einen QR-Code, der Ihren Termin in den Handykalender einträgt: Titel, Datum, Uhrzeit, Ort. Für Plakate, Einladungen und Tickets.',
-      h1: 'QR-Code für Kalendertermine',
+        'QR-Code für Ihre Veranstaltung: Termin im Kalender, Tickets, Programm oder Fotos der Gäste. Für Plakate und Einladungen. Kostenlos.',
+      h1: 'QR-Code für eine Veranstaltung',
       name: 'Termin-QR-Code',
       card: 'Trägt Ihren Termin in den Kalender ein.',
       intro:
-        'Ein Termin-QR-Code bietet an, Ihre Veranstaltung mit Datum, Uhrzeit, Ort und Details in den Kalender der scannenden Person einzutragen. So vergisst niemand den Termin.',
+        'Mit diesem Formular landet Ihre Veranstaltung beim Scannen im Kalender, mit Datum, Uhrzeit, Ort und Details. Für Tickets, Programm oder ein Fotoalbum nehmen Sie den Typ „Link“: Welcher wann passt, steht weiter unten.',
       how: {
         title: 'Wie erstelle ich einen QR-Code für einen Termin?',
         steps: [
@@ -475,7 +475,7 @@ export const de: TypePagesContent = {
       faq: [
         {
           q: 'Wo finde ich meine Place ID?',
-          a: 'Suchen Sie Ihr Unternehmen im Place ID Finder von Google: Die ID beginnt mit ChIJ. Sie können auch den Link „Nach Rezensionen fragen“ aus Ihrem Google-Unternehmensprofil nehmen.',
+          a: 'Suchen Sie Ihr Unternehmen im Place ID Finder von Google: Die ID beginnt mit ChIJ. Sie können auch den Rezensionslink aus Ihrem Unternehmensprofil einfügen: Die Schritte stehen auf dieser Seite.',
         },
         {
           q: 'Kann der Bewertungscode aufhören zu funktionieren?',

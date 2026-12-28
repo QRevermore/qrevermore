@@ -368,14 +368,14 @@ export const fr: TypePagesContent = {
       ],
     },
     event: {
-      title: 'QR code gratuit pour ajouter un événement',
+      title: 'QR code pour un événement, gratuit',
       description:
-        'Créez un QR code qui ajoute votre événement à l’agenda du téléphone : titre, date, heure, lieu. Pour affiches, invitations et billets. Gratuit.',
-      h1: 'QR code d’événement d’agenda',
+        'Créez le QR code de votre événement : date dans l’agenda, billetterie, programme ou photos des invités. Pour affiches et invitations. Gratuit.',
+      h1: 'QR code pour un événement',
       name: 'QR code d’événement',
       card: 'Ajouter votre événement à un agenda.',
       intro:
-        'Un QR code d’événement propose d’ajouter votre événement à l’agenda de la personne qui le scanne, avec sa date, son heure, son lieu et ses détails. Personne n’oublie la date.',
+        'Avec ce formulaire, la personne qui scanne ajoute l’événement à son agenda, avec la date, l’heure, le lieu et les détails. Pour la billetterie, le programme ou un album photo, prenez le type Lien : le choix est expliqué plus bas.',
       how: {
         title: 'Comment créer un QR code pour un événement ?',
         steps: [
@@ -475,7 +475,7 @@ export const fr: TypePagesContent = {
       faq: [
         {
           q: 'Où trouver mon identifiant de lieu ?',
-          a: 'Cherchez votre établissement dans l’outil Place ID Finder de Google : l’identifiant commence par ChIJ. Vous pouvez aussi utiliser le lien « Demander des avis » de votre fiche Google Business Profile.',
+          a: 'Cherchez votre établissement dans l’outil Place ID Finder de Google : l’identifiant commence par ChIJ. Vous pouvez aussi coller le lien d’avis de votre fiche d’établissement : les étapes sont sur cette page.',
         },
         {
           q: 'Le QR code d’avis peut-il cesser de marcher ?',

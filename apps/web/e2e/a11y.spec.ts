@@ -8,6 +8,8 @@ const pages = [
   '/wifi',
   '/ar/vcard',
   '/es/event',
+  '/fr/review',
+  '/whatsapp',
   '/qr-code-with-logo',
   '/ar/qr-code-with-logo',
   '/restaurant-menu-qr-code',

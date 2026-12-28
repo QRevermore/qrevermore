@@ -18,6 +18,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The WhatsApp, contact card, Google review and event pages say more: examples by place, a picture of the
+  result, which first message or details to choose, where to find the Google review link, and which type
+  to use for tickets, a program or photos.
 - The Portuguese texts say "QR code", the words people use in Brazil, instead of "código QR". The German
   contact card page speaks of "Kontaktdaten".
 

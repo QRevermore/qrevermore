@@ -4,6 +4,7 @@ import { CloudNotice } from '@/components/CloudNotice.tsx';
 import { Generator } from '@/components/generator/Generator.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { typePages } from '@/content/types/index.ts';
+import { typeMore } from '@/content/types/more/index.ts';
 import type { TypePage } from '@/content/types/types.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -12,6 +13,7 @@ import { breadcrumbs, faqPage, howTo, webApplication } from '@/lib/seo/jsonld.ts
 
 import { Faq } from './Faq.tsx';
 import { GuideLinks } from './GuideLinks.tsx';
+import { More } from './More.tsx';
 import { PageLink, type PagePath } from './PageLink.tsx';
 import { Section } from './Prose.tsx';
 import { type LandingSlug, TypeLinks } from './TypeLinks.tsx';
@@ -37,6 +39,8 @@ export async function LandingPage({
   const t = await getTranslations();
   const { ui } = typePages(locale);
   const path = `/${slug}`;
+  const more = typeMore(locale, slug);
+  const faq = [...page.faq, ...(more?.faq ?? [])];
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-4 py-6 sm:py-10">
@@ -44,7 +48,7 @@ export async function LandingPage({
         data={[
           webApplication(locale, path, `${BRAND.name}: ${page.h1}`, page.description),
           howTo(page.how.title, page.how.steps, locale, path),
-          faqPage(page.faq, locale),
+          faqPage(faq, locale),
           breadcrumbs(locale, [
             { name: ui.home, path: '/' },
             { name: page.name, path },
@@ -70,6 +74,7 @@ export async function LandingPage({
             ))}
           </ol>
         </Section>
+        {more && <More locale={locale} more={more} />}
         <Section id="tips" title={page.tips.title}>
           <ul className="flex list-disc flex-col gap-2 ps-5">
             {page.tips.items.map((tip) => (
@@ -78,7 +83,7 @@ export async function LandingPage({
           </ul>
           {guide && <PageLink locale={locale} href={guide} />}
         </Section>
-        <Faq title={ui.faqTitle} items={page.faq} />
+        <Faq title={ui.faqTitle} items={faq} />
         <GuideLinks locale={locale} />
         <TypeLinks locale={locale} current={slug} title={ui.otherTypes} />
       </div>

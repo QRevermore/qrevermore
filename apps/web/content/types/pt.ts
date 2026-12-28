@@ -368,14 +368,14 @@ export const pt: TypePagesContent = {
       ],
     },
     event: {
-      title: 'QR code grátis para adicionar um evento',
+      title: 'QR code para evento, grátis',
       description:
-        'Crie um QR code que adiciona seu evento à agenda do celular: título, data, hora, local. Para cartazes, convites e ingressos. Grátis.',
-      h1: 'QR code de evento na agenda',
+        'Crie o QR code do seu evento: data na agenda, ingressos, programação ou fotos dos convidados. Para cartazes e convites. Grátis, sem cadastro.',
+      h1: 'QR code para evento',
       name: 'QR code de evento',
       card: 'Adiciona seu evento à agenda.',
       intro:
-        'Um QR code de evento oferece adicionar seu evento à agenda de quem o lê, com data, hora, local e detalhes. Ninguém esquece a data.',
+        'Com este formulário, quem escaneia adiciona o evento à agenda, com data, hora, local e detalhes. Para ingressos, programação ou um álbum de fotos, use o tipo Link: veja mais abaixo qual escolher.',
       how: {
         title: 'Como faço um QR code para um evento?',
         steps: [
@@ -475,7 +475,7 @@ export const pt: TypePagesContent = {
       faq: [
         {
           q: 'Onde encontro o ID do meu local?',
-          a: 'Procure o seu negócio no Place ID Finder do Google: o ID começa com ChIJ. Você também pode usar o link “Pedir avaliações” do seu Perfil da Empresa no Google.',
+          a: 'Procure o seu negócio no Place ID Finder do Google: o ID começa com ChIJ. Você também pode colar o link de avaliação do seu Perfil da Empresa: o passo a passo está nesta página.',
         },
         {
           q: 'O código de avaliação pode parar de funcionar?',

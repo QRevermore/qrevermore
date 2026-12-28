@@ -368,14 +368,14 @@ export const tr: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Takvime etkinlik ekleyen ücretsiz QR kod',
+      title: 'Etkinlik için ücretsiz QR kod',
       description:
-        'Etkinliğinizi telefonun takvimine ekleyen QR kod oluşturun: ad, tarih, saat, yer. Afiş, davetiye ve biletler için. Ücretsiz ve gizli.',
-      h1: 'Takvim etkinliği için QR kod',
+        'Etkinliğiniz için QR kod oluşturun: takvimde tarih, bilet, program veya konuk fotoğrafları. Afiş ve davetiyeler için. Ücretsiz, üyeliksiz.',
+      h1: 'Etkinlik için QR kod',
       name: 'Etkinlik QR kodu',
       card: 'Etkinliğinizi takvime ekletin.',
       intro:
-        'Etkinlik QR kodu, etkinliğinizi tarihi, saati, yeri ve ayrıntılarıyla tarayan kişinin takvimine eklemeyi önerir. Kimse tarihi unutmaz.',
+        'Bu formla, kodu tarayan kişi etkinliği tarihi, saati, yeri ve ayrıntılarıyla takvimine ekler. Bilet, program veya fotoğraf albümü için Bağlantı türünü seçin: hangisinin ne zaman uygun olduğu aşağıda.',
       how: {
         title: 'Etkinlik için QR kod nasıl oluşturulur?',
         steps: [
@@ -475,7 +475,7 @@ export const tr: TypePagesContent = {
       faq: [
         {
           q: 'Place ID’mi nerede bulurum?',
-          a: 'İşletmenizi Google’ın Place ID Finder aracında arayın: kimlik ChIJ ile başlar. Google İşletme Profilinizdeki “Yorum iste” bağlantısını da kullanabilirsiniz.',
+          a: 'İşletmenizi Google’ın Place ID Finder aracında arayın: kimlik ChIJ ile başlar. İşletme Profilinizdeki yorum bağlantısını da yapıştırabilirsiniz: adımlar bu sayfada.',
         },
         {
           q: 'Yorum kodu çalışmayı durdurur mu?',
