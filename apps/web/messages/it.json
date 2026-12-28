@@ -421,7 +421,11 @@
           "trust": "Fiducia",
           "polaroid": "Polaroid",
           "stars": "Stelle",
-          "bubble": "Fumetto"
+          "bubble": "Fumetto",
+          "cup": "Bicchiere",
+          "ticket": "Biglietto",
+          "tag": "Etichetta",
+          "viewfinder": "Mirino"
         },
         "trustNote": "Link diretto, senza reindirizzamento",
         "trustAbout": "Mostra il vero indirizzo del link: si sa dove porta il codice prima di scansionarlo.",

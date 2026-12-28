@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Four more frames made for one use: Cup for cafés and menus, Ticket for events, Tag for shops and
+  offers, Viewfinder for posters and shop windows. The home gallery uses them for the menu, events,
+  forms and social media.
+
 ## [1.7.0] - 2026-12-23
 
 ### Added

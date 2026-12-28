@@ -42,7 +42,7 @@ describe.each(USE_FRAME_SHAPES)('%s frame', (shape) => {
   it.each(['#fde047', '#111827', '#ffffff', '#7f7f7f'])('stays readable in %s', (color) => {
     const scene = draw({ ...frame, color });
     expect(JSON.stringify(scene.items)).toContain(color);
-    // Trust and Polaroid write on white, the two others on the frame.
+    // Trust and Polaroid write on white, the others on the frame.
     const on = shape === 'trust' || shape === 'polaroid' ? '#ffffff' : color;
     for (const { fill } of texts(scene.items))
       expect(contrastRatio(fill, on)).toBeGreaterThanOrEqual(4);
@@ -54,6 +54,22 @@ it('shows the domain in the Trust frame, and nothing without one', () => {
   const lines = texts(draw({ ...frame, domain: 'qrevermore.com' }).items).map(({ text }) => text);
   expect(lines).toEqual(['qrevermore.com', 'Direct link,', 'no redirect']);
   expect(draw(frame)).toEqual(draw({ text: frame.text }));
+});
+
+it('cuts the hole of the tag through', () => {
+  const [body] = draw({ shape: 'tag', text: 'Hi', color: '#be185d' }).items;
+  // Drawn the other way round (sweep 1 on the left half, first): nonzero fill leaves it empty.
+  expect(body).toMatchObject({
+    kind: 'path',
+    fill: '#be185d',
+    d: expect.stringMatching(/ 0 1 1 /),
+  });
+});
+
+it('gives the viewfinder a label only when there is a text', () => {
+  const [plain, labelled] = ['', 'Scan me'].map((text) => draw({ shape: 'viewfinder', text }));
+  expect(plain?.height).toBe(plain?.width);
+  expect(labelled?.height).toBeGreaterThan(plain?.height ?? 0);
 });
 
 it('never hides the end of a long domain', () => {

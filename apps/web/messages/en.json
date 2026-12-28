@@ -421,7 +421,11 @@
           "trust": "Trust",
           "polaroid": "Polaroid",
           "stars": "Stars",
-          "bubble": "Bubble"
+          "bubble": "Bubble",
+          "cup": "Cup",
+          "ticket": "Ticket",
+          "tag": "Tag",
+          "viewfinder": "Viewfinder"
         },
         "trustNote": "Direct link, no redirect",
         "trustAbout": "Shows the real address of your link, so people know where the code leads before they scan it.",

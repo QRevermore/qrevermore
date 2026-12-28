@@ -290,8 +290,8 @@ test('frames made for one use: small previews, and Trust only for direct links',
   await openCustomize(page, 'Frame');
   await page.getByRole('checkbox', { name: 'Add a frame with a call to action' }).check();
   const frames = page.getByRole('group', { name: 'Shape' });
-  await expect(frames.getByRole('radio')).toHaveCount(6);
-  await expect(frames.locator('img')).toHaveCount(6);
+  await expect(frames.getByRole('radio')).toHaveCount(10);
+  await expect(frames.locator('img')).toHaveCount(10);
   const text = page.getByRole('textbox', { name: 'Frame text' });
   const svg = async () =>
     decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
@@ -301,6 +301,14 @@ test('frames made for one use: small previews, and Trust only for direct links',
   await expect(text).toHaveValue('Share your photos');
   await frames.getByRole('radio', { name: 'Stars' }).check();
   await expect(text).toHaveValue('Scan to leave a review');
+  await frames.getByRole('radio', { name: 'Cup' }).check();
+  await expect(text).toHaveValue('Scan for the menu');
+  await frames.getByRole('radio', { name: 'Ticket' }).check();
+  await expect(text).toHaveValue('Scan for the event');
+  await frames.getByRole('radio', { name: 'Tag', exact: true }).check();
+  await expect(text).toHaveValue('Scan to shop');
+  await frames.getByRole('radio', { name: 'Viewfinder' }).check();
+  await expect(text).toHaveValue('Scan me');
   await text.fill('Rate us');
   await frames.getByRole('radio', { name: 'Bubble' }).check();
   await expect(text).toHaveValue('Rate us');

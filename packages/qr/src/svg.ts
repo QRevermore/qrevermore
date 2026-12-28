@@ -88,7 +88,16 @@ export interface SvgOptions {
 }
 
 /** Frames made for one use, drawn by `@qrevermore/qr/frames`. */
-export const USE_FRAME_SHAPES = ['trust', 'polaroid', 'stars', 'bubble'] as const;
+export const USE_FRAME_SHAPES = [
+  'trust',
+  'polaroid',
+  'stars',
+  'bubble',
+  'cup',
+  'ticket',
+  'tag',
+  'viewfinder',
+] as const;
 export type UseFrameShape = (typeof USE_FRAME_SHAPES)[number];
 
 export const FRAME_SHAPES = ['round', ...USE_FRAME_SHAPES] as const;
