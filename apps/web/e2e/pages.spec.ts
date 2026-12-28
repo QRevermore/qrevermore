@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { STUDY_COMPLETE, STUDY_TOOLS } from '../content/study/index.ts';
+
 /** JSON-LD types of a page. */
 async function jsonLdTypes(html: string) {
   return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
@@ -216,6 +218,49 @@ test('the comparison sources and dates every fact about another product', async 
   ).toBeVisible();
   // No pictures of other products.
   await expect(page.getByRole('article').getByRole('img')).toHaveCount(0);
+});
+
+test('the study of trial codes shows its method, and no result before the test is over', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/free-trial-qr-codes');
+  const table = page.getByRole('region', { name: 'Results' });
+  const rows = table.getByRole('row');
+  await expect(rows).toHaveCount(STUDY_TOOLS.length + 1);
+  for (const { name } of STUDY_TOOLS)
+    await expect(table.getByRole('rowheader', { name })).toBeVisible();
+  await expect(page.getByText('We make QRevermore')).toBeVisible();
+  await expect(page.getByRole('link', { name: /@/ })).toHaveAttribute('href', /^mailto:/);
+  await expect(page.getByRole('article').getByRole('img')).toHaveCount(0);
+
+  // Only the table scrolls sideways, on a phone and from right to left too.
+  for (const path of ['/ar/free-trial-qr-codes', '/free-trial-qr-codes']) {
+    await page.goto(path);
+    const extra = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(extra, path).toBe(0);
+  }
+
+  const csv = await request.get('/free-trial-qr-codes.csv');
+  expect((await csv.text()).trim().split('\r\n')).toHaveLength(STUDY_TOOLS.length + 1);
+
+  // Indexable and linked only with its results.
+  const robots = page.locator('meta[name="robots"]');
+  // A test build is "noindex, nofollow" everywhere: the page's own rule is "noindex" alone.
+  if (STUDY_COMPLETE) await expect(robots).not.toHaveAttribute('content', 'noindex');
+  else await expect(robots).toHaveAttribute('content', 'noindex');
+  await expect(page.getByRole('note')).toHaveCount(STUDY_COMPLETE ? 0 : 1);
+  for (const path of ['/faq', '/free-qr-code-generators', '/guides/do-qr-codes-expire']) {
+    await page.goto(path);
+    const links = page.locator('main a[href$="/free-trial-qr-codes"]');
+    await expect(links).toHaveCount(STUDY_COMPLETE ? 1 : 0);
+  }
+  for (const path of ['/sitemap.xml', '/llms.txt']) {
+    const text = await (await request.get(path)).text();
+    expect(text.includes('/free-trial-qr-codes')).toBe(STUDY_COMPLETE);
+  }
 });
 
 test('the four fuller pages show their picture, and its link prepares the generator', async ({

@@ -7,6 +7,7 @@ import { PageLink } from '@/components/seo/PageLink.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { GUIDE_SLUGS, type GuideSlug, guides, GUIDES_UPDATED } from '@/content/guides/index.ts';
+import { STUDY_COMPLETE, STUDY_PATH } from '@/content/study/index.ts';
 import { typePages } from '@/content/types/index.ts';
 import { LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
@@ -100,6 +101,9 @@ export default async function GuidePage({ params }: PageProps<'/[locale]/guides/
           {section.href && <PageLink locale={locale} href={section.href} />}
         </Section>
       ))}
+      {STUDY_COMPLETE && slug === 'do-qr-codes-expire' && (
+        <PageLink locale={locale} href={STUDY_PATH} />
+      )}
       <Link
         href={guide.cta.type === 'url' ? '/' : `/${guide.cta.type}`}
         className="inline-flex min-h-12 items-center justify-center self-start rounded-(--radius-input) bg-accent px-5 font-semibold text-white hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

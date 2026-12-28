@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { STUDY_COMPLETE, STUDY_PATH } from '../../content/study/index.ts';
 import { LOCALE_CODES } from '../../i18n/config.ts';
 import { alternatesFor } from '../alternates.ts';
 import {
@@ -106,6 +107,7 @@ describe('hreflang and sitemap', () => {
       '/batch',
       '/faq',
       '/free-qr-code-generators',
+      ...(STUDY_COMPLETE ? [STUDY_PATH] : []),
       '/guides',
       '/guides/print-size',
       '/guides/colors',
@@ -135,7 +137,7 @@ describe('hreflang and sitemap', () => {
       ar: 'http://localhost:3000/ar',
       'x-default': 'http://localhost:3000/',
     });
-    expect(entries).toHaveLength(43 * LOCALE_CODES.length);
+    expect(entries).toHaveLength(paths.length * LOCALE_CODES.length);
     for (const entry of entries) expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

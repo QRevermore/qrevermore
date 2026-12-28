@@ -3,6 +3,7 @@ import { CONTENT_TYPES } from '@qrevermore/qr';
 import { COMPARE_PATH, comparePage } from '@/content/compare/index.ts';
 import { FAQ_PATH, faqGroups, faqUi } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
+import { STUDY_COMPLETE, STUDY_PATH, studyPage } from '@/content/study/index.ts';
 import { TOOL_SLUGS, toolPage } from '@/content/tools/index.ts';
 import { typePage } from '@/content/types/index.ts';
 import { DEFAULT_LOCALE } from '@/i18n/config.ts';
@@ -49,6 +50,9 @@ export function GET() {
       COMPARE_PATH,
       'QRevermore and six other generators, with sources and dates, and when to choose another tool',
     ),
+    ...(STUDY_COMPLETE
+      ? [link(studyPage(DEFAULT_LOCALE).h1, STUDY_PATH, studyPage(DEFAULT_LOCALE).description)]
+      : []),
     ...GUIDE_SLUGS.map((slug) => {
       const guide = guides(DEFAULT_LOCALE).guides[slug];
       return link(guide.h1, `/guides/${slug}`, guide.intro);

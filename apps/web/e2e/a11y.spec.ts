@@ -20,6 +20,8 @@ const pages = [
   '/faq',
   '/free-qr-code-generators',
   '/ar/free-qr-code-generators',
+  '/free-trial-qr-codes',
+  '/ar/free-trial-qr-codes',
   '/ar/faq',
   '/guides',
   '/guides/wifi-security',
