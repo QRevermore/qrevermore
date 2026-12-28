@@ -5,6 +5,7 @@ import { COMPARE_PATH, COMPARE_UPDATED } from '@/content/compare/index.ts';
 import { FAQ_PATH, FAQ_UPDATED } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, GUIDES_UPDATED } from '@/content/guides/index.ts';
 import { READER_PATH, READER_UPDATED } from '@/content/reader/index.ts';
+import { STUDY_COMPLETE, STUDY_PATH, STUDY_UPDATED } from '@/content/study/index.ts';
 import { TOOL_SLUGS, TOOLS_UPDATED } from '@/content/tools/index.ts';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 
@@ -44,6 +45,10 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
     { path: BATCH_PATH, locales: [...LOCALE_CODES], lastModified: BATCH_UPDATED },
     { path: FAQ_PATH, locales: [...LOCALE_CODES], lastModified: FAQ_UPDATED },
     { path: COMPARE_PATH, locales: [...LOCALE_CODES], lastModified: COMPARE_UPDATED },
+    // Not before its results: see `STUDY_COMPLETE`.
+    ...(STUDY_COMPLETE
+      ? [{ path: STUDY_PATH, locales: [...LOCALE_CODES], lastModified: STUDY_UPDATED }]
+      : []),
     { path: '/guides', locales: [...LOCALE_CODES], lastModified: GUIDES_UPDATED },
     ...GUIDE_SLUGS.map((slug) => ({
       path: `/guides/${slug}`,

@@ -6,6 +6,7 @@ import { PageLink } from '@/components/seo/PageLink.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { COMPARE_PATH, COMPARE_UPDATED, comparePage, PRODUCTS } from '@/content/compare/index.ts';
+import { STUDY_COMPLETE, STUDY_PATH } from '@/content/study/index.ts';
 import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
@@ -109,6 +110,7 @@ export default async function ComparePage({
             <li key={item}>{item}</li>
           ))}
         </ul>
+        {STUDY_COMPLETE && <PageLink locale={locale} href={STUDY_PATH} />}
       </Section>
       <Link
         href="/"

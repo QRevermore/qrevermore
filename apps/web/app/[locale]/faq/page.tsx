@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/JsonLd.tsx';
 import { PageLink } from '@/components/seo/PageLink.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { FAQ_PATH, faqGroups, faqUi } from '@/content/faq/index.ts';
+import { STUDY_COMPLETE, STUDY_PATH } from '@/content/study/index.ts';
 import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
@@ -73,6 +74,11 @@ export default async function FaqHubPage({ params }: PageProps<'/[locale]/faq'>)
                 </h3>
                 <p className="mt-1 text-pretty text-zinc-700 dark:text-zinc-300">{a}</p>
                 <PageLink locale={locale} href={href} />
+                {STUDY_COMPLETE && id === 'expire' && (
+                  <div>
+                    <PageLink locale={locale} href={STUDY_PATH} />
+                  </div>
+                )}
               </article>
             ))}
           </div>
