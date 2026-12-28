@@ -433,6 +433,10 @@
         "suggestions": "Llamada a la acción",
         "custom": "Tu propio texto",
         "text": "Texto del marco",
+        "secondLanguage": "Segundo idioma",
+        "oneLanguage": "Ninguno",
+        "secondText": "Texto en {language}",
+        "pairSmall": "Estos dos textos son largos: se verán muy pequeños junto al código. Acorta el más largo.",
         "color": "Color del marco",
         "cta": {
           "scanMe": "Escanéame",

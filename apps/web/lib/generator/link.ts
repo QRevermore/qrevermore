@@ -7,10 +7,13 @@ import {
   GRADIENT_TYPES,
   isPngSize,
   MAX_CAPTION,
+  MAX_FRAME_TEXT,
   PRESETS,
   type QrContentType,
   SOCIAL_NETWORKS,
 } from '@qrevermore/qr';
+
+import { LOCALE_CODES } from '../../i18n/config.ts';
 
 import {
   completeDesign,
@@ -98,12 +101,20 @@ export function decodeDesign(
   const color = (value: unknown) =>
     typeof value === 'string' ? (normalizeHex(value) ?? undefined) : undefined;
   const shape = oneOf(FRAME_SHAPES, (d.frame as { shape?: unknown } | null | undefined)?.shape);
+  const pair = (d.frame as { second?: { lang?: unknown; text?: unknown } } | null | undefined)
+    ?.second;
+  const lang = oneOf(LOCALE_CODES, pair?.lang);
+  const second =
+    lang && typeof pair?.text === 'string'
+      ? { lang, text: pair.text.slice(0, MAX_FRAME_TEXT) }
+      : undefined;
   const frame =
     d.frame &&
     typeof d.frame === 'object' &&
     typeof (d.frame as { text?: unknown }).text === 'string'
       ? {
           text: (d.frame as { text: string }).text,
+          ...(second ? { second } : {}),
           color: color((d.frame as { color?: unknown }).color) ?? null,
           ...(shape ? { shape } : {}),
         }

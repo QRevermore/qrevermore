@@ -152,6 +152,20 @@ describe.each(Object.entries(STYLES))('round trip, %s style', (_, style) => {
 });
 
 describe('round frame', () => {
+  it.each([undefined, 'qrevermore.com'])('scans in two languages, caption %s', (caption) => {
+    const { payload, svg } = createQrSvg(CONTENTS.vcard as QrContent, {
+      frame: { shape: 'round', text: 'Scan to leave a review', second: 'امسح لترك تقييم' },
+      ...(caption ? { caption } : {}),
+    });
+    expect(scan(svg, 1024)).toBe(payload);
+  });
+
+  it('scans in two languages in a rectangle', () => {
+    const frame = { text: 'Scan to leave a review', second: 'امسح لترك تقييم' };
+    const { payload, svg } = createQrSvg(CONTENTS.vcard as QrContent, { frame });
+    expect(scan(svg, 1024)).toBe(payload);
+  });
+
   it.each(Object.entries(CONTENTS))('%s scans back to its payload', (_, content) => {
     const frame = { text: 'Scan me', shape: 'round' } as const;
     const { payload, matrix, svg } = createQrSvg(content, { frame });
@@ -185,6 +199,13 @@ describe.each(USE_FRAME_SHAPES)('%s frame', (shape) => {
     // Six pixels per module is what the scan check draws.
     for (const size of [drawQr(matrix, options).width * 6, 1024])
       expect(scan(svg, size), String(size)).toBe(payload);
+  });
+
+  it.each([undefined, 'qrevermore.com'])('scans in two languages, caption %s', (caption) => {
+    const pair = { ...frame, text: 'Scannez pour laisser un avis', second: 'امسح لترك تقييم' };
+    const options = { frame: pair, quietZone: 2, ...(caption ? { caption } : {}) };
+    const { payload, matrix, svg } = createQrSvg(CONTENTS.vcard as QrContent, options);
+    expect(scan(svg, drawQr(matrix, options).width * 6)).toBe(payload);
   });
 
   // One test per pair of styles: a scan takes over half a second on a small CI machine.

@@ -6,6 +6,7 @@ import {
   drawQr,
   fontFamilyOf,
   FRAME_FONT,
+  isRightToLeft,
   type Paint,
   type Scene,
   type SceneItem,
@@ -756,6 +757,7 @@ export function browserPrintEnv(): PrintEnv {
       element.width = width;
       element.height = pixels * 2;
       context.font = font;
+      context.direction = isRightToLeft(text) ? 'rtl' : 'ltr';
       context.textAlign = 'center';
       context.textBaseline = 'middle';
       context.fillStyle = '#000';

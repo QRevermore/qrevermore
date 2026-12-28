@@ -372,8 +372,14 @@ describe('Swiss QR-bill', () => {
 
 it.each(USE_FRAME_SHAPES)('writes the %s frame in PDF and EPS', async (shape) => {
   registerFrames(USE_FRAMES);
-  const frame = { shape, text: 'Direct', domain: 'qrevermore.com', color: '#7c2d12' };
-  const words = shape === 'trust' ? ['(qrevermore.com)', '(Direct)'] : ['(Direct)'];
+  const frame = {
+    shape,
+    text: 'Direct',
+    second: 'Directo',
+    domain: 'qrevermore.com',
+    color: '#7c2d12',
+  };
+  const words = [...(shape === 'trust' ? ['(qrevermore.com)'] : []), '(Direct)', '(Directo)'];
   const eps = Buffer.from(await renderEps(matrix, { frame }, env)).toString('latin1');
   const pdf = Buffer.from(await renderPdf(matrix, { frame }, env));
   const streams: string[] = [];

@@ -433,6 +433,10 @@
         "suggestions": "Call to action",
         "custom": "Your own text",
         "text": "Frame text",
+        "secondLanguage": "Second language",
+        "oneLanguage": "None",
+        "secondText": "Text in {language}",
+        "pairSmall": "These two texts are long: they will be very small next to the code. Shorten the longer one.",
         "color": "Frame color",
         "cta": {
           "scanMe": "Scan me",

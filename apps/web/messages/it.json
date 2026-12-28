@@ -433,6 +433,10 @@
         "suggestions": "Invito all’azione",
         "custom": "Il tuo testo",
         "text": "Testo della cornice",
+        "secondLanguage": "Seconda lingua",
+        "oneLanguage": "Nessuna",
+        "secondText": "Testo in {language}",
+        "pairSmall": "Questi due testi sono lunghi: saranno molto piccoli accanto al codice. Accorcia il più lungo.",
         "color": "Colore della cornice",
         "cta": {
           "scanMe": "Scansionami",

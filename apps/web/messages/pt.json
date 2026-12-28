@@ -433,6 +433,10 @@
         "suggestions": "Chamada para ação",
         "custom": "Seu próprio texto",
         "text": "Texto da moldura",
+        "secondLanguage": "Segundo idioma",
+        "oneLanguage": "Nenhum",
+        "secondText": "Texto em {language}",
+        "pairSmall": "Estes dois textos são longos: vão ficar muito pequenos ao lado do código. Encurte o maior.",
         "color": "Cor da moldura",
         "cta": {
           "scanMe": "Escaneie",

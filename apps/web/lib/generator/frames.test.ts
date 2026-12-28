@@ -1,6 +1,9 @@
 import { FRAME_SHAPES } from '@qrevermore/qr';
 import { describe, expect, it } from 'vitest';
 
+import { LOCALE_CODES } from '@/i18n/config.ts';
+import { loadMessages } from '@/i18n/messages.ts';
+
 import { type Design, DEFAULT_DESIGN, svgOptionsOf } from './design.ts';
 import { loadFrames, needsFrames, shownDesign } from './frames.ts';
 import { decodeDesign, encodeDesign } from './link.ts';
@@ -57,13 +60,58 @@ describe('shownDesign', () => {
   });
 });
 
+it('keeps both languages while the frames load', () => {
+  const second = { lang: 'ar', text: 'امسحني' } as const;
+  const design = { ...DEFAULT_DESIGN, frame: { text: 'Scan me', second, color: null } };
+  const cup: Design = { ...design, frame: { ...design.frame, shape: 'cup' } };
+  expect(shownDesign(cup, null, null).frame).toEqual(design.frame);
+  expect(svgOptionsOf(cup).frame).toMatchObject({ text: 'Scan me', second: 'امسحني' });
+});
+
+it('says when two texts are too long to read, and never for the ready-made ones', async () => {
+  const { pairIsSmall } = await loadFrames();
+  const small = (text: string, second: string, shape?: (typeof FRAME_SHAPES)[number]) =>
+    pairIsSmall({
+      ...DEFAULT_DESIGN,
+      frame: {
+        text,
+        second: { lang: 'fr', text: second },
+        color: null,
+        ...(shape ? { shape } : {}),
+      },
+    });
+  const messages = await Promise.all(LOCALE_CODES.map(loadMessages));
+  const ctas = messages.flatMap((m) => Object.values(m.generator.customize.frame.cta));
+  const longest = ctas.sort((a, b) => b.length - a.length).slice(0, 2) as [string, string];
+  for (const shape of [undefined, ...FRAME_SHAPES.filter((id) => id !== 'trust')]) {
+    expect(small(...longest, shape), shape).toBe(false);
+    // Along the ring of a round frame, forty letters still have room.
+    expect(small('Scan me', 'W'.repeat(40), shape), shape).toBe(shape !== 'round');
+    expect(small('Scan me', '', shape)).toBe(false);
+  }
+});
+
 it.each(FRAME_SHAPES)('the %s frame survives design links and saved styles', (shape) => {
   const design = withFrame(shape);
+  if (design.frame) design.frame.second = { lang: 'ar', text: 'رابط مباشر' };
   expect(decodeDesign(encodeDesign({ ...INITIAL_STATE, design }))?.design.frame).toEqual(
     design.frame,
   );
   const styles = parseStyles(JSON.stringify(addStyle([], design, 'a')));
   expect(styles[0]?.design.frame).toEqual(design.frame);
+});
+
+it('ignores a second language it does not know, and cuts a text that is too long', () => {
+  const read = (second: unknown) =>
+    decodeDesign(
+      encodeDesign({
+        ...INITIAL_STATE,
+        design: { ...DEFAULT_DESIGN, frame: { text: 'Hi', color: null, second } } as Design,
+      }),
+    )?.design.frame;
+  for (const second of [null, 'fr', { lang: 'xx', text: 'Hi' }, { lang: 'fr' }])
+    expect(read(second)).toEqual({ text: 'Hi', color: null });
+  expect(read({ lang: 'fr', text: 'a'.repeat(90) })?.second?.text).toHaveLength(40);
 });
 
 it('ignores a shape it does not know', () => {

@@ -114,6 +114,8 @@ export interface FrameOptions {
   domain?: string;
   /** Call to action, up to 40 characters; an empty text draws the frame without a band. */
   text: string;
+  /** The same in another language, on its own line; up to 40 characters. */
+  second?: string;
   /** Frame color; the dots' color when not set. */
   color?: string;
 }
@@ -132,6 +134,8 @@ export interface FrameParts {
   /** The frame's color. */
   color: string;
   text: string;
+  /** The second language, or an empty text. */
+  second: string;
   domain: string;
 }
 
@@ -154,6 +158,66 @@ export const FRAME_FONT =
 
 export const fontFamilyOf = (item: { font?: 'helvetica' }) =>
   item.font ? "Helvetica, Arial, 'Liberation Sans', sans-serif" : FRAME_FONT;
+
+/** Whether a line starts with a letter written from right to left. */
+export const isRightToLeft = (text: string) =>
+  /^[^\p{L}]*[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/u.test(text);
+
+/** The text on two lines, split at the space that leaves them closest in length. */
+export function halves(text: string): string[] {
+  const cuts = [...text.matchAll(/ /g)].map((match) => match.index);
+  if (!cuts.length) return [text];
+  const far = (cut: number) => Math.abs(cut - text.length / 2);
+  const cut = cuts.reduce((best, at) => (far(at) < far(best) ? at : best));
+  return [text.slice(0, cut), text.slice(cut + 1)];
+}
+
+/** About 0.6 em per character in a bold sans. */
+export const EM = 0.6;
+
+/** Space between the lines of a frame, and more between two languages, in ems. */
+export const LINE = 1.2;
+const GAP = 0.35;
+
+/** Where a text goes: centered on (x, y), as large as the box and `max` allow. */
+export interface TextBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  max: number;
+}
+
+/**
+ * Two calls to action, one above the other in the same size. Each takes a second line when that
+ * makes both larger; the more lines there are, the smaller `max` gets, down to three quarters.
+ */
+export function pairLines(first: string, second: string, width: number, max: number) {
+  const ways = [first, second].map((text) => [[text], halves(text)]);
+  let best = { lines: [first, second], size: 0, firstLines: 1 };
+  for (const a of ways[0] ?? [])
+    for (const b of ways[1] ?? []) {
+      const lines = [...a, ...b];
+      const longest = Math.max(...lines.map((line) => [...line].length));
+      const size = Math.min(max * (1.25 - lines.length / 8), width / (longest * EM));
+      if (size > best.size + 1e-9) best = { lines, size, firstLines: a.length };
+    }
+  return { ...best, height: (best.lines.length * LINE + GAP) * best.size };
+}
+
+/** Draws `pairLines` in a box. */
+export function drawPair(first: string, second: string, box: TextBox, fill: string): SceneItem[] {
+  const { lines, size: wanted, height, firstLines } = pairLines(first, second, box.width, box.max);
+  const size = Math.min(wanted, (wanted * box.height) / height);
+  return lines.map((text, i) => ({
+    kind: 'text',
+    x: box.x,
+    y: box.y + ((i - (lines.length - 1) / 2) * LINE + (i < firstLines ? -GAP : GAP) / 2) * size,
+    size,
+    text,
+    fill,
+  }));
+}
 
 /** A flat color or a two-stop gradient, in the drawing's coordinates. */
 export type Paint =
@@ -405,10 +469,14 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
     y + 1 > logo.y - margin &&
     y < logo.y + logo.side + margin;
 
-  const text = (options.frame?.text ?? '').trim().slice(0, MAX_FRAME_TEXT);
+  const [text = '', second = ''] = [options.frame?.text, options.frame?.second]
+    .map((value) => (value ?? '').trim().slice(0, MAX_FRAME_TEXT))
+    .filter(Boolean);
   const caption = (options.caption ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_CAPTION);
   const round =
-    options.frame?.shape === 'round' ? roundLayout(size, quiet, Boolean(text || caption)) : null;
+    options.frame?.shape === 'round'
+      ? roundLayout(size, quiet, second && caption ? 3 : text || caption ? 2 : 0)
+      : null;
 
   const dark = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < size && y < size
@@ -564,17 +632,26 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
       { kind: 'path', d: circle(c, c, inner), fill: card },
       { kind: 'group', dx: c - total / 2, dy: c - total / 2, items: code },
     ];
-    // The call to action along the bottom, the caption along the top, each on less than half.
-    const line = (value: string, max: number, top: boolean) => {
+    // The call to action along the bottom, the caption or the second language along the top, each on
+    // less than half. With all three, both languages are at the bottom, on a wider ring.
+    const line = (value: string, max: number, top: boolean, at = 0.5) => {
       if (!value) return;
-      const length = Math.PI * 0.85 * (inner + ring / 2);
+      const middle = inner + ring * at;
+      const length = Math.PI * 0.85 * middle;
       const size = Math.min(ring * max, length / ([...value].length * 0.62));
       // Letters stand on the outer side at the bottom and on the inner side at the top.
-      const r = inner + ring / 2 + (top ? -0.35 : 0.35) * size;
+      const r = middle + (top ? -0.35 : 0.35) * size;
       items.push({ kind: 'arc', cx: c, cy: c, r, top, size, text: value, fill: card });
     };
-    line(text, 0.58, false);
-    line(caption, 0.4, true);
+    if (second && caption) {
+      line(text, 0.32, false, 0.28);
+      line(second, 0.32, false, 0.7);
+      line(caption, 0.24, true);
+    } else {
+      line(text, 0.58, false);
+      line(second, 0.58, true);
+      line(caption, 0.4, true);
+    }
     const at = c - size / 2;
     return { width, height: width, items, crisp: false, code: { x: at, y: at, size } };
   }
@@ -620,14 +697,17 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
           card: background ?? '#ffffff',
           color: frameColor,
           text,
+          second,
           domain: options.frame.domain ?? '',
         })
       : null;
   if (framed) return { ...framed, crisp: false };
 
   const border = 1.5;
-  const band = text ? Math.max(5, total * 0.2) : 0;
   const width = total + border * 2;
+  const words = { width: width * 0.88, max: total * 0.092 };
+  const lines = second ? pairLines(text, second, words.width, words.max).height : 0;
+  const band = text ? Math.max(5, total * 0.2, lines * 1.3) : 0;
   const height = codeHeight + border * 2 + band;
   // The code sits on a light card inside the frame, even with a transparent background.
   const card = background ?? '#ffffff';
@@ -639,14 +719,9 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
     { kind: 'group', dx: border, dy: border, items: code },
   ];
   if (text) {
-    items.push({
-      kind: 'text',
-      x: width / 2,
-      y: codeHeight + border * 2 + band / 2 - border / 2,
-      size: fontSize,
-      text,
-      fill: card,
-    });
+    const [x, y] = [width / 2, codeHeight + border * 2 + band / 2 - border / 2];
+    if (second) items.push(...drawPair(text, second, { x, y, height: lines, ...words }, card));
+    else items.push({ kind: 'text', x, y, size: fontSize, text, fill: card });
   }
   const at = quiet + border;
   return { width, height, items, crisp, code: { x: at, y: at, size } };
@@ -673,6 +748,9 @@ function svgFill(paint: Paint, defs: string[]): string {
   return `url(#${id})`;
 }
 
+/** Puts words of another script, digits and punctuation in their place in a right-to-left line. */
+const direction = (text: string) => (isRightToLeft(text) ? ' direction="rtl"' : '');
+
 function svgItems(items: SceneItem[], defs: string[]): string {
   return items
     .map((item) => {
@@ -684,14 +762,14 @@ function svgItems(items: SceneItem[], defs: string[]): string {
         case 'image':
           return `<image href="${item.src}" x="${n(item.x)}" y="${n(item.y)}" width="${n(item.width)}" height="${n(item.height)}" preserveAspectRatio="xMidYMid meet"/>`;
         case 'text':
-          return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${fontFamilyOf(item)}" font-size="${n(item.size)}" font-weight="${item.weight ?? 700}" text-anchor="${item.align ?? 'middle'}" dominant-baseline="central">${escapeXml(item.text)}</text>`;
+          return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${fontFamilyOf(item)}" font-size="${n(item.size)}" font-weight="${item.weight ?? 700}" text-anchor="${item.align ?? 'middle'}"${item.align ? '' : direction(item.text)} dominant-baseline="central">${escapeXml(item.text)}</text>`;
         case 'arc': {
           const id = `qr-arc-${defs.length + 1}`;
           const { cx, cy, r } = item;
           defs.push(
             `<path id="${id}" d="M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 0 ${item.top ? 1 : 0} ${n(2 * r)} 0"/>`,
           );
-          return `<text fill="${item.fill}" font-family="${FRAME_FONT}" font-size="${n(item.size)}" font-weight="700" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${escapeXml(item.text)}</textPath></text>`;
+          return `<text fill="${item.fill}" font-family="${FRAME_FONT}" font-size="${n(item.size)}" font-weight="700" text-anchor="middle"${direction(item.text)}><textPath href="#${id}" startOffset="50%">${escapeXml(item.text)}</textPath></text>`;
         }
         case 'group':
           return `<g transform="${groupTransform(item)}">${svgItems(item.items, defs)}</g>`;

@@ -281,6 +281,59 @@ test('the design options are open on large screens and closed on phones', async 
   await expect(panel).toBeVisible({ visible: isMobile });
 });
 
+test('a frame in two languages', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('https://example.com/menu');
+  await openCustomize(page, 'Frame');
+  await page.getByRole('checkbox', { name: 'Add a frame with a call to action' }).check();
+  const language = page.getByLabel('Second language');
+  await expect(language).toHaveValue('');
+  // The page's own language is the first line.
+  await expect(language.locator('option[value="en"]')).toHaveCount(0);
+  await expect(language.locator('option')).toHaveCount(9);
+  const lines = async () =>
+    [
+      ...decodeURIComponent(
+        (await page.getByTestId('qr-preview').getAttribute('src')) ?? '',
+      ).matchAll(/>([^<]+)<\/text>/g),
+    ].map((match) => match[1]);
+
+  // Ready-made texts come with their translation, and so do those of the frames.
+  await language.selectOption('ar');
+  await expect.poll(lines).toEqual(['Scan me', 'امسحني']);
+  await page.getByLabel('Call to action', { exact: true }).selectOption('menu');
+  await expect.poll(lines).toEqual(['Scan for the menu', 'امسح لعرض القائمة']);
+  const frames = page.getByRole('group', { name: 'Shape' });
+  await frames.getByRole('radio', { name: 'Trust' }).check();
+  await expect
+    .poll(async () => (await lines()).join(' '))
+    .toContain('Direct link, no redirect رابط مباشر بلا إعادة توجيه');
+  await frames.getByRole('radio', { name: 'Stars' }).check();
+  await language.selectOption('fr');
+  await expect
+    .poll(async () => (await lines()).join(' '))
+    .toContain('Scannez pour laisser un avis');
+
+  // A text typed by hand has its own field for the other language.
+  await page.getByRole('textbox', { name: 'Frame text' }).fill('Our menu');
+  await language.selectOption('es');
+  const second = page.getByRole('textbox', { name: 'Text in Español' });
+  await expect(second).toHaveValue('');
+  await second.fill('Nuestra carta');
+  await expect.poll(lines).toEqual(['Our menu', 'Nuestra carta']);
+  await expect(page.getByText('These two texts are long')).toHaveCount(0);
+  await second.fill('Donaudampfschifffahrtsgesellschaftskarte');
+  await expect(page.getByText('These two texts are long')).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(results.violations).toEqual([]);
+  await second.fill('Nuestra carta');
+  expect((await readFile(await (await downloadPng(page)).path())).length).toBeGreaterThan(1000);
+
+  await language.selectOption('');
+  await expect(second).toHaveCount(0);
+  await expect.poll(lines).toEqual(['Our menu']);
+});
+
 test('frames made for one use: small previews, and Trust only for direct links', async ({
   page,
 }) => {

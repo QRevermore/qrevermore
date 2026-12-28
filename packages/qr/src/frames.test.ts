@@ -7,6 +7,7 @@ import {
   drawQr,
   type FrameOptions,
   registerFrames,
+  renderSvg,
   type SceneItem,
   USE_FRAME_SHAPES,
 } from './svg.ts';
@@ -47,6 +48,60 @@ describe.each(USE_FRAME_SHAPES)('%s frame', (shape) => {
     for (const { fill } of texts(scene.items))
       expect(contrastRatio(fill, on)).toBeGreaterThanOrEqual(4);
   });
+});
+
+describe.each([undefined, 'round', ...USE_FRAME_SHAPES] as const)('two languages, %s', (shape) => {
+  beforeAll(() => registerFrames(USE_FRAMES));
+  const frame = { ...(shape ? { shape } : {}), domain: 'qrevermore.com' };
+  const words = (options: FrameOptions, more = {}) =>
+    draw(options, more).items.flatMap((item) =>
+      item.kind === 'text' || item.kind === 'arc' ? [item] : [],
+    );
+
+  it.each([
+    ['Scan me', 'امسحني'],
+    ['Scansiona e lascia una recensione', 'Escanea para guardar mi contacto'],
+    ['W'.repeat(40), 'Mostrador de la recepción del hotel azul'],
+  ])('keeps both lines whole: %s / %s', (text, second) => {
+    const scene = draw({ ...frame, text, second });
+    const lines = words({ ...frame, text, second });
+    const said = lines.map((line) => line.text).join(' ');
+    expect(said).toContain(text);
+    expect(said).toContain(second);
+    const { y = 0, size = 0 } = scene.code ?? {};
+    const texts = lines.filter((line) => line.kind === 'text');
+    texts.forEach((line, i) => {
+      expect(line.y - line.size / 2).toBeGreaterThanOrEqual(y + size + 3);
+      expect(line.y + line.size / 2).toBeLessThanOrEqual(scene.height);
+      expect(line.size * 0.58 * [...line.text].length).toBeLessThanOrEqual(scene.width);
+      const above = texts[i - 1];
+      if (above) expect(line.y - above.y).toBeGreaterThan((line.size + above.size) / 2);
+    });
+  });
+
+  it('draws one line when the other is empty', () => {
+    const one = draw({ ...frame, text: 'Hi' });
+    expect(draw({ ...frame, text: 'Hi', second: ' ' })).toEqual(one);
+    expect(draw({ ...frame, text: '', second: 'Hi' })).toEqual(one);
+  });
+
+  it('keeps the caption too', () => {
+    const lines = words(
+      { ...frame, text: 'Scan me', second: 'Scannez-moi' },
+      { caption: 'My link' },
+    );
+    const nested = JSON.stringify(draw({ ...frame, text: 'Hi' }, { caption: 'My link' }).items);
+    expect(nested).toContain('My link');
+    expect(lines.map((line) => line.text)).toEqual(
+      expect.arrayContaining(['Scan me', 'Scannez-moi']),
+    );
+  });
+});
+
+it('sets the direction of each line', () => {
+  const svg = renderSvg(matrix, { frame: { text: 'Scan me', second: '«امسح Wi-Fi»' } });
+  expect(svg).toMatch(/<text (?![^>]*rtl)[^>]*>Scan me</);
+  expect(svg).toMatch(/<text [^>]*direction="rtl"[^>]*>«امسح Wi-Fi»</);
 });
 
 it('shows the domain in the Trust frame, and nothing without one', () => {

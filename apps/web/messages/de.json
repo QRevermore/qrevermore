@@ -433,6 +433,10 @@
         "suggestions": "Handlungsaufforderung",
         "custom": "Eigener Text",
         "text": "Rahmentext",
+        "secondLanguage": "Zweite Sprache",
+        "oneLanguage": "Keine",
+        "secondText": "Text auf {language}",
+        "pairSmall": "Diese beiden Texte sind lang und erscheinen neben dem Code sehr klein. Kürzen Sie den längeren.",
         "color": "Rahmenfarbe",
         "cta": {
           "scanMe": "Scan mich",

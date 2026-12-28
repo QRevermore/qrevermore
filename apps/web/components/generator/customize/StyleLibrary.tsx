@@ -28,7 +28,7 @@ const thumbnail = (saved: Design, frames: FrameModule | null) => {
       quietZone: 2,
       caption: null,
       // The frame's outline only: its text would be too small to read.
-      frame: design.frame ? { ...svgOptionsOf(design).frame, text: '' } : null,
+      frame: design.frame ? { ...svgOptionsOf(design).frame, text: '', second: '' } : null,
     }),
   )}`;
 };
