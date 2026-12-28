@@ -421,7 +421,11 @@
           "trust": "Vertrouwen",
           "polaroid": "Polaroid",
           "stars": "Sterren",
-          "bubble": "Tekstballon"
+          "bubble": "Tekstballon",
+          "cup": "Beker",
+          "ticket": "Ticket",
+          "tag": "Prijskaartje",
+          "viewfinder": "Zoeker"
         },
         "trustNote": "Directe link, geen omleiding",
         "trustAbout": "Toont het echte adres van je link, zodat mensen vóór het scannen weten waar de code heen gaat.",

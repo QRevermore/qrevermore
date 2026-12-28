@@ -46,6 +46,7 @@ export const NEEDS: Readonly<Record<NeedId, Need>> = {
   menu: {
     type: 'url',
     look: 'restaurant',
+    shape: 'cup',
     cta: 'menu',
     kit: 'table-tent',
     page: '/restaurant-menu-qr-code',
@@ -67,10 +68,24 @@ export const NEEDS: Readonly<Record<NeedId, Need>> = {
     page: '/whatsapp',
   },
   wedding: { type: 'url', look: 'salon', shape: 'polaroid', cta: 'photos', kit: 'table-tent' },
-  event: { type: 'event', look: 'event', cta: 'event', kit: 'table-tent', page: '/event' },
+  event: {
+    type: 'event',
+    look: 'event',
+    shape: 'ticket',
+    cta: 'event',
+    kit: 'table-tent',
+    page: '/event',
+  },
   wifi: { type: 'wifi', look: 'hotel', cta: 'wifi', kit: 'wifi-card', page: '/wifi' },
-  form: { type: 'url', look: 'realEstate', cta: 'answer', kit: 'table-tent' },
-  social: { type: 'social', look: 'shop', cta: 'follow', kit: 'stickers', page: '/social' },
+  form: { type: 'url', look: 'realEstate', shape: 'viewfinder', cta: 'answer', kit: 'table-tent' },
+  social: {
+    type: 'social',
+    look: 'shop',
+    shape: 'viewfinder',
+    cta: 'follow',
+    kit: 'stickers',
+    page: '/social',
+  },
 };
 
 /** The need a fragment names, if any. */

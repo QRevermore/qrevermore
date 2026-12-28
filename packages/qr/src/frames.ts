@@ -1,6 +1,7 @@
 import { contrastRatio } from './color.ts';
 import {
   circle,
+  circleReversed,
   type FrameDrawer,
   type FrameParts,
   n,
@@ -10,8 +11,8 @@ import {
 } from './svg.ts';
 
 /**
- * Frames made for one use: Trust (the link's real domain), Polaroid, Stars and Bubble. Apart from
- * the engine so that apps load them on demand: `registerFrames(USE_FRAMES)` turns them on.
+ * Frames made for one use: Trust (the link's real domain), Polaroid, Stars, Bubble, Cup, Ticket,
+ * Tag and Viewfinder. Apart from the engine so that apps load them on demand: `registerFrames(USE_FRAMES)` turns them on.
  * Every border is a whole number of modules, so the code stays on whole pixels in images.
  */
 
@@ -311,4 +312,213 @@ const bubble: FrameDrawer = (parts) => {
   };
 };
 
-export const USE_FRAMES: Record<UseFrameShape, FrameDrawer> = { trust, polaroid, stars, bubble };
+/** A takeaway cup under its lid, for cafés and menus. */
+const cup: FrameDrawer = (parts) => {
+  const { size, card, color, text, total } = parts;
+  const box = codeBox(parts);
+  const border = 2;
+  /** How much narrower each side gets from the top of the cup to its bottom. */
+  const taper = Math.max(2, Math.round(total * 0.07));
+  /** How far the lid sticks out. */
+  const rim = 1;
+  const x = rim + taper + border;
+  const width = box.width + 2 * x;
+  const lid = Math.max(3, Math.round(total * 0.09));
+  // The lid, its rim and a thin gap: the cup starts on a whole module.
+  const top = lid + 3;
+  const y = top + border;
+  const band = text ? Math.max(5, total * 0.2) : 0;
+  const bottom = y + box.height + band + border;
+  const height = bottom - top;
+  const r = 2;
+  // Where the sides are when the lower corners start to round.
+  const side = (taper * (height - r)) / height;
+  return {
+    width,
+    height: bottom,
+    items: [
+      path(
+        `M${n(taper + 2)} 0h${n(width - 2 * taper - 4)}a1.5 1.5 0 0 1 1.5 1.2l0.8 ${n(lid - 1.2)}` +
+          `h${n(-(width - 2 * taper + 0.6))}l0.8 ${n(1.2 - lid)}a1.5 1.5 0 0 1 1.5 -1.2z` +
+          roundedRect(0, lid - 0.1, width, 2.4, 1),
+        color,
+      ),
+      path(
+        `M${n(rim)} ${n(top)}H${n(width - rim)}L${n(width - rim - side)} ${n(bottom - r)}` +
+          `a${r} ${r} 0 0 1 ${n(-r)} ${r}H${n(rim + side + r)}a${r} ${r} 0 0 1 ${n(-r)} ${n(-r)}z`,
+        color,
+      ),
+      path(roundedRect(x, y, box.width, box.height, 1.5), card),
+      box.at(x, y),
+      ...callToAction(
+        text,
+        {
+          x: width / 2,
+          y: y + box.height + (band + border) / 2,
+          width: box.width * 0.92,
+          height: band * 0.85,
+          max: total * 0.092,
+        },
+        readable(card, color),
+      ),
+    ],
+    code: box.first(x, y, size),
+  };
+};
+
+/** An admission ticket: a notch on each side and a tear line above its stub, for events. */
+const ticket: FrameDrawer = (parts) => {
+  const { size, card, color, text, total } = parts;
+  const box = codeBox(parts);
+  const border = 2;
+  const width = box.width + 2 * border;
+  const notch = Math.max(1.5, total * 0.055);
+  const tear = border + box.height + notch + 0.5;
+  const stub = notch + Math.max(4, total * (text ? 0.2 : 0.08));
+  const height = tear + stub;
+  const r = 2;
+  const corner = (dx: number, dy: number) => `a${r} ${r} 0 0 1 ${dx} ${dy}`;
+  const bite = (dy: number) => `a${n(notch)} ${n(notch)} 0 0 0 0 ${n(dy)}`;
+  // Dashes between the notches, with the same space at both ends.
+  const [dash, space] = [1.4, 1];
+  const line = width - 2 * notch - 2 * space;
+  const count = Math.floor((line + space) / (dash + space));
+  const start = (width - count * dash - (count - 1) * space) / 2;
+  const dashes = Array.from({ length: count }, (_, i) =>
+    roundedRect(start + i * (dash + space), tear - 0.2, dash, 0.4, 0),
+  );
+  return {
+    width,
+    height,
+    items: [
+      path(
+        `M${r} 0H${n(width - r)}${corner(r, r)}V${n(tear - notch)}${bite(2 * notch)}V${n(height - r)}` +
+          `${corner(-r, r)}H${r}${corner(-r, -r)}V${n(tear + notch)}${bite(-2 * notch)}V${r}${corner(r, -r)}z`,
+        color,
+      ),
+      path(dashes.join(''), readable(card, color)),
+      path(roundedRect(border, border, box.width, box.height, 1), card),
+      box.at(border, border),
+      ...callToAction(
+        text,
+        {
+          x: width / 2,
+          y: tear + stub / 2,
+          width: (width - 2 * notch) * 0.94,
+          height: (stub - 0.8) * 0.8,
+          max: total * 0.092,
+        },
+        readable(card, color),
+      ),
+    ],
+    code: box.first(border, border, size),
+  };
+};
+
+/** A price tag with cut corners and the hole for its string, for shops and offers. */
+const tag: FrameDrawer = (parts) => {
+  const { size, card, color, text, total } = parts;
+  const box = codeBox(parts);
+  const border = 2;
+  const width = box.width + 2 * border;
+  const top = Math.max(7, Math.round(total * 0.22));
+  const cut = top + 1;
+  const hole = Math.max(1.2, total * 0.04);
+  const at = top * 0.48;
+  const band = text ? Math.max(5, total * 0.2) : 0;
+  const height = top + box.height + (band || border);
+  const r = 2.5;
+  return {
+    width,
+    height,
+    items: [
+      // The hole is cut through: what is behind the tag shows.
+      path(
+        `M${n(cut)} 0H${n(width - cut)}L${n(width)} ${n(cut)}V${n(height - r)}a${r} ${r} 0 0 1 ${-r} ${r}` +
+          `H${r}a${r} ${r} 0 0 1 ${-r} ${-r}V${n(cut)}z` +
+          circleReversed(width / 2, at, hole),
+        color,
+      ),
+      path(
+        circle(width / 2, at, hole * 1.6) + circleReversed(width / 2, at, hole),
+        readable(card, color),
+      ),
+      path(roundedRect(border, top, box.width, box.height, 1.5), card),
+      box.at(border, top),
+      ...callToAction(
+        text,
+        {
+          x: width / 2,
+          y: top + box.height + band / 2,
+          width: width * 0.88,
+          height: band * 0.8,
+          max: total * 0.092,
+        },
+        readable(card, color),
+      ),
+    ],
+    code: box.first(border, top, size),
+  };
+};
+
+/** The four corners of a camera's viewfinder and a rounded label, for posters and shop windows. */
+const viewfinder: FrameDrawer = (parts) => {
+  const { size, card, color, text, total } = parts;
+  const box = codeBox(parts);
+  const edge = 2;
+  const width = box.width + 2 * edge;
+  const square = box.height + 2 * edge;
+  const label = text ? Math.max(5, total * 0.19) : 0;
+  const height = square + (label ? label + 1 : 0);
+  const [arm, thick, r] = [total * 0.22, 1.5, 3];
+  /** The corner at (x, y), its arms going towards (sx, sy). */
+  const corner = (x: number, y: number, sx: 1 | -1, sy: 1 | -1) => {
+    const arc = (radius: number, sweep: boolean, dx: number, dy: number) =>
+      `a${radius} ${radius} 0 0 ${sweep === (sx === sy) ? 1 : 0} ${n(dx)} ${n(dy)}`;
+    const inner = r - thick;
+    return (
+      `M${n(x)} ${n(y + sy * arm)}V${n(y + sy * r)}${arc(r, true, sx * r, -sy * r)}H${n(x + sx * arm)}` +
+      `v${n(sy * thick)}H${n(x + sx * r)}${arc(inner, false, -sx * inner, sy * inner)}V${n(y + sy * arm)}z`
+    );
+  };
+  return {
+    width,
+    height,
+    items: [
+      // The light card goes under the corners, so they show on a dark page too.
+      path(roundedRect(0, 0, width, square, r), card),
+      path(
+        corner(0, 0, 1, 1) +
+          corner(width, 0, -1, 1) +
+          corner(0, square, 1, -1) +
+          corner(width, square, -1, -1),
+        color,
+      ),
+      box.at(edge, edge),
+      ...(label ? [path(roundedRect(0, height - label, width, label, label / 2), color)] : []),
+      ...callToAction(
+        text,
+        {
+          x: width / 2,
+          y: height - label / 2,
+          width: width - label,
+          height: label * 0.84,
+          max: total * 0.092,
+        },
+        readable(card, color),
+      ),
+    ],
+    code: box.first(edge, edge, size),
+  };
+};
+
+export const USE_FRAMES: Record<UseFrameShape, FrameDrawer> = {
+  trust,
+  polaroid,
+  stars,
+  bubble,
+  cup,
+  ticket,
+  tag,
+  viewfinder,
+};

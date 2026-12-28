@@ -58,6 +58,9 @@ const MADE_FOR: Partial<Record<Shape, Cta>> = {
   polaroid: 'photos',
   stars: 'review',
   bubble: 'write',
+  cup: 'menu',
+  ticket: 'event',
+  tag: 'shop',
 };
 
 /** The smallest code there is, so the frame stands out in its preview. */
@@ -142,7 +145,7 @@ export function FrameField({ design, type, code, onChange }: FrameFieldProps) {
             value={shape}
             onChange={pick}
             tiles
-            columns="grid-cols-3 sm:grid-cols-6"
+            columns="grid-cols-3 sm:grid-cols-5"
             options={shapes.map((value) => ({
               value,
               label: t(`generator.customize.frame.shapes.${value}`),

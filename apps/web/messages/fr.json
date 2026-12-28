@@ -421,7 +421,11 @@
           "trust": "Confiance",
           "polaroid": "Polaroid",
           "stars": "Étoiles",
-          "bubble": "Bulle"
+          "bubble": "Bulle",
+          "cup": "Gobelet",
+          "ticket": "Ticket",
+          "tag": "Étiquette",
+          "viewfinder": "Viseur"
         },
         "trustNote": "Lien direct, sans redirection",
         "trustAbout": "Montre l’adresse réelle de votre lien : on sait où mène le code avant de le scanner.",

@@ -421,7 +421,11 @@
           "trust": "Confiança",
           "polaroid": "Polaroid",
           "stars": "Estrelas",
-          "bubble": "Balão"
+          "bubble": "Balão",
+          "cup": "Copo",
+          "ticket": "Ingresso",
+          "tag": "Etiqueta",
+          "viewfinder": "Visor"
         },
         "trustNote": "Link direto, sem redirecionamento",
         "trustAbout": "Mostra o endereço real do seu link, para saber aonde o código leva antes de ler.",

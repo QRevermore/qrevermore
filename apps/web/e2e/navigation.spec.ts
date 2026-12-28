@@ -75,6 +75,8 @@ test('a need opens the generator ready to fill in', async ({ page }) => {
       'Scannez pour laisser un avis',
     ],
     ['Wi-Fi des invités', 'Wi-Fi', 'Nom du réseau', 'Scannez pour le Wi-Fi'],
+    ['Menu de restaurant', 'Lien', 'Site web ou lien', 'Scannez pour le menu'],
+    ['Événement', 'Événement', 'Nom de l’événement', 'Scannez pour l’événement'],
     ['Photos de mariage', 'Lien', 'Site web ou lien', 'Partagez vos photos'],
   ] as const) {
     await gallery.getByRole('link', { name: need, exact: true }).click();

@@ -421,7 +421,11 @@
           "trust": "Güven",
           "polaroid": "Polaroid",
           "stars": "Yıldızlar",
-          "bubble": "Balon"
+          "bubble": "Balon",
+          "cup": "Bardak",
+          "ticket": "Bilet",
+          "tag": "Etiket",
+          "viewfinder": "Vizör"
         },
         "trustNote": "Doğrudan bağlantı, yönlendirme yok",
         "trustAbout": "Bağlantınızın gerçek adresini gösterir; insanlar taramadan önce kodun nereye gittiğini bilir.",
