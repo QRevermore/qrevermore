@@ -25,7 +25,7 @@ export const pt: FaqContent = {
           'Sim. O padrão é de uso livre, e os códigos criados aqui podem ir em produtos, cardápios e anúncios sem pagar nem citar ninguém. “QR Code” é uma marca registrada da Denso Wave, a empresa que o inventou.',
         ],
         'which-generator': [
-          'Qual gerador de código QR grátis escolher?',
+          'Qual gerador de QR code grátis escolher?',
           'Para um link, um Wi-Fi ou um contato que não vai mudar, serve qualquer ferramenta que crie códigos estáticos sem conta. Para editar o link depois de imprimir ou ver estatísticas, você precisa de códigos dinâmicos, quase sempre em um plano pago.',
         ],
         'app-to-scan': [

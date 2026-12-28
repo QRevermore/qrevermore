@@ -4,7 +4,7 @@ export const pt: CompareContent = {
   title: 'Comparativo de geradores de QR grátis',
   description:
     'Conta, validade, formatos, link editável: o que o QRevermore e outros seis geradores gratuitos oferecem, cada dado com link para a página oficial.',
-  h1: 'Comparativo de geradores de código QR grátis',
+  h1: 'Comparativo de geradores de QR code grátis',
   intro:
     'Para um código sem conta e que nunca expira, basta um código estático, e várias ferramentas o criam de graça. O que muda são os arquivos, para onde vai o seu conteúdo e o que fica reservado a quem paga.',
   disclosure:
@@ -31,12 +31,12 @@ export const pt: CompareContent = {
     ],
   },
   others: 'O que os outros geradores oferecem',
-  cta: 'Criar um código QR grátis',
+  cta: 'Criar um QR code grátis',
   facts: {
     'adobe-free':
       'Grátis, e seus códigos nunca expiram. São estáticos: um endereço novo pede um código novo.',
     'adobe-files': 'Baixa em PNG, JPEG ou PDF, com suas cores e seu logo.',
-    'bitly-free': 'O plano gratuito dá 2 códigos QR por mês, com leituras ilimitadas.',
+    'bitly-free': 'O plano gratuito dá 2 QR codes por mês, com leituras ilimitadas.',
     'bitly-paid':
       'Os códigos gratuitos são baixados em PNG, JPEG ou SVG. Pôr um logo, mudar o destino e ver estatísticas exige um plano pago.',
     'canva-dynamic': 'Cria códigos estáticos, e dinâmicos cujo link pode ser trocado depois.',

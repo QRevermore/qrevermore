@@ -16,7 +16,7 @@ export { PRODUCTS } from './types.ts';
 export const COMPARE_PATH = '/free-qr-code-generators';
 
 /** Last change to the comparison: sitemap lastmod and Article dateModified. */
-export const COMPARE_UPDATED = '2026-12-22';
+export const COMPARE_UPDATED = '2026-12-28';
 
 const CONTENT: Record<Locale, CompareContent> = { en, fr, es, de, pt, it, nl, tr, ar };
 

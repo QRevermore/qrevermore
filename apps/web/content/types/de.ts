@@ -128,14 +128,14 @@ export const de: TypePagesContent = {
       ],
     },
     vcard: {
-      title: 'Kostenloser vCard-QR-Code für Kontakte',
+      title: 'QR-Code für Kontaktdaten (vCard), kostenlos',
       description:
-        'Teilen Sie Ihre Kontaktdaten per QR-Code: Telefon, E-Mail, Firma, Adresse. Das Handy speichert sie mit einem Tipp. Kostenlos und privat.',
-      h1: 'QR-Code für Visitenkarten (vCard)',
+        'Erstellen Sie einen QR-Code mit Ihren Kontaktdaten für Visitenkarte und Signatur: Das Handy speichert sie mit einem Tipp. Kostenlos und privat.',
+      h1: 'QR-Code für Kontaktdaten und Visitenkarten',
       name: 'Kontakt-QR-Code',
       card: 'Speichert Ihre Kontaktdaten mit einem Scan.',
       intro:
-        'Ein Kontakt-QR-Code enthält eine digitale Visitenkarte (vCard). Beim Scannen bietet das Handy an, Ihren Namen, Ihre Telefonnummer, E-Mail und Adresse in die Kontakte zu übernehmen.',
+        'Ein QR-Code mit Kontaktdaten enthält eine digitale Visitenkarte (vCard). Beim Scannen bietet das Handy an, Ihren Namen, Ihre Telefonnummer, E-Mail und Adresse in die Kontakte zu übernehmen.',
       how: {
         title: 'Wie erstelle ich einen QR-Code mit meinen Kontaktdaten?',
         steps: [

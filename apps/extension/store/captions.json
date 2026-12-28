@@ -58,11 +58,11 @@
   },
   "pt": {
     "page": [
-      "O código QR de qualquer página, em um clique",
+      "O QR code de qualquer página, em um clique",
       "Escolha um estilo e baixe um PNG ou SVG, ou copie a imagem."
     ],
     "read": [
-      "Todos os códigos QR da página, lidos e verificados",
+      "Todos os QR codes da página, lidos e verificados",
       "Veja o que contêm antes de abrir, com alerta se parecerem golpe ou puderem expirar."
     ],
     "menu": [

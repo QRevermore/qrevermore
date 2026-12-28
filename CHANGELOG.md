@@ -16,6 +16,11 @@ All notable changes to this project are documented here. The format follows
 - Frames in two languages: a second language under the call to action, filled in from our nine
   translations or typed, in every frame and every format.
 
+### Changed
+
+- The Portuguese texts say "QR code", the words people use in Brazil, instead of "código QR". The German
+  contact card page speaks of "Kontaktdaten".
+
 ## [1.7.0] - 2026-12-23
 
 ### Added

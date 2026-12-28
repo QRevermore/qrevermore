@@ -4,7 +4,7 @@ const pt: LegalContent = {
   privacy: {
     title: 'Política de privacidade',
     description:
-      'O que o {name} faz com seus dados: códigos QR criados no seu aparelho, nada do que você digita chega até nós, cookies de medição só se você aceitar.',
+      'O que o {name} faz com seus dados: QR codes criados no seu aparelho, nada do que você digita chega até nós, cookies de medição só se você aceitar.',
     intro:
       'O {name} não tem contas, não pede nenhum e-mail e não vende nada. Esta página explica exatamente o que acontece com o que você digita e com os poucos dados de que o serviço precisa para funcionar. O {name} é um projeto de código aberto pessoal, sem fins comerciais; o código é público em {repo}.',
     sections: [
@@ -20,7 +20,7 @@ const pt: LegalContent = {
               'o que você inseriu só é usado para o que você pediu: sem análise, sem treinamento, sem compartilhamento.',
             ],
           },
-          'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Quando você pede que ela leia os códigos QR de uma página, ela captura uma imagem da parte visível dessa página, lê a imagem no seu aparelho e a esquece em seguida. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam. O uso que ela faz dessas informações segue a política de dados do usuário da Chrome Web Store (User Data Policy), incluindo os requisitos de uso limitado (Limited Use).',
+          'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Quando você pede que ela leia os QR codes de uma página, ela captura uma imagem da parte visível dessa página, lê a imagem no seu aparelho e a esquece em seguida. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam. O uso que ela faz dessas informações segue a política de dados do usuário da Chrome Web Store (User Data Policy), incluindo os requisitos de uso limitado (Limited Use).',
         ],
       },
       {
@@ -70,9 +70,9 @@ const pt: LegalContent = {
   terms: {
     title: 'Termos de uso',
     description:
-      'As regras do {name}: um gerador de códigos QR grátis e sem conta, seus direitos sobre seus códigos, uso justo e nossos limites.',
+      'As regras do {name}: um gerador de QR codes grátis e sem conta, seus direitos sobre seus códigos, uso justo e nossos limites.',
     intro:
-      'O {name} é um gerador de códigos QR grátis on-line, sem conta nem assinatura. Ao usá-lo, você aceita estes termos simples.',
+      'O {name} é um gerador de QR codes grátis on-line, sem conta nem assinatura. Ao usá-lo, você aceita estes termos simples.',
     sections: [
       {
         heading: 'O serviço',
@@ -127,10 +127,10 @@ const pt: LegalContent = {
   local: {
     privacy: {
       '0': [
-        'Os códigos QR são criados inteiramente no seu navegador. Os links, textos, senhas de Wi-Fi, contatos e logos que você informa são processados no seu aparelho e nunca são enviados para nós. Os logos também viram imagem no seu aparelho. Nada é enviado, então não temos nada para guardar, ver ou apagar.',
+        'Os QR codes são criados inteiramente no seu navegador. Os links, textos, senhas de Wi-Fi, contatos e logos que você informa são processados no seu aparelho e nunca são enviados para nós. Os logos também viram imagem no seu aparelho. Nada é enviado, então não temos nada para guardar, ver ou apagar.',
         'Os códigos são estáticos: o que você digita fica dentro do próprio código, sem redirecionamento. A leitura dos seus códigos nunca passa por nós, e não vemos quem os lê.',
         'Recursos que precisariam de um servidor (códigos editáveis depois de impressos, estatísticas de leitura) são anunciados como em breve, e nada é enviado para lugar nenhum enquanto isso.',
-        'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Quando você pede que ela leia os códigos QR de uma página, ela captura uma imagem da parte visível dessa página, lê a imagem no seu aparelho e a esquece em seguida. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam. O uso que ela faz dessas informações segue a política de dados do usuário da Chrome Web Store (User Data Policy), incluindo os requisitos de uso limitado (Limited Use).',
+        'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Quando você pede que ela leia os QR codes de uma página, ela captura uma imagem da parte visível dessa página, lê a imagem no seu aparelho e a esquece em seguida. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam. O uso que ela faz dessas informações segue a política de dados do usuário da Chrome Web Store (User Data Policy), incluindo os requisitos de uso limitado (Limited Use).',
       ],
       '1': [
         'O {name} não tem nenhum servidor que receba o que você insere. Como em qualquer site, as páginas são entregues pela nossa hospedagem e pela rede dela, que tratam dados técnicos como seu endereço IP só para servir as páginas e protegê-las contra ataques.',
@@ -142,7 +142,7 @@ const pt: LegalContent = {
     },
     terms: {
       '0': [
-        'O {name} cria códigos QR no seu navegador. É grátis, sem cadastro, anúncios, marca d’água nem opções pagas, e sem limites.',
+        'O {name} cria QR codes no seu navegador. É grátis, sem cadastro, anúncios, marca d’água nem opções pagas, e sem limites.',
         'Códigos editáveis depois de impressos e estatísticas de leitura chegam em breve.',
       ],
       '1': [

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Gerador de QR Code grátis que não expira",
-    "description": "Crie códigos QR grátis para links, Wi-Fi, contatos e textos. Estáticos, nunca expiram: sem cadastro, sem marca d’água, feitos no seu dispositivo."
+    "description": "Crie QR codes grátis para links, Wi-Fi, contatos e textos. Estáticos, nunca expiram: sem cadastro, sem marca d’água, feitos no seu dispositivo."
   },
   "a11y": {
     "skipToContent": "Ir para o conteúdo"
@@ -51,7 +51,7 @@
     "terms": "Termos de uso",
     "legal": "Aviso legal",
     "legalNav": "Informações legais",
-    "tagline": "{name} · Códigos QR grátis que funcionam para sempre, feitos no seu navegador.",
+    "tagline": "{name} · QR codes grátis que funcionam para sempre, feitos no seu navegador.",
     "github": "Código-fonte",
     "contact": "Contato",
     "guides": "Guias",
@@ -66,7 +66,7 @@
   "home": {
     "hero": {
       "title": "Gerador de QR Code grátis: códigos que funcionam para sempre",
-      "subtitle": "Crie um código QR para um link, uma rede Wi-Fi, um contato ou um texto. Fica pronto enquanto você digita.",
+      "subtitle": "Crie um QR code para um link, uma rede Wi-Fi, um contato ou um texto. Fica pronto enquanto você digita.",
       "free": "Grátis · Sem cadastro · Sem marca d’água · Seus dados ficam no seu dispositivo"
     },
     "trust": {
@@ -103,7 +103,7 @@
     },
     "faq": {
       "title": "Perguntas frequentes",
-      "q1": "Esses códigos QR expiram?",
+      "q1": "Esses QR codes expiram?",
       "a1": "Não. Eles são estáticos: o que você digita fica guardado dentro do próprio código, sem redirecionamento. Funcionam para sempre, mesmo que este site desapareça.",
       "q2": "Meus dados são enviados para algum lugar?",
       "a2": "Não. O código é criado no seu navegador. Seus links, sua senha do Wi-Fi e seus dados de contato nunca saem do seu dispositivo.",
@@ -140,7 +140,7 @@
     }
   },
   "generator": {
-    "label": "Gerador de códigos QR",
+    "label": "Gerador de QR codes",
     "typesLabel": "O que o código deve abrir?",
     "moreTypes": "Mais tipos",
     "typeGroups": {
@@ -237,7 +237,7 @@
       "MISSING_SSID": "Digite o nome da rede.",
       "MISSING_PASSWORD": "Digite a senha ou escolha uma rede aberta.",
       "MISSING_NAME": "Digite um nome ou uma empresa.",
-      "CONTENT_TOO_LONG": "Conteúdo demais para um único código QR. Encurte ou use um link para uma página.",
+      "CONTENT_TOO_LONG": "Conteúdo demais para um único QR code. Encurte ou use um link para uma página.",
       "INVALID_COLOR": "Esta cor não é válida.",
       "INVALID_LOGO": "Este logo não pode ser usado. Tente outra imagem.",
       "INVALID_EMAIL": "Digite um e-mail válido, como ola@exemplo.com.br.",
@@ -271,16 +271,16 @@
       "static": "Código estático: funciona para sempre, mesmo offline.",
       "size": "{size} × {size} módulos",
       "label": {
-        "url": "Código QR para {value}",
-        "text": "Código QR com o texto: {value}",
-        "wifi": "Código QR da rede Wi-Fi {value}",
-        "vcard": "Código QR do cartão de contato de {value}",
-        "email": "Código QR para escrever para {value}",
-        "sms": "Código QR para enviar um SMS para {value}",
-        "phone": "Código QR para ligar para {value}",
-        "whatsapp": "Código QR para mandar mensagem para {value} no WhatsApp",
-        "location": "Código QR do local {value}",
-        "event": "Código QR do evento {value}",
+        "url": "QR code para {value}",
+        "text": "QR code com o texto: {value}",
+        "wifi": "QR code da rede Wi-Fi {value}",
+        "vcard": "QR code do cartão de contato de {value}",
+        "email": "QR code para escrever para {value}",
+        "sms": "QR code para enviar um SMS para {value}",
+        "phone": "QR code para ligar para {value}",
+        "whatsapp": "QR code para mandar mensagem para {value} no WhatsApp",
+        "location": "QR code do local {value}",
+        "event": "QR code do evento {value}",
         "social": "QR code do perfil {value}",
         "review": "QR code para avaliar o seu local no {value}",
         "sepa": "QR code para pagar {value} por transferência SEPA",
@@ -843,7 +843,7 @@
     "privacy": "Seu e-mail só é usado para responder a você e nunca é compartilhado. Não envie o conteúdo dos seus QR codes se for privado: nunca precisamos da sua senha de Wi-Fi."
   },
   "consent": {
-    "message": "O {name} usa cookies do Google Analytics, só se você aceitar, para saber quais páginas e funções são úteis. Seus códigos QR, links e senhas de Wi-Fi nunca são enviados.",
+    "message": "O {name} usa cookies do Google Analytics, só se você aceitar, para saber quais páginas e funções são úteis. Seus QR codes, links e senhas de Wi-Fi nunca são enviados.",
     "accept": "Aceitar",
     "refuse": "Recusar",
     "more": "Política de privacidade",

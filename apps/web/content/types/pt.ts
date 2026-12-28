@@ -2,22 +2,22 @@ import type { TypePagesContent } from './types.ts';
 
 export const pt: TypePagesContent = {
   ui: {
-    home: 'Gerador de código QR',
+    home: 'Gerador de QR code',
     faqTitle: 'Perguntas frequentes',
-    otherTypes: 'Outros códigos QR que você pode criar',
+    otherTypes: 'Outros QR codes que você pode criar',
   },
   pages: {
     url: {
-      title: 'Código QR grátis para um link ou site',
+      title: 'QR code grátis para um link ou site',
       description:
-        'Transforme qualquer link em um código QR que nunca expira: cardápio, site, formulário, vídeo. Grátis, sem cadastro, feito no seu dispositivo.',
-      h1: 'Código QR para um link',
-      name: 'Código QR de link',
+        'Transforme qualquer link em um QR code que nunca expira: cardápio, site, formulário, vídeo. Grátis, sem cadastro, feito no seu dispositivo.',
+      h1: 'QR code para um link',
+      name: 'QR code de link',
       card: 'Abre um site, um cardápio ou um formulário.',
       intro:
-        'Um código QR de link abre uma página da web quando alguém aponta a câmera do celular para ele. O link fica dentro do próprio código e funciona enquanto a página existir.',
+        'Um QR code de link abre uma página da web quando alguém aponta a câmera do celular para ele. O link fica dentro do próprio código e funciona enquanto a página existir.',
       how: {
-        title: 'Como faço um código QR para um link?',
+        title: 'Como faço um QR code para um link?',
         steps: [
           'Cole ou digite o endereço da página. Se faltar https://, nós adicionamos.',
           'Confira a prévia e, se quiser, mude as cores ou adicione seu logo.',
@@ -34,7 +34,7 @@ export const pt: TypePagesContent = {
       },
       faq: [
         {
-          q: 'Meu código QR de link vai expirar?',
+          q: 'Meu QR code de link vai expirar?',
           a: 'Não. O link está escrito no código, sem redirecionamento no meio. Ele funciona enquanto a página de destino existir.',
         },
         {
@@ -42,22 +42,22 @@ export const pt: TypePagesContent = {
           a: 'Não com um código estático: o link faz parte do desenho. Para mudar depois, aponte para uma página sua e atualize essa página.',
         },
         {
-          q: 'O código QR rastreia quem o lê?',
+          q: 'O QR code rastreia quem o lê?',
           a: 'Não. Um código estático é lido pelo celular, que abre o link diretamente. Ninguém, nem nós, vê quem o lê.',
         },
       ],
     },
     text: {
-      title: 'Código QR grátis para texto',
+      title: 'QR code grátis para texto',
       description:
-        'Coloque um texto em um código QR: mensagem, número de série, instruções. Ele aparece no celular mesmo sem internet. Grátis, privado, PNG ou SVG.',
-      h1: 'Código QR para texto',
-      name: 'Código QR de texto',
+        'Coloque um texto em um QR code: mensagem, número de série, instruções. Ele aparece no celular mesmo sem internet. Grátis, privado, PNG ou SVG.',
+      h1: 'QR code para texto',
+      name: 'QR code de texto',
       card: 'Mostra uma mensagem curta, mesmo offline.',
       intro:
-        'Um código QR de texto mostra um texto no celular que o lê, sem precisar de internet. Bom para mensagens curtas, códigos, instruções ou etiquetas.',
+        'Um QR code de texto mostra um texto no celular que o lê, sem precisar de internet. Bom para mensagens curtas, códigos, instruções ou etiquetas.',
       how: {
-        title: 'Como coloco texto em um código QR?',
+        title: 'Como coloco texto em um QR code?',
         steps: [
           'Digite ou cole seu texto. As quebras de linha são mantidas.',
           'Veja a prévia: quanto mais texto, mais denso fica o código.',
@@ -74,11 +74,11 @@ export const pt: TypePagesContent = {
       },
       faq: [
         {
-          q: 'É preciso internet para ler um código QR de texto?',
+          q: 'É preciso internet para ler um QR code de texto?',
           a: 'Não. O texto está dentro do código, então o celular mostra mesmo offline.',
         },
         {
-          q: 'Quanto texto cabe em um código QR?',
+          q: 'Quanto texto cabe em um QR code?',
           a: 'Cerca de 2.900 letras em teoria, mas o código fica difícil de ler bem antes disso. Algumas centenas de caracteres é um bom limite para impressão.',
         },
         {
@@ -88,16 +88,16 @@ export const pt: TypePagesContent = {
       ],
     },
     wifi: {
-      title: 'Gerador grátis de código QR de Wi-Fi',
+      title: 'Gerador grátis de QR code de Wi-Fi',
       description:
-        'Seus convidados entram no Wi-Fi lendo um código QR, sem digitar a senha. iPhone e Android. Grátis, e a senha nunca sai do seu dispositivo.',
-      h1: 'Código QR de Wi-Fi',
-      name: 'Código QR de Wi-Fi',
+        'Seus convidados entram no Wi-Fi lendo um QR code, sem digitar a senha. iPhone e Android. Grátis, e a senha nunca sai do seu dispositivo.',
+      h1: 'QR code de Wi-Fi',
+      name: 'QR code de Wi-Fi',
       card: 'Conecta à rede sem digitar a senha.',
       intro:
-        'Um código QR de Wi-Fi deixa seus convidados entrarem na rede apontando a câmera, sem soletrar a senha. As câmeras do iPhone e do Android leem esse código.',
+        'Um QR code de Wi-Fi deixa seus convidados entrarem na rede apontando a câmera, sem soletrar a senha. As câmeras do iPhone e do Android leem esse código.',
       how: {
-        title: 'Como faço um código QR de Wi-Fi?',
+        title: 'Como faço um QR code de Wi-Fi?',
         steps: [
           'Digite o nome da rede exatamente como aparece, e a senha.',
           'Escolha a segurança: WPA para quase todas as redes de casa e escritório.',
@@ -114,7 +114,7 @@ export const pt: TypePagesContent = {
       },
       faq: [
         {
-          q: 'É seguro compartilhar o Wi-Fi com um código QR?',
+          q: 'É seguro compartilhar o Wi-Fi com um QR code?',
           a: 'Tão seguro quanto escrever a senha num cartão: quem ler o código pode entrar. Compartilhe uma rede de convidados para manter a principal privada.',
         },
         {
@@ -128,16 +128,16 @@ export const pt: TypePagesContent = {
       ],
     },
     vcard: {
-      title: 'Código QR vCard grátis para seu contato',
+      title: 'QR code vCard grátis para seu contato',
       description:
-        'Compartilhe seus contatos com um código QR: telefone, e-mail, empresa, endereço. O celular salva com um toque. Grátis e privado.',
-      h1: 'Código QR de cartão de contato (vCard)',
-      name: 'Código QR de contato',
+        'Compartilhe seus contatos com um QR code: telefone, e-mail, empresa, endereço. O celular salva com um toque. Grátis e privado.',
+      h1: 'QR code de cartão de contato (vCard)',
+      name: 'QR code de contato',
       card: 'Salva seus dados de contato em um scan.',
       intro:
-        'Um código QR de contato guarda um cartão de visita digital (vCard). Ao ler, o celular oferece salvar seu nome, telefone, e-mail e endereço nos contatos.',
+        'Um QR code de contato guarda um cartão de visita digital (vCard). Ao ler, o celular oferece salvar seu nome, telefone, e-mail e endereço nos contatos.',
       how: {
-        title: 'Como faço um código QR com meus contatos?',
+        title: 'Como faço um QR code com meus contatos?',
         steps: [
           'Preencha seu nome e os dados que quer compartilhar. Campos vazios ficam de fora.',
           'Adicione seu logo ou suas cores se o código for para um cartão de visita.',
@@ -154,7 +154,7 @@ export const pt: TypePagesContent = {
       },
       faq: [
         {
-          q: 'O que acontece quando alguém lê meu código QR de contato?',
+          q: 'O que acontece quando alguém lê meu QR code de contato?',
           a: 'O celular mostra seu cartão e oferece adicioná-lo aos contatos, sem digitar nada.',
         },
         {
@@ -168,16 +168,16 @@ export const pt: TypePagesContent = {
       ],
     },
     email: {
-      title: 'Gerador grátis de código QR de e-mail',
+      title: 'Gerador grátis de QR code de e-mail',
       description:
-        'Crie um código QR que abre um e-mail novo com endereço, assunto e mensagem prontos para enviar. Grátis, sem cadastro, feito no seu dispositivo.',
-      h1: 'Código QR de e-mail',
-      name: 'Código QR de e-mail',
+        'Crie um QR code que abre um e-mail novo com endereço, assunto e mensagem prontos para enviar. Grátis, sem cadastro, feito no seu dispositivo.',
+      h1: 'QR code de e-mail',
+      name: 'QR code de e-mail',
       card: 'Começa um e-mail já endereçado a você.',
       intro:
-        'Um código QR de e-mail abre o app de e-mail do celular com uma mensagem nova já endereçada e, se quiser, com assunto e texto. É só tocar em enviar.',
+        'Um QR code de e-mail abre o app de e-mail do celular com uma mensagem nova já endereçada e, se quiser, com assunto e texto. É só tocar em enviar.',
       how: {
-        title: 'Como faço um código QR de e-mail?',
+        title: 'Como faço um QR code de e-mail?',
         steps: [
           'Digite o endereço que vai receber as mensagens.',
           'Adicione um assunto e uma mensagem para poupar digitação (opcional).',
@@ -208,16 +208,16 @@ export const pt: TypePagesContent = {
       ],
     },
     sms: {
-      title: 'Gerador grátis de código QR de SMS',
+      title: 'Gerador grátis de QR code de SMS',
       description:
-        'Crie um código QR que abre um SMS para o seu número com a mensagem pronta. Ótimo para inscrições e pedidos. Grátis e privado.',
-      h1: 'Código QR de SMS',
-      name: 'Código QR de SMS',
+        'Crie um QR code que abre um SMS para o seu número com a mensagem pronta. Ótimo para inscrições e pedidos. Grátis e privado.',
+      h1: 'QR code de SMS',
+      name: 'QR code de SMS',
       card: 'Envia um SMS já escrito.',
       intro:
-        'Um código QR de SMS abre o app de mensagens do celular com seu número e um texto pronto. Basta tocar em enviar para falar com você.',
+        'Um QR code de SMS abre o app de mensagens do celular com seu número e um texto pronto. Basta tocar em enviar para falar com você.',
       how: {
-        title: 'Como faço um código QR de SMS?',
+        title: 'Como faço um QR code de SMS?',
         steps: [
           'Digite o número que vai receber as mensagens.',
           'Escreva a mensagem que as pessoas vão enviar, como “Reservar mesa para 2”.',
@@ -248,16 +248,16 @@ export const pt: TypePagesContent = {
       ],
     },
     phone: {
-      title: 'Código QR grátis para ligar para um número',
+      title: 'QR code grátis para ligar para um número',
       description:
-        'Crie um código QR que liga para o seu número com um toque: loja, táxi, atendimento, cartaz. Grátis, sem cadastro, PNG ou SVG.',
-      h1: 'Código QR para ligar',
-      name: 'Código QR de telefone',
+        'Crie um QR code que liga para o seu número com um toque: loja, táxi, atendimento, cartaz. Grátis, sem cadastro, PNG ou SVG.',
+      h1: 'QR code para ligar',
+      name: 'QR code de telefone',
       card: 'Liga para o seu número em um toque.',
       intro:
-        'Um código QR de telefone mostra seu número na tela de quem o lê, pronto para ligar com um toque. Sem digitar, sem errar número.',
+        'Um QR code de telefone mostra seu número na tela de quem o lê, pronto para ligar com um toque. Sem digitar, sem errar número.',
       how: {
-        title: 'Como faço um código QR que liga para um número?',
+        title: 'Como faço um QR code que liga para um número?',
         steps: [
           'Digite o número, de preferência com o código do país.',
           'Personalize as cores para combinar com seu cartaz ou vitrine.',
@@ -288,16 +288,16 @@ export const pt: TypePagesContent = {
       ],
     },
     whatsapp: {
-      title: 'Gerador grátis de código QR de WhatsApp',
+      title: 'Gerador grátis de QR code de WhatsApp',
       description:
-        'Crie um código QR que abre uma conversa no WhatsApp com você, com a mensagem pronta. Para lojas, restaurantes e autônomos. Grátis.',
-      h1: 'Código QR de WhatsApp',
-      name: 'Código QR de WhatsApp',
+        'Crie um QR code que abre uma conversa no WhatsApp com você, com a mensagem pronta. Para lojas, restaurantes e autônomos. Grátis.',
+      h1: 'QR code de WhatsApp',
+      name: 'QR code de WhatsApp',
       card: 'Abre uma conversa com você no WhatsApp.',
       intro:
-        'Um código QR de WhatsApp abre uma conversa com seu número no WhatsApp, com uma primeira mensagem já escrita. Seus clientes falam com você sem salvar seu número.',
+        'Um QR code de WhatsApp abre uma conversa com seu número no WhatsApp, com uma primeira mensagem já escrita. Seus clientes falam com você sem salvar seu número.',
       how: {
-        title: 'Como faço um código QR de WhatsApp?',
+        title: 'Como faço um QR code de WhatsApp?',
         steps: [
           'Digite seu número de WhatsApp com o código do país, como +55 11 91234-5678.',
           'Escreva uma primeira mensagem, como “Olá, quero fazer um pedido”.',
@@ -328,16 +328,16 @@ export const pt: TypePagesContent = {
       ],
     },
     location: {
-      title: 'Código QR grátis para um local no mapa',
+      title: 'QR code grátis para um local no mapa',
       description:
-        'Crie um código QR que abre um endereço ou coordenadas GPS no app de mapas, pronto para a rota. Grátis, funciona no iPhone e no Android.',
-      h1: 'Código QR de localização',
-      name: 'Código QR de local',
+        'Crie um QR code que abre um endereço ou coordenadas GPS no app de mapas, pronto para a rota. Grátis, funciona no iPhone e no Android.',
+      h1: 'QR code de localização',
+      name: 'QR code de local',
       card: 'Mostra o caminho até o seu endereço.',
       intro:
-        'Um código QR de local abre um lugar no app de mapas do celular, pronto para a rota. Use um endereço ou coordenadas GPS.',
+        'Um QR code de local abre um lugar no app de mapas do celular, pronto para a rota. Use um endereço ou coordenadas GPS.',
       how: {
-        title: 'Como faço um código QR para um local?',
+        title: 'Como faço um QR code para um local?',
         steps: [
           'Digite um endereço, o nome de um lugar ou coordenadas como “-23.5613, -46.6565”.',
           'Mantenha o link de mapas (iPhone e Android) ou escolha um link geo: para Android.',
@@ -368,16 +368,16 @@ export const pt: TypePagesContent = {
       ],
     },
     event: {
-      title: 'Código QR grátis para adicionar um evento',
+      title: 'QR code grátis para adicionar um evento',
       description:
-        'Crie um código QR que adiciona seu evento à agenda do celular: título, data, hora, local. Para cartazes, convites e ingressos. Grátis.',
-      h1: 'Código QR de evento na agenda',
-      name: 'Código QR de evento',
+        'Crie um QR code que adiciona seu evento à agenda do celular: título, data, hora, local. Para cartazes, convites e ingressos. Grátis.',
+      h1: 'QR code de evento na agenda',
+      name: 'QR code de evento',
       card: 'Adiciona seu evento à agenda.',
       intro:
-        'Um código QR de evento oferece adicionar seu evento à agenda de quem o lê, com data, hora, local e detalhes. Ninguém esquece a data.',
+        'Um QR code de evento oferece adicionar seu evento à agenda de quem o lê, com data, hora, local e detalhes. Ninguém esquece a data.',
       how: {
-        title: 'Como faço um código QR para um evento?',
+        title: 'Como faço um QR code para um evento?',
         steps: [
           'Dê um nome ao evento, uma data e hora de início e, se quiser, um fim.',
           'Adicione o local e uma descrição curta.',
